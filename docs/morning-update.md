@@ -51,3 +51,6 @@ Mỗi sáng tìm thông báo chính thức (Công an Lâm Đồng, UBND phườn
 
 ## Ngày khai mạc Festival Hoa 2026
 Anh Vũ xác nhận ngày 28.11.2026: khai mạc chính thức tối 20.12.2026. Một số bài báo cũ (ví dụ Báo Lâm Đồng 18.11) ghi 12.12, bỏ qua, không báo lệch nữa trừ khi có thông báo mới hơn ngày 28.11.
+
+## Chương trình của Hiệp hội Hoa Đà Lạt (đến 03.01.2027)
+Các mục `hh-*` trong `data/events.json` lấy từ https://dalatevent.com/festivalhoadalat2026/ (mã nguồn: repo `phamkhanhvu/hiephoi-hoa-festival`, mảng `CONFIG.events` trong `index.html`). Mỗi sáng so nhanh với repo đó: nếu Hiệp hội đổi ngày, giờ, địa điểm hoặc thêm/bớt chương trình thì sửa mục `hh-*` tương ứng, cập nhật `verified_at`/`updated_at`, chép sang `web/public/data/events.json` và `web/src/data/bundled/events.json`, rồi chạy `node scripts/validate-events.mjs`. Không ghi giá vé khi nguồn chưa công bố. Địa điểm `cddl` (Trường Cao đẳng Đà Lạt) chưa có toạ độ: chỉ điền khi nguồn nêu rõ cơ sở nào.

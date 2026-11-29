@@ -13968,6 +13968,19 @@
    "clip": "",
    "img_folder": "",
    "img": true
+  },
+  {
+   "id": "homestay-view-dep--muco-home",
+   "list": "homestay-view-dep",
+   "name": "Muco Home",
+   "address": "16/3 Mê Linh, Đà Lạt · 0812 262 323",
+   "lat": 11.9593992,
+   "lng": 108.4717777,
+   "desc": "Homestay trên đường Mê Linh, nội thất gỗ và mây đan. Phòng khách liền bếp và bàn ăn, cửa kính lớn và ban công nhìn ra vườn, nhà kính trồng hoa và đồi thông. Bếp có sẵn dụng cụ nấu, sân vườn có chỗ nướng BBQ, có chỗ đỗ xe; hợp đi gia đình, nhóm bạn.",
+   "desc_en": "Homestay on Me Linh Street with wood and rattan interiors. Living room with open kitchen and dining table, large windows and a balcony looking over gardens, flower greenhouses and pine hills. Equipped kitchen, garden with a BBQ corner and parking; good for families and groups.",
+   "clip": "",
+   "img_folder": "",
+   "img": true
   }
  ]
 }

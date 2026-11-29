@@ -2,7 +2,7 @@
   "schema": 1,
   "about": "Nguồn dữ liệu sự kiện của DalatEvent. Sửa file này rồi chạy `npm run validate:data`. Mô tả các trường: docs/architecture.md.",
   "timezone": "Asia/Ho_Chi_Minh",
-  "updated_at": "2026-11-27T07:40:00+07:00",
+  "updated_at": "2026-11-29T18:50:00+07:00",
   "series": [
     {
       "id": "festival-hoa-da-lat-2026",
@@ -76,6 +76,15 @@
       "lng": 108.44438,
       "geo_source": "© OpenStreetMap contributors (ODbL), tra cứu ngày 23.11.2026",
       "name_en": "Ho Tung Mau Street"
+    },
+    {
+      "id": "cddl",
+      "name": "Trường Cao đẳng Đà Lạt",
+      "map_query": "Trường Cao đẳng Đà Lạt, Đà Lạt",
+      "lat": null,
+      "lng": null,
+      "geo_note": "CẦN XÁC MINH: OpenStreetMap ghi trường có hai cơ sở tại Đà Lạt (109 Yersin và 1 Hoàng Văn Thụ); trang Hiệp hội Hoa chưa ghi cơ sở tổ chức, nên chưa ghi tọa độ. Chỉ đường dùng tên địa điểm.",
+      "name_en": "Da Lat College"
     }
   ],
   "events": [
@@ -124,8 +133,8 @@
       "source_url": null,
       "source_note": "Poster chính thức Festival Hoa Đà Lạt lần thứ XI (theo dalatevent.com)",
       "verified_at": null,
-      "updated_at": "2026-11-23T06:50:00+07:00",
-      "note": "Không có trên cổng chính thức ngày 23.11.2026; đã gỡ khỏi web và app theo quyết định của chủ dự án (sửa cho khớp cổng chính thức).",
+      "updated_at": "2026-11-29T18:50:00+07:00",
+      "note": "Không có trên cổng chính thức ngày 23.11.2026; đã gỡ khỏi web và app theo quyết định của chủ dự án (sửa cho khớp cổng chính thức). Ngày 29.11.2026 thay bằng hai mục hh-lan-ho-diep và hh-hoa-nghe-thuat theo chương trình của Hiệp hội Hoa Đà Lạt (Trường Cao đẳng Đà Lạt).",
       "title_en": "Lam Dong International Phalaenopsis Orchid Exhibition and International Art Flower Exhibition",
       "description_en": "Exhibitors from Vietnam and abroad.",
       "venue_name_en": "Tran Quoc Toan Park"
@@ -264,7 +273,7 @@
       "series": "festival-hoa-da-lat-2026",
       "title": "Hội thảo khoa học, công nghệ và đổi mới sáng tạo",
       "category": "hoi-thao-the-thao",
-      "description": "Phát triển bền vững chuỗi giá trị hoa Đà Lạt.",
+      "description": "Phát triển bền vững chuỗi giá trị hoa Đà Lạt. Hiệp hội Hoa Đà Lạt đồng chủ trì cùng Sở Khoa học và Công nghệ: ứng dụng khoa học công nghệ, giống mới và chuyển đổi số ngành hoa.",
       "venue_id": "sgdl",
       "venue_name": "Khách sạn Sài Gòn – Đà Lạt",
       "status": "published",
@@ -278,11 +287,11 @@
         }
       ],
       "source_url": "https://festivaldalat.lamdongtructuyen.vn/chuong-trinh/",
-      "source_note": "Cổng thông tin chính thức Festival Hoa Đà Lạt 2026 (Trung tâm Xúc tiến Đầu tư, Thương mại và Du lịch tỉnh Lâm Đồng), đọc ngày 23.11.2026",
+      "source_note": "Cổng thông tin chính thức Festival Hoa Đà Lạt 2026 (Trung tâm Xúc tiến Đầu tư, Thương mại và Du lịch tỉnh Lâm Đồng), đọc ngày 23.11.2026; vai trò đồng chủ trì của Hiệp hội Hoa Đà Lạt theo trang của Hiệp hội (dalatevent.com/festivalhoadalat2026), đọc ngày 29.11.2026",
       "verified_at": "2026-11-23",
-      "updated_at": "2026-11-23T06:45:00+07:00",
+      "updated_at": "2026-11-29T18:50:00+07:00",
       "title_en": "Science, technology and innovation conference",
-      "description_en": "Sustainable development of the Da Lat flower value chain.",
+      "description_en": "Sustainable development of the Da Lat flower value chain. Co-chaired by the Dalat Flower Association and the Department of Science and Technology: applied science and technology, new varieties and digital transformation in floriculture.",
       "venue_name_en": "Saigon – Dalat Hotel"
     },
     {
@@ -290,7 +299,7 @@
       "series": "festival-hoa-da-lat-2026",
       "title": "Phố trà, cà phê, rượu vang, OCOP và Phiên chợ rau – hoa",
       "category": "khong-gian-hoa",
-      "description": "Giới thiệu thương hiệu “Đà Lạt kết tinh kỳ diệu từ đất lành”.",
+      "description": "Giới thiệu thương hiệu “Đà Lạt kết tinh kỳ diệu từ đất lành”. Hiệp hội Hoa Đà Lạt tham gia Phiên chợ Rau Hoa với 20 gian hàng hoa tươi, lá trang trí và vật tư nông nghiệp.",
       "venue_id": "lam-vien",
       "venue_name": "Đài phun nước Quảng trường Lâm Viên và đường Hồ Tùng Mậu",
       "status": "published",
@@ -303,16 +312,16 @@
         }
       ],
       "source_url": "https://festivaldalat.lamdongtructuyen.vn/chuong-trinh/",
-      "source_note": "Cổng thông tin chính thức Festival Hoa Đà Lạt 2026 (Trung tâm Xúc tiến Đầu tư, Thương mại và Du lịch tỉnh Lâm Đồng), đọc ngày 23.11.2026",
+      "source_note": "Cổng thông tin chính thức Festival Hoa Đà Lạt 2026 (Trung tâm Xúc tiến Đầu tư, Thương mại và Du lịch tỉnh Lâm Đồng), đọc ngày 23.11.2026; phần gian hàng của Hiệp hội Hoa Đà Lạt theo trang của Hiệp hội (dalatevent.com/festivalhoadalat2026), đọc ngày 29.11.2026",
       "verified_at": "2026-11-23",
-      "updated_at": "2026-11-23T06:45:00+07:00",
+      "updated_at": "2026-11-29T18:50:00+07:00",
       "organizer": "Trung tâm Xúc tiến Đầu tư, Thương mại và Du lịch tỉnh Lâm Đồng",
       "venue_ids": [
         "lam-vien",
         "htm"
       ],
       "title_en": "Tea, coffee, wine, OCOP street and vegetable–flower market",
-      "description_en": "Showcasing the brand “Da Lat, a miraculous crystallisation of fertile land”.",
+      "description_en": "Showcasing the brand “Da Lat, a miraculous crystallisation of fertile land”. The Dalat Flower Association joins the vegetable–flower market with 20 stalls of fresh flowers, decorative foliage and farm supplies.",
       "venue_name_en": "Lam Vien Square fountain and Ho Tung Mau Street"
     },
     {
@@ -391,6 +400,411 @@
       "title_en": "New Year 2027 art programme and closing of the 11th Da Lat Flower Festival",
       "description_en": "Broadcast live by Lam Dong Newspaper, Radio and Television.",
       "venue_name_en": "Lam Vien Square"
+    },
+    {
+      "id": "hh-xe-hoa",
+      "series": "festival-hoa-da-lat-2026",
+      "title": "Xe hoa tươi Đà Lạt diễu hành đêm khai mạc",
+      "category": "le-hoi",
+      "description": "Hiệp hội Hoa Đà Lạt đưa một xe hoa tươi diễu hành trong đêm khai mạc Festival, truyền hình trên VTV1.",
+      "venue_id": "lam-vien",
+      "venue_name": "Quảng trường Lâm Viên",
+      "status": "published",
+      "tentative": false,
+      "sessions": [
+        {
+          "start_at": "2026-12-20T20:00:00+07:00",
+          "end_at": "2026-12-20T22:00:00+07:00",
+          "all_day": false,
+          "end_estimated": true
+        }
+      ],
+      "source_url": "https://dalatevent.com/festivalhoadalat2026/",
+      "source_note": "Chương trình của Hiệp hội Hoa Đà Lạt trong Festival Hoa 2026 (trang của Hiệp hội: dalatevent.com/festivalhoadalat2026), đọc ngày 29.11.2026",
+      "verified_at": "2026-11-29",
+      "updated_at": "2026-11-29T18:50:00+07:00",
+      "organizer": "Hiệp hội Hoa Đà Lạt",
+      "organizer_en": "Dalat Flower Association",
+      "title_en": "Dalat fresh-flower float in the opening-night parade",
+      "description_en": "The Dalat Flower Association sends a fresh-flower float to the opening-night parade, broadcast on VTV1.",
+      "venue_name_en": "Lam Vien Square",
+      "note": "Diễn ra trong chương trình đêm khai mạc; giờ diễu hành cụ thể theo kịch bản của Ban Tổ chức.",
+      "note_en": "Part of the opening-night programme; the exact parade time follows the organisers' running order."
+    },
+    {
+      "id": "hh-khong-gian-hoa-khu-c",
+      "series": "festival-hoa-da-lat-2026",
+      "title": "Không gian hoa đối diện chùa Quan Thế Âm",
+      "category": "khong-gian-hoa",
+      "description": "Tiểu cảnh hoa tươi nghệ thuật rộng 1.000 m² của Hiệp hội Hoa Đà Lạt, trưng bày giống hoa và lá trang trí mới như Arum, cúc, hồng, cát tường, lan Hồ Điệp, Begonia. Có 11 không gian hoa của các đơn vị sản xuất và 11 chậu hoa dự thi tác phẩm đẹp.",
+      "venue_id": "xuan-huong",
+      "venue_name": "Khu C hồ Xuân Hương, đối diện chùa Quan Thế Âm",
+      "status": "published",
+      "tentative": false,
+      "sessions": [
+        {
+          "start_at": "2026-12-12T00:00:00+07:00",
+          "end_at": "2027-01-03T23:59:00+07:00",
+          "all_day": true
+        }
+      ],
+      "source_url": "https://dalatevent.com/festivalhoadalat2026/",
+      "source_note": "Chương trình của Hiệp hội Hoa Đà Lạt trong Festival Hoa 2026 (trang của Hiệp hội: dalatevent.com/festivalhoadalat2026), đọc ngày 29.11.2026",
+      "verified_at": "2026-11-29",
+      "updated_at": "2026-11-29T18:50:00+07:00",
+      "organizer": "Hiệp hội Hoa Đà Lạt",
+      "organizer_en": "Dalat Flower Association",
+      "title_en": "Flower space opposite Quan The Am Pagoda",
+      "description_en": "A 1,000 m² artistic fresh-flower landscape by the Dalat Flower Association showing new flower varieties and decorative foliage such as arum, chrysanthemum, rose, lisianthus, Phalaenopsis and begonia, with 11 flower spaces from growers and 11 pots in a best-display contest.",
+      "venue_name_en": "Zone C, Xuan Huong Lake, opposite Quan The Am Pagoda"
+    },
+    {
+      "id": "hh-hoa-nghe-thuat",
+      "series": "festival-hoa-da-lat-2026",
+      "title": "Triển lãm hoa tươi nghệ thuật quốc tế",
+      "category": "trien-lam",
+      "description": "12 florist quốc tế và các nghệ nhân cắm hoa hàng đầu Việt Nam trình diễn tác phẩm và áo hoa nghệ thuật cùng các hoa hậu; có workshop kỹ thuật cắm hoa và tọa đàm kinh doanh hoa.",
+      "venue_id": "cddl",
+      "venue_name": "Trường Cao đẳng Đà Lạt",
+      "status": "published",
+      "tentative": false,
+      "sessions": [
+        {
+          "start_at": "2026-12-16T00:00:00+07:00",
+          "end_at": "2026-12-23T23:59:00+07:00",
+          "all_day": true
+        }
+      ],
+      "source_url": "https://dalatevent.com/festivalhoadalat2026/",
+      "source_note": "Chương trình của Hiệp hội Hoa Đà Lạt trong Festival Hoa 2026 (trang của Hiệp hội: dalatevent.com/festivalhoadalat2026), đọc ngày 29.11.2026",
+      "verified_at": "2026-11-29",
+      "updated_at": "2026-11-29T18:50:00+07:00",
+      "organizer": "Hiệp hội Hoa Đà Lạt",
+      "organizer_en": "Dalat Flower Association",
+      "title_en": "International Fresh-Flower Art Exhibition",
+      "description_en": "12 international florists and leading Vietnamese flower artists present showcase pieces and flower-art dresses with beauty queens, plus flower-arranging workshops and a flower business talk.",
+      "venue_name_en": "Da Lat College",
+      "cta_url": "https://dalatevent.com/festivalhoadalat2026/dang-ky-chuong-trinh.html",
+      "cta_label": "Đăng ký tham dự",
+      "cta_label_en": "Register"
+    },
+    {
+      "id": "hh-lan-ho-diep",
+      "series": "festival-hoa-da-lat-2026",
+      "title": "Triển lãm quốc tế hoa lan Hồ Điệp Lâm Đồng",
+      "category": "trien-lam",
+      "description": "Triển lãm rộng 2.000 m² với 20 tiểu cảnh lan Hồ Điệp và các gian hàng của doanh nghiệp Việt Nam, Đài Loan, Hà Lan, Trung Quốc. Có thi tiểu cảnh và gian hàng đẹp, hội thảo xuất khẩu và kết nối giao thương.",
+      "venue_id": "cddl",
+      "venue_name": "Trường Cao đẳng Đà Lạt",
+      "status": "published",
+      "tentative": false,
+      "sessions": [
+        {
+          "start_at": "2026-12-17T00:00:00+07:00",
+          "end_at": "2026-12-23T23:59:00+07:00",
+          "all_day": true
+        }
+      ],
+      "source_url": "https://dalatevent.com/festivalhoadalat2026/",
+      "source_note": "Chương trình của Hiệp hội Hoa Đà Lạt trong Festival Hoa 2026 (trang của Hiệp hội: dalatevent.com/festivalhoadalat2026), đọc ngày 29.11.2026",
+      "verified_at": "2026-11-29",
+      "updated_at": "2026-11-29T18:50:00+07:00",
+      "organizer": "Hiệp hội Hoa Đà Lạt",
+      "organizer_en": "Dalat Flower Association",
+      "title_en": "Lam Dong International Phalaenopsis Orchid Exhibition",
+      "description_en": "A 2,000 m² exhibition with 20 Phalaenopsis landscapes and booths from companies in Vietnam, Taiwan, the Netherlands and China, with a best landscape and booth contest, an export seminar and business matching.",
+      "venue_name_en": "Da Lat College",
+      "cta_url": "https://dalatevent.com/festivalhoadalat2026/dang-ky-chuong-trinh.html",
+      "cta_label": "Đăng ký tham dự",
+      "cta_label_en": "Register"
+    },
+    {
+      "id": "hh-xe-dap-hoa",
+      "series": "festival-hoa-da-lat-2026",
+      "title": "Xe đạp hoa tri ân hơn 1.000 shop hoa, vựa hoa",
+      "category": "le-hoi",
+      "description": "Dự kiến hơn 100 xe đạp trang trí hoa tươi trong khu triển lãm, du khách có thể đạp xe tham quan. Chương trình tri ân hơn 1.000 shop hoa, vựa hoa từ 34 tỉnh thành; sau sự kiện, xe được trao tặng các trường cao đẳng, đại học tại Đà Lạt và ngành giáo dục.",
+      "venue_id": "cddl",
+      "venue_name": "Trường Cao đẳng Đà Lạt",
+      "status": "published",
+      "tentative": false,
+      "sessions": [
+        {
+          "start_at": "2026-12-17T00:00:00+07:00",
+          "end_at": "2026-12-23T23:59:00+07:00",
+          "all_day": true
+        }
+      ],
+      "source_url": "https://dalatevent.com/festivalhoadalat2026/",
+      "source_note": "Chương trình của Hiệp hội Hoa Đà Lạt trong Festival Hoa 2026 (trang của Hiệp hội: dalatevent.com/festivalhoadalat2026), đọc ngày 29.11.2026",
+      "verified_at": "2026-11-29",
+      "updated_at": "2026-11-29T18:50:00+07:00",
+      "organizer": "Hiệp hội Hoa Đà Lạt",
+      "organizer_en": "Dalat Flower Association",
+      "title_en": "Flower bicycles honouring 1,000+ flower shops and wholesalers",
+      "description_en": "More than 100 bicycles decorated with fresh flowers are planned in the exhibition area, and visitors can ride them around. The programme honours 1,000+ flower shops and wholesalers from 34 provinces; afterwards the bicycles are donated to colleges and universities in Da Lat and the education sector.",
+      "venue_name_en": "Da Lat College"
+    },
+    {
+      "id": "hh-tour-sac-hoa",
+      "series": "festival-hoa-da-lat-2026",
+      "title": "Tour “Đà Lạt muôn màu sắc hoa”",
+      "category": "khong-gian-hoa",
+      "description": "Tham quan các trang trại hoa công nghệ cao tiêu biểu như Dalat Evergreen, Trường Hoàng, Thanh Hà, THT Orchid, L'amour, Chi An, YSA, Doly Farm, LangBiang Farm, cùng một số điểm sản xuất sen đá và hoa chậu.",
+      "venue_id": null,
+      "venue_name": "Các trang trại hoa công nghệ cao tại Đà Lạt",
+      "status": "published",
+      "tentative": false,
+      "sessions": [
+        {
+          "start_at": "2026-12-10T00:00:00+07:00",
+          "end_at": "2026-12-31T23:59:00+07:00",
+          "all_day": true
+        }
+      ],
+      "source_url": "https://dalatevent.com/festivalhoadalat2026/",
+      "source_note": "Chương trình của Hiệp hội Hoa Đà Lạt trong Festival Hoa 2026 (trang của Hiệp hội: dalatevent.com/festivalhoadalat2026), đọc ngày 29.11.2026",
+      "verified_at": "2026-11-29",
+      "updated_at": "2026-11-29T18:50:00+07:00",
+      "organizer": "Hiệp hội Hoa Đà Lạt",
+      "organizer_en": "Dalat Flower Association",
+      "title_en": "“Dalat – A Spectrum of Flower Colours” tour",
+      "description_en": "Visits to leading high-tech flower farms such as Dalat Evergreen, Truong Hoang, Thanh Ha, THT Orchid, L'amour, Chi An, YSA, Doly Farm and LangBiang Farm, plus some succulent and potted-flower growers.",
+      "venue_name_en": "High-tech flower farms in Da Lat",
+      "note": "Đăng ký tham dự với Hiệp hội Hoa Đà Lạt trước 10.12.2026 tại dalatevent.com/festivalhoadalat2026. Chỗ dự theo xác nhận của Ban Tổ chức.",
+      "note_en": "Register with the Dalat Flower Association by 10 Dec 2026 at dalatevent.com/festivalhoadalat2026. Places are confirmed by the organisers.",
+      "cta_url": "https://dalatevent.com/festivalhoadalat2026/dang-ky-chuong-trinh.html",
+      "cta_label": "Đăng ký tham dự",
+      "cta_label_en": "Register"
+    },
+    {
+      "id": "hh-tour-vietravel",
+      "series": "festival-hoa-da-lat-2026",
+      "title": "Tour trải nghiệm Festival và vùng sản xuất hoa (Vietravel)",
+      "category": "khac",
+      "description": "Tour 4 ngày 3 đêm do Hiệp hội Hoa Đà Lạt phối hợp Vietravel: tham gia các chương trình Festival Hoa 2026 và tham quan vùng sản xuất hoa tươi lớn nhất cả nước tại Lâm Đồng.",
+      "venue_id": null,
+      "venue_name": "Đà Lạt và các vùng hoa tại Lâm Đồng",
+      "status": "published",
+      "tentative": false,
+      "sessions": [
+        {
+          "start_at": "2026-12-17T00:00:00+07:00",
+          "end_at": "2026-12-20T23:59:00+07:00",
+          "all_day": true
+        }
+      ],
+      "source_url": "https://dalatevent.com/festivalhoadalat2026/",
+      "source_note": "Chương trình của Hiệp hội Hoa Đà Lạt trong Festival Hoa 2026 (trang của Hiệp hội: dalatevent.com/festivalhoadalat2026), đọc ngày 29.11.2026",
+      "verified_at": "2026-11-29",
+      "updated_at": "2026-11-29T18:50:00+07:00",
+      "organizer": "Hiệp hội Hoa Đà Lạt",
+      "organizer_en": "Dalat Flower Association",
+      "title_en": "Festival and flower-growing region tour (Vietravel)",
+      "description_en": "A 4-day, 3-night tour by the Dalat Flower Association with Vietravel: join Flower Festival 2026 programmes and visit the country's largest fresh-flower growing region in Lam Dong.",
+      "venue_name_en": "Da Lat and flower-growing areas in Lam Dong",
+      "note": "Đăng ký tham dự với Hiệp hội Hoa Đà Lạt trước 10.12.2026 tại dalatevent.com/festivalhoadalat2026. Chỗ dự theo xác nhận của Ban Tổ chức.",
+      "note_en": "Register with the Dalat Flower Association by 10 Dec 2026 at dalatevent.com/festivalhoadalat2026. Places are confirmed by the organisers.",
+      "cta_url": "https://dalatevent.com/festivalhoadalat2026/dang-ky-chuong-trinh.html",
+      "cta_label": "Đăng ký tham dự",
+      "cta_label_en": "Register"
+    },
+    {
+      "id": "hh-open-apollo",
+      "series": "festival-hoa-da-lat-2026",
+      "title": "Apollo Open Day Orchid 2026",
+      "category": "trien-lam",
+      "description": "Ngày mở cửa của Công ty TNHH Apollo, hội viên Hiệp hội Hoa Đà Lạt: tham quan các giống lan Hồ Điệp.",
+      "venue_id": null,
+      "venue_name": "Công ty TNHH Apollo",
+      "status": "published",
+      "tentative": false,
+      "sessions": [
+        {
+          "start_at": "2026-12-17T00:00:00+07:00",
+          "end_at": "2026-12-19T23:59:00+07:00",
+          "all_day": true
+        }
+      ],
+      "source_url": "https://dalatevent.com/festivalhoadalat2026/",
+      "source_note": "Chương trình của Hiệp hội Hoa Đà Lạt trong Festival Hoa 2026 (trang của Hiệp hội: dalatevent.com/festivalhoadalat2026), đọc ngày 29.11.2026",
+      "verified_at": "2026-11-29",
+      "updated_at": "2026-11-29T18:50:00+07:00",
+      "organizer": "Hiệp hội Hoa Đà Lạt",
+      "organizer_en": "Dalat Flower Association",
+      "title_en": "Apollo Open Day Orchid 2026",
+      "description_en": "Open day at Apollo Co., Ltd., a member of the Dalat Flower Association: visit its Phalaenopsis orchids.",
+      "venue_name_en": "Apollo Co., Ltd.",
+      "note": "Đăng ký tham dự với Hiệp hội Hoa Đà Lạt trước 10.12.2026 tại dalatevent.com/festivalhoadalat2026. Chỗ dự theo xác nhận của Ban Tổ chức. Địa chỉ và giờ đón khách theo hướng dẫn của Hiệp hội.",
+      "note_en": "Register with the Dalat Flower Association by 10 Dec 2026 at dalatevent.com/festivalhoadalat2026. Places are confirmed by the organisers. Address and visiting hours as advised by the Association.",
+      "cta_url": "https://dalatevent.com/festivalhoadalat2026/dang-ky-chuong-trinh.html",
+      "cta_label": "Đăng ký tham dự",
+      "cta_label_en": "Register"
+    },
+    {
+      "id": "hh-open-chi-an",
+      "series": "festival-hoa-da-lat-2026",
+      "title": "Hoa Chi An Open Day 2026",
+      "category": "trien-lam",
+      "description": "Ngày mở cửa của Công ty TNHH Hoa Chi An, hội viên Hiệp hội Hoa Đà Lạt: tham quan các giống hoa mới như Calla Lily, Lily, hồng môn, thược dược.",
+      "venue_id": null,
+      "venue_name": "Công ty TNHH Hoa Chi An, Bãi Ruộng 2, Lạc Dương",
+      "status": "published",
+      "tentative": false,
+      "sessions": [
+        {
+          "start_at": "2026-12-17T00:00:00+07:00",
+          "end_at": "2026-12-20T23:59:00+07:00",
+          "all_day": true
+        }
+      ],
+      "source_url": "https://dalatevent.com/festivalhoadalat2026/",
+      "source_note": "Chương trình của Hiệp hội Hoa Đà Lạt trong Festival Hoa 2026 (trang của Hiệp hội: dalatevent.com/festivalhoadalat2026), đọc ngày 29.11.2026",
+      "verified_at": "2026-11-29",
+      "updated_at": "2026-11-29T18:50:00+07:00",
+      "organizer": "Hiệp hội Hoa Đà Lạt",
+      "organizer_en": "Dalat Flower Association",
+      "title_en": "Hoa Chi An Open Day 2026",
+      "description_en": "Open day at Hoa Chi An Co., Ltd., a member of the Dalat Flower Association: see new varieties such as calla lily, lily, anthurium and dahlia.",
+      "venue_name_en": "Hoa Chi An Co., Ltd., Bai Ruong 2, Lac Duong",
+      "note": "Đăng ký tham dự với Hiệp hội Hoa Đà Lạt trước 10.12.2026 tại dalatevent.com/festivalhoadalat2026. Chỗ dự theo xác nhận của Ban Tổ chức. Giờ đón khách theo hướng dẫn của Hiệp hội.",
+      "note_en": "Register with the Dalat Flower Association by 10 Dec 2026 at dalatevent.com/festivalhoadalat2026. Places are confirmed by the organisers. Visiting hours as advised by the Association.",
+      "cta_url": "https://dalatevent.com/festivalhoadalat2026/dang-ky-chuong-trinh.html",
+      "cta_label": "Đăng ký tham dự",
+      "cta_label_en": "Register"
+    },
+    {
+      "id": "hh-open-tht",
+      "series": "festival-hoa-da-lat-2026",
+      "title": "THT Open Day 2026",
+      "category": "trien-lam",
+      "description": "Ngày mở cửa của Công ty CP Nông trại THT, hội viên Hiệp hội Hoa Đà Lạt: giới thiệu lan Hồ Điệp, kỹ thuật nhuộm hoa và ứng dụng AI trong nông nghiệp.",
+      "venue_id": null,
+      "venue_name": "Công ty CP Nông trại THT",
+      "status": "published",
+      "tentative": false,
+      "sessions": [
+        {
+          "start_at": "2026-12-18T00:00:00+07:00",
+          "end_at": "2026-12-18T23:59:00+07:00",
+          "all_day": true
+        }
+      ],
+      "source_url": "https://dalatevent.com/festivalhoadalat2026/",
+      "source_note": "Chương trình của Hiệp hội Hoa Đà Lạt trong Festival Hoa 2026 (trang của Hiệp hội: dalatevent.com/festivalhoadalat2026), đọc ngày 29.11.2026",
+      "verified_at": "2026-11-29",
+      "updated_at": "2026-11-29T18:50:00+07:00",
+      "organizer": "Hiệp hội Hoa Đà Lạt",
+      "organizer_en": "Dalat Flower Association",
+      "title_en": "THT Open Day 2026",
+      "description_en": "Open day at THT Farm JSC, a member of the Dalat Flower Association: Phalaenopsis orchids, flower-dyeing techniques and AI in agriculture.",
+      "venue_name_en": "THT Farm JSC",
+      "note": "Đăng ký tham dự với Hiệp hội Hoa Đà Lạt trước 10.12.2026 tại dalatevent.com/festivalhoadalat2026. Chỗ dự theo xác nhận của Ban Tổ chức. Địa chỉ và giờ đón khách theo hướng dẫn của Hiệp hội.",
+      "note_en": "Register with the Dalat Flower Association by 10 Dec 2026 at dalatevent.com/festivalhoadalat2026. Places are confirmed by the organisers. Address and visiting hours as advised by the Association.",
+      "cta_url": "https://dalatevent.com/festivalhoadalat2026/dang-ky-chuong-trinh.html",
+      "cta_label": "Đăng ký tham dự",
+      "cta_label_en": "Register"
+    },
+    {
+      "id": "hh-gala",
+      "series": "festival-hoa-da-lat-2026",
+      "title": "Đêm gala “Vũ Điệu Sắc Hoa”",
+      "category": "le-hoi",
+      "description": "Đêm tôn vinh, tri ân và kết nối người trồng hoa, người yêu hoa: nhà vườn lan Hồ Điệp từ Đài Loan và Hà Lan, các shop hoa, vựa hoa, doanh nghiệp; hơn 10 florist quốc tế cùng các hoa hậu trình diễn thời trang hoa tươi.",
+      "venue_id": "cddl",
+      "venue_name": "Trường Cao đẳng Đà Lạt",
+      "status": "published",
+      "tentative": false,
+      "sessions": [
+        {
+          "start_at": "2026-12-18T00:00:00+07:00",
+          "end_at": "2026-12-18T23:59:00+07:00",
+          "all_day": true,
+          "time_label": "buổi tối",
+          "time_label_en": "evening"
+        }
+      ],
+      "source_url": "https://dalatevent.com/festivalhoadalat2026/",
+      "source_note": "Chương trình của Hiệp hội Hoa Đà Lạt trong Festival Hoa 2026 (trang của Hiệp hội: dalatevent.com/festivalhoadalat2026), đọc ngày 29.11.2026",
+      "verified_at": "2026-11-29",
+      "updated_at": "2026-11-29T18:50:00+07:00",
+      "organizer": "Hiệp hội Hoa Đà Lạt",
+      "organizer_en": "Dalat Flower Association",
+      "title_en": "“Dance of Flower Colours” gala night",
+      "description_en": "An evening to honour, thank and connect flower growers and flower lovers: Phalaenopsis farms from Taiwan and the Netherlands, flower shops, wholesalers and companies; 10+ international florists and beauty queens in a fresh-flower fashion show.",
+      "venue_name_en": "Da Lat College",
+      "note": "Sự kiện bán vé. Đăng ký với Hiệp hội Hoa Đà Lạt trước 23:59 ngày 10.12.2026; giờ đón khách, chỗ ngồi và phí theo xác nhận của Ban Tổ chức.",
+      "note_en": "Ticketed event. Register with the Dalat Flower Association before 23:59 on 10 Dec 2026; arrival time, seating and fee as confirmed by the organisers.",
+      "cta_url": "https://dalatevent.com/festivalhoadalat2026/dang-ky-gala.html",
+      "cta_label": "Đăng ký dự gala",
+      "cta_label_en": "Register for the gala"
+    },
+    {
+      "id": "hh-mai-anh-dao",
+      "series": "festival-hoa-da-lat-2026",
+      "title": "Trồng 34 cây mai anh đào chào mừng Festival",
+      "category": "le-hoi",
+      "description": "34 cây mai anh đào tượng trưng cho 34 đoàn tỉnh, thành về dự Festival Hoa Đà Lạt lần thứ XI.",
+      "venue_id": null,
+      "venue_name": "Không gian hoa bờ hồ Xuân Hương hoặc phường Lâm Viên",
+      "status": "published",
+      "tentative": true,
+      "sessions": [
+        {
+          "start_at": "2026-12-19T00:00:00+07:00",
+          "end_at": "2026-12-19T23:59:00+07:00",
+          "all_day": true,
+          "time_label": "buổi sáng",
+          "time_label_en": "morning"
+        }
+      ],
+      "source_url": "https://dalatevent.com/festivalhoadalat2026/",
+      "source_note": "Chương trình của Hiệp hội Hoa Đà Lạt trong Festival Hoa 2026 (trang của Hiệp hội: dalatevent.com/festivalhoadalat2026), đọc ngày 29.11.2026",
+      "verified_at": "2026-11-29",
+      "updated_at": "2026-11-29T18:50:00+07:00",
+      "organizer": "Hiệp hội Hoa Đà Lạt",
+      "organizer_en": "Dalat Flower Association",
+      "title_en": "Planting 34 cherry blossom trees to welcome the Festival",
+      "description_en": "34 cherry blossom trees symbolising the 34 provincial delegations coming to the 11th Da Lat Flower Festival.",
+      "venue_name_en": "Flower space by Xuan Huong Lake or Lam Vien ward",
+      "note": "Địa điểm chưa chốt (bờ hồ Xuân Hương hoặc phường Lâm Viên), theo thông báo của Hiệp hội Hoa Đà Lạt.",
+      "note_en": "Location not final (by Xuan Huong Lake or in Lam Vien ward); follow the Dalat Flower Association's announcement.",
+      "cta_url": "https://dalatevent.com/festivalhoadalat2026/dang-ky-chuong-trinh.html",
+      "cta_label": "Đăng ký tham dự",
+      "cta_label_en": "Register"
+    },
+    {
+      "id": "hh-20-nam",
+      "series": "festival-hoa-da-lat-2026",
+      "title": "Lễ kỷ niệm 20 năm thành lập Hiệp hội Hoa Đà Lạt",
+      "category": "le-hoi",
+      "description": "Kỷ niệm 20 năm thành lập Hiệp hội, tri ân những người đóng góp cho ngành hoa và ra mắt Câu lạc bộ những người làm hoa và yêu hoa Đà Lạt tại 34 tỉnh thành; trao chứng nhận cho các công ty sản xuất lan Hồ Điệp chất lượng cao tại Lâm Đồng.",
+      "venue_id": "cddl",
+      "venue_name": "Trường Cao đẳng Đà Lạt",
+      "status": "published",
+      "tentative": false,
+      "sessions": [
+        {
+          "start_at": "2026-12-19T18:00:00+07:00",
+          "end_at": "2026-12-19T21:00:00+07:00",
+          "all_day": false,
+          "end_estimated": true
+        }
+      ],
+      "source_url": "https://dalatevent.com/festivalhoadalat2026/",
+      "source_note": "Chương trình của Hiệp hội Hoa Đà Lạt trong Festival Hoa 2026 (trang của Hiệp hội: dalatevent.com/festivalhoadalat2026), đọc ngày 29.11.2026",
+      "verified_at": "2026-11-29",
+      "updated_at": "2026-11-29T18:50:00+07:00",
+      "organizer": "Hiệp hội Hoa Đà Lạt",
+      "organizer_en": "Dalat Flower Association",
+      "title_en": "20th anniversary of the Dalat Flower Association",
+      "description_en": "The Association's 20th anniversary: thanks to contributors to the flower industry, launch of the club of Dalat flower growers and lovers across 34 provinces and cities, and certificates for high-quality Phalaenopsis producers in Lam Dong.",
+      "venue_name_en": "Da Lat College",
+      "note": "Chỗ dự phụ thuộc sức chứa và phân bổ của Ban Tổ chức. Đăng ký với Hiệp hội Hoa Đà Lạt trước 10.12.2026.",
+      "note_en": "Places depend on capacity and allocation by the organisers. Register with the Dalat Flower Association by 10 Dec 2026.",
+      "cta_url": "https://dalatevent.com/festivalhoadalat2026/dang-ky-chuong-trinh.html",
+      "cta_label": "Đăng ký tham dự",
+      "cta_label_en": "Register"
     }
   ],
   "geo_attribution": "Tọa độ địa điểm: © OpenStreetMap contributors (ODbL)"

@@ -2,8 +2,8 @@
   "schema": 1,
   "about": "Các sự kiện khác đang và sắp diễn ra tại Đà Lạt (ngoài chương trình Festival Hoa trong events.json). Mỗi mục có ngày bắt đầu và kết thúc để lọc theo ngày.",
   "timezone": "Asia/Ho_Chi_Minh",
-  "updated_at": "2026-11-29T05:50:00+07:00",
-  "updated_label": "29.11.2026",
+  "updated_at": "2026-11-30T05:50:00+07:00",
+  "updated_label": "30.11.2026",
   "items": [
     {
       "title": "Mùa hội cỏ hồng Lang Biang năm 2026",
@@ -38,6 +38,17 @@
       "title_en": "Prenn Trail Summit 2026 trail race",
       "venue_en": "Prenn Waterfall (Tea Resort Prenn), foot of Prenn Pass – Da Lat",
       "desc_en": "Season 4 of the trail running race organised by Unique Events & Media. The course runs from the Di Linh plateau up to the Lam Vien plateau and finishes at Prenn Waterfall."
+    },
+    {
+      "title": "Giải chạy Cầu Đất Hybrid Run 2026",
+      "start_date": "2026-12-26",
+      "end_date": "2026-12-27",
+      "venue": "Khu vực Cầu Đất, phường Xuân Trường – Đà Lạt",
+      "when": "26 — 27.12.2026",
+      "desc": "Mùa giải đầu tiên của giải chạy kết hợp đường nhựa và đường mòn giữa vùng chè, cà phê Cầu Đất, với ba cự ly 5, 15 và 30 km. UBND phường Xuân Trường – Đà Lạt là đơn vị chủ nhà; giải là hoạt động chào mừng Festival Hoa Đà Lạt 2026.",
+      "title_en": "Cau Dat Hybrid Run 2026",
+      "venue_en": "Cau Dat area, Xuan Truong – Da Lat Ward",
+      "desc_en": "First edition of a race combining road and trail through the tea and coffee country of Cau Dat, with three distances: 5, 15 and 30 km. Hosted by the People's Committee of Xuan Truong – Da Lat Ward; the race is an activity welcoming the 2026 Dalat Flower Festival."
     }
   ]
 }

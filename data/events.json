@@ -2,7 +2,7 @@
   "schema": 1,
   "about": "Nguồn dữ liệu sự kiện của DalatEvent. Sửa file này rồi chạy `npm run validate:data`. Mô tả các trường: docs/architecture.md.",
   "timezone": "Asia/Ho_Chi_Minh",
-  "updated_at": "2026-11-29T19:15:00+07:00",
+  "updated_at": "2026-11-30T05:50:00+07:00",
   "series": [
     {
       "id": "festival-hoa-da-lat-2026",
@@ -85,6 +85,15 @@
       "lng": 108.4527,
       "name_en": "Da Lat College (109 Yersin)",
       "geo_source": "© OpenStreetMap contributors (ODbL), tra cứu ngày 29.11.2026; cơ sở 109 Yersin do quản trị DalatEvent xác nhận ngày 29.11.2026"
+    },
+    {
+      "id": "dalat-palace",
+      "name": "Dalat Palace Heritage Hotel",
+      "map_query": "Dalat Palace Heritage Hotel, 2 Trần Phú, Đà Lạt",
+      "lat": 11.93781,
+      "lng": 108.44032,
+      "geo_source": "Theo dữ liệu Top list DalatEvent (Dalat Palace Heritage Hotel, 2 Trần Phú), tra cứu ngày 30.11.2026",
+      "name_en": "Dalat Palace Heritage Hotel"
     }
   ],
   "events": [
@@ -711,30 +720,28 @@
       "title": "Đêm gala “Vũ Điệu Sắc Hoa”",
       "category": "le-hoi",
       "description": "Đêm tôn vinh, tri ân và kết nối người trồng hoa, người yêu hoa: nhà vườn lan Hồ Điệp từ Đài Loan và Hà Lan, các shop hoa, vựa hoa, doanh nghiệp; hơn 10 florist quốc tế cùng các hoa hậu trình diễn thời trang hoa tươi.",
-      "venue_id": "cddl",
-      "venue_name": "Trường Cao đẳng Đà Lạt",
+      "venue_id": "dalat-palace",
+      "venue_name": "Dalat Palace",
       "status": "published",
       "tentative": false,
       "sessions": [
         {
-          "start_at": "2026-12-18T00:00:00+07:00",
-          "end_at": "2026-12-18T23:59:00+07:00",
-          "all_day": true,
-          "time_label": "buổi tối",
-          "time_label_en": "evening"
+          "start_at": "2026-12-18T18:00:00+07:00",
+          "end_at": "2026-12-18T21:00:00+07:00",
+          "all_day": false
         }
       ],
       "source_url": "https://dalatevent.com/festivalhoadalat2026/",
-      "source_note": "Chương trình của Hiệp hội Hoa Đà Lạt trong Festival Hoa 2026 (trang của Hiệp hội: dalatevent.com/festivalhoadalat2026), đọc ngày 29.11.2026",
-      "verified_at": "2026-11-29",
-      "updated_at": "2026-11-29T18:50:00+07:00",
+      "source_note": "Chương trình của Hiệp hội Hoa Đà Lạt trong Festival Hoa 2026 (trang của Hiệp hội: dalatevent.com/festivalhoadalat2026), đọc ngày 30.11.2026",
+      "verified_at": "2026-11-30",
+      "updated_at": "2026-11-30T05:50:00+07:00",
       "organizer": "Hiệp hội Hoa Đà Lạt",
       "organizer_en": "Dalat Flower Association",
       "title_en": "“Dance of Flower Colours” gala night",
       "description_en": "An evening to honour, thank and connect flower growers and flower lovers: Phalaenopsis farms from Taiwan and the Netherlands, flower shops, wholesalers and companies; 10+ international florists and beauty queens in a fresh-flower fashion show.",
-      "venue_name_en": "Da Lat College",
-      "note": "Sự kiện bán vé. Đăng ký với Hiệp hội Hoa Đà Lạt trước 23:59 ngày 10.12.2026; giờ đón khách, chỗ ngồi và phí theo xác nhận của Ban Tổ chức.",
-      "note_en": "Ticketed event. Register with the Dalat Flower Association before 23:59 on 10 Dec 2026; arrival time, seating and fee as confirmed by the organisers.",
+      "venue_name_en": "Dalat Palace Heritage Hotel",
+      "note": "Sự kiện bán vé. Theo trang đăng ký của Hiệp hội: 2.000.000đ/người lớn nếu đăng ký đến hết 05.12.2026, từ 06.12 là 2.500.000đ; đăng ký đóng lúc 23:59 ngày 10.12.2026. Ban Tổ chức gọi xác nhận chỗ ngồi và hướng dẫn thanh toán. Vé gala không gồm Lễ kỷ niệm 20 năm buổi chiều.",
+      "note_en": "Ticketed event. Per the Association's registration page: VND 2,000,000 per adult if you register by 5 Dec 2026, VND 2,500,000 from 6 Dec; registration closes at 23:59 on 10 Dec 2026. The organisers call to confirm seating and payment. The gala ticket does not include the afternoon 20th-anniversary ceremony.",
       "cta_url": "https://dalatevent.com/festivalhoadalat2026/dang-ky-gala.html",
       "cta_label": "Đăng ký dự gala",
       "cta_label_en": "Register for the gala"
@@ -779,27 +786,26 @@
       "title": "Lễ kỷ niệm 20 năm thành lập Hiệp hội Hoa Đà Lạt",
       "category": "le-hoi",
       "description": "Kỷ niệm 20 năm thành lập Hiệp hội, tri ân những người đóng góp cho ngành hoa và ra mắt Câu lạc bộ những người làm hoa và yêu hoa Đà Lạt tại 34 tỉnh thành; trao chứng nhận cho các công ty sản xuất lan Hồ Điệp chất lượng cao tại Lâm Đồng.",
-      "venue_id": "cddl",
-      "venue_name": "Trường Cao đẳng Đà Lạt",
+      "venue_id": "dalat-palace",
+      "venue_name": "Dalat Palace",
       "status": "published",
       "tentative": false,
       "sessions": [
         {
-          "start_at": "2026-12-19T18:00:00+07:00",
-          "end_at": "2026-12-19T21:00:00+07:00",
-          "all_day": false,
-          "end_estimated": true
+          "start_at": "2026-12-18T14:00:00+07:00",
+          "end_at": "2026-12-18T16:00:00+07:00",
+          "all_day": false
         }
       ],
       "source_url": "https://dalatevent.com/festivalhoadalat2026/",
-      "source_note": "Chương trình của Hiệp hội Hoa Đà Lạt trong Festival Hoa 2026 (trang của Hiệp hội: dalatevent.com/festivalhoadalat2026), đọc ngày 29.11.2026",
-      "verified_at": "2026-11-29",
-      "updated_at": "2026-11-29T18:50:00+07:00",
+      "source_note": "Chương trình của Hiệp hội Hoa Đà Lạt trong Festival Hoa 2026 (trang của Hiệp hội: dalatevent.com/festivalhoadalat2026), đọc ngày 30.11.2026",
+      "verified_at": "2026-11-30",
+      "updated_at": "2026-11-30T05:50:00+07:00",
       "organizer": "Hiệp hội Hoa Đà Lạt",
       "organizer_en": "Dalat Flower Association",
       "title_en": "20th anniversary of the Dalat Flower Association",
       "description_en": "The Association's 20th anniversary: thanks to contributors to the flower industry, launch of the club of Dalat flower growers and lovers across 34 provinces and cities, and certificates for high-quality Phalaenopsis producers in Lam Dong.",
-      "venue_name_en": "Da Lat College",
+      "venue_name_en": "Dalat Palace Heritage Hotel",
       "note": "Chỗ dự phụ thuộc sức chứa và phân bổ của Ban Tổ chức. Đăng ký với Hiệp hội Hoa Đà Lạt trước 10.12.2026.",
       "note_en": "Places depend on capacity and allocation by the organisers. Register with the Dalat Flower Association by 10 Dec 2026.",
       "cta_url": "https://dalatevent.com/festivalhoadalat2026/dang-ky-chuong-trinh.html",

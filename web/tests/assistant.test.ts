@@ -8,7 +8,8 @@ import { fold } from "../src/utils/search.ts";
 
 const load = (f: string) => JSON.parse(fs.readFileSync(new URL("../../data/" + f, import.meta.url), "utf8"));
 const events = load("events.json");
-const shows = load("shows.json");
+// Lịch show trong repo đổi mỗi sáng (đêm đã qua bị gỡ): dùng bản chụp cố định để kiểm thử không phụ thuộc ngày chạy
+const shows = JSON.parse(fs.readFileSync(new URL("./fixtures/shows.json", import.meta.url), "utf8"));
 const places = listPlaces(events.venues, shows.stages);
 const at = (s: string) => Date.parse(s + "+07:00");
 // Thứ Hai 23.11.2026, 14:00

@@ -6,7 +6,7 @@ import { getData } from "../data/store";
 import { CONTACT_EMAIL, mailto } from "../utils/contact";
 import { Sheet } from "../ui";
 import { FESTIVAL, Program } from "../data/festival";
-import { openDirections, shareText } from "../utils/device";
+import { openDirections, openUrl, shareText } from "../utils/device";
 import { statusOf } from "../utils/time";
 import { catOf } from "./program-card";
 import { IconBookmark, IconPin, IconRoute, IconShare } from "./icons";
@@ -66,6 +66,7 @@ export const ProgramSheet: FC<Props> = ({ program, saved, onClose, onToggleSave,
           ) : (
             <p className="ps-venue"><IconPin size={18} />{p.venue}</p>
           )}
+          {p.organizer && <p className="ps-org">{tr("Đơn vị tổ chức: ", "Organised by: ")}<b>{p.organizer}</b></p>}
           {p.note && <p className="ps-note">{p.note}</p>}
           {p.tentative && !p.note && (
             <p className="ps-note">{tr("Lịch dự kiến, có thể thay đổi. Vui lòng kiểm tra lại trước khi đến.", "Tentative schedule, subject to change. Please check before you go.")}</p>
@@ -78,6 +79,11 @@ export const ProgramSheet: FC<Props> = ({ program, saved, onClose, onToggleSave,
             {p.mapQuery && (
               <button type="button" className="btn btn-line" onClick={() => openDirections(p.mapQuery!)}>
                 <IconRoute size={20} />{tr("Chỉ đường", "Directions")}
+              </button>
+            )}
+            {p.ctaUrl && (
+              <button type="button" className="btn btn-line" onClick={() => openUrl(p.ctaUrl!)}>
+                {p.ctaLabel || tr("Xem chi tiết", "Details")}
               </button>
             )}
             <button

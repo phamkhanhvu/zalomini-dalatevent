@@ -53,7 +53,7 @@ export function validate(doc, shows, hap) {
     for (const v of e.venue_ids || []) if (!venueIds.has(v)) err(`${at}: venue_ids có "${v}" không tồn tại`);
     if (!e.venue_id && !e.venue_name) err(`${at}: cần venue_id hoặc venue_name`);
     // Bản tiếng Anh (tùy chọn): nếu có thì phải là chữ thường, không có thẻ HTML
-    for (const k of ["title_en", "description_en", "venue_name_en", "note_en"]) {
+    for (const k of ["title_en", "description_en", "venue_name_en", "note_en", "organizer_en", "cta_label", "cta_label_en"]) {
       if (e[k] === undefined || e[k] === null) continue;
       if (typeof e[k] !== "string") err(`${at}: ${k} phải là chữ`);
       else if (/[<>]/.test(e[k])) err(`${at}: ${k} không được chứa thẻ HTML`);
@@ -65,6 +65,7 @@ export function validate(doc, shows, hap) {
       else if (new Date(s.end_at) < new Date(s.start_at)) err(`${at}: suất ${i + 1} kết thúc trước khi bắt đầu`);
     }
     if (e.source_url != null && !/^https:\/\//.test(e.source_url)) err(`${at}: source_url phải bắt đầu bằng https://`);
+    if (e.cta_url != null && !/^https:\/\//.test(e.cta_url)) err(`${at}: cta_url phải bắt đầu bằng https://`);
     if (e.verified_at != null && !DAY.test(e.verified_at)) err(`${at}: verified_at phải có dạng 2026-11-23`);
     if (!ISO.test(e.updated_at || "")) err(`${at}: thiếu hoặc sai updated_at`);
     if ((e.status === "postponed" || e.status === "cancelled") && !e.note) err(`${at}: sự kiện hoãn/hủy phải có note giải thích`);

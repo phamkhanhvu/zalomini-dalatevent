@@ -10,13 +10,15 @@ import { IS_NATIVE } from "../utils/device";
 // @ts-ignore — luật áp nội dung quản trị dùng chung với tác vụ trên GitHub
 import { applyCms, FILES as CMS_FILES } from "../../../scripts/cms-apply.mjs";
 
-export interface EventSession { start_at: string; end_at: string; all_day: boolean; end_estimated?: boolean }
+export interface EventSession { start_at: string; end_at: string; all_day: boolean; end_estimated?: boolean; /** Chữ thay cho "trong ngày" khi chỉ biết buổi, ví dụ "buổi tối" */ time_label?: string; time_label_en?: string }
 export interface EventRecord {
   id: string; series?: string; title: string; category: string; description: string;
   venue_id: string | null; venue_ids?: string[]; venue_name: string;
   status: string; tentative: boolean; sessions: EventSession[];
   source_url: string | null; source_note?: string; verified_at: string | null; updated_at: string;
-  note?: string; organizer?: string;
+  note?: string; organizer?: string; organizer_en?: string;
+  /** Nút mở trang đăng ký hoặc chi tiết của đơn vị tổ chức (tùy chọn) */
+  cta_url?: string; cta_label?: string; cta_label_en?: string;
   /** Bản tiếng Anh (tùy chọn) */
   title_en?: string; description_en?: string; venue_name_en?: string; note_en?: string;
 }

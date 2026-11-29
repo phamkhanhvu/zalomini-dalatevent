@@ -163,6 +163,7 @@ em { font-style: normal; color: var(--magenta); }
 .ps-desc { color: var(--ink2); }
 .ps-venue { display: flex; align-items: flex-start; gap: 6px; font-weight: 600; }
 .ps-venue svg { flex: none; margin-top: 2px; color: var(--magenta); }
+.ps-org { font-size: 13px; color: var(--ink2); margin: 0; }
 .ps-note { font-size: 13px; color: var(--ink2); background: #fff1cc; border-radius: 12px; padding: 10px 12px; }
 .ps-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 .ps-actions .btn { flex: 1 1 auto; }

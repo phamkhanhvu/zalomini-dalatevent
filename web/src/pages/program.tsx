@@ -30,8 +30,11 @@ const GALLERY = [
   { src: m9, alt: "Săn ảnh buổi sớm|Early morning photography" },
 ];
 
+/** Chương trình do Hiệp hội Hoa Đà Lạt tổ chức (mã bắt đầu bằng "hh-" trong data/events.json) */
+const isAssoc = (id: string) => id.startsWith("hh-");
+
 const ProgramPage: FC = () => {
-  const [cat, setCat] = useState<CatId | "all">("all");
+  const [cat, setCat] = useState<CatId | "all" | "hh">("all");
   const { sheet, openProgram, toggleSave, saved } = useProgramSheet();
   // Link có ?xem=<mã> (từ mã QR hoặc chia sẻ) mở thẳng chương trình đó
   const [params] = useSearchParams();
@@ -45,10 +48,10 @@ const ProgramPage: FC = () => {
 
   const list = useMemo(
     () =>
-      PROGRAMS.filter((p) => cat === "all" || p.cat === cat).sort(
+      PROGRAMS.filter((p) => cat === "all" || (cat === "hh" ? isAssoc(p.id) : p.cat === cat)).sort(
         (a, b) => new Date(a.start).getTime() - new Date(b.start).getTime()
       ),
-    [cat]
+    [cat, tick]
   );
 
   return (
@@ -65,6 +68,11 @@ const ProgramPage: FC = () => {
               <i style={{ background: c.color }} />{c.label}
             </button>
           ))}
+          {PROGRAMS.some((p) => isAssoc(p.id)) && (
+            <button type="button" role="tab" aria-selected={cat === "hh"} className={"fb" + (cat === "hh" ? " on" : "")} onClick={() => setCat("hh")}>
+              <i style={{ background: "#f0b429" }} />{tr("Hiệp hội Hoa", "Flower Association")}
+            </button>
+          )}
         </div>
       </header>
       <div className="scroll grow">
@@ -74,7 +82,7 @@ const ProgramPage: FC = () => {
           ))}
         </div>
         <p className="muted small pad foot">
-          {tr("Theo cổng thông tin chính thức festivaldalat.lamdongtructuyen.vn, đối chiếu ngày 23.11.2026. Lịch có thể thay đổi.", "Per the official portal festivaldalat.lamdongtructuyen.vn, checked 23.11.2026. Schedules may change.")}
+          {tr("Theo cổng thông tin chính thức festivaldalat.lamdongtructuyen.vn và chương trình của Hiệp hội Hoa Đà Lạt. Lịch có thể thay đổi.", "Per the official portal festivaldalat.lamdongtructuyen.vn and the Dalat Flower Association's programme. Schedule may change.")}
         </p>
         <section className="sec sec-flush">
           <div className="sec-head pad">

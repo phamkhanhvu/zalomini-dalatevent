@@ -177,7 +177,10 @@ export function recommend(ask: Ask, agenda: AgendaItem[], stages: InStage[], pla
     const pl = from ? whereOf(item) : undefined;
     return { item, price, total: price ? price.perPerson * people : null, km: from && pl ? distanceKm(from, { lat: pl.lat as number, lng: pl.lng as number }) : null };
   });
-  const order = (a: Pick, b: Pick) => (from ? (a.km ?? 1e9) - (b.km ?? 1e9) : 0) || Math.max(a.item.start, now) - Math.max(b.item.start, now) || a.item.title.localeCompare(b.item.title, "vi");
+  // Việc bắt đầu ngay trong khoảng được hỏi (lễ khai mạc, đêm diễn) xếp trước không gian kéo dài nhiều ngày,
+  // để những ngày Festival dày lịch không đẩy sự kiện chính ra khỏi danh sách.
+  const fresh = (p: Pick) => (p.item.start >= ask.from ? 0 : 1);
+  const order = (a: Pick, b: Pick) => (from ? (a.km ?? 1e9) - (b.km ?? 1e9) : 0) || fresh(a) - fresh(b) || Math.max(a.item.start, now) - Math.max(b.item.start, now) || a.item.title.localeCompare(b.item.title, "vi");
   const known = picks.filter((p) => p.total !== null);
   const fits = known.filter((p) => ask.budget === null || (p.total as number) <= ask.budget).sort(order);
   const over = known.filter((p) => ask.budget !== null && (p.total as number) > ask.budget).sort(order);

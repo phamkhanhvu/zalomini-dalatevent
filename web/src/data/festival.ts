@@ -61,6 +61,11 @@ export interface Program {
   /** Link nguồn chính thức và ngày đối chiếu, nếu có */
   sourceUrl?: string;
   verifiedAt?: string;
+  /** Đơn vị tổ chức (nếu dữ liệu có ghi) */
+  organizer?: string;
+  /** Nút đăng ký hoặc xem chi tiết ở trang của đơn vị tổ chức */
+  ctaUrl?: string;
+  ctaLabel?: string;
 }
 
 export interface Venue {
@@ -93,7 +98,7 @@ function toProgram(e: EventRecord, mapQuery: string | undefined, now: number): P
   const longRunning = s.all_day && end - start > 60 * 86400000 && start <= now && now <= end;
   let sub: string;
   if (!s.all_day) sub = s.start_at.slice(11, 16);
-  else if (sameDay) sub = tr("trong ngày", "all day");
+  else if (sameDay) sub = loc(s, "time_label") || tr("trong ngày", "all day");
   else sub = tr("đến ", "until ") + (s.start_at.slice(0, 4) === s.end_at.slice(0, 4) ? dm(s.end_at) : dmy(s.end_at));
   return {
     id: e.id,
@@ -110,6 +115,9 @@ function toProgram(e: EventRecord, mapQuery: string | undefined, now: number): P
     note: loc(e, "note") || undefined,
     sourceUrl: e.source_url || undefined,
     verifiedAt: e.verified_at || undefined,
+    organizer: loc(e, "organizer") || undefined,
+    ctaUrl: e.cta_url && /^https:\/\//.test(e.cta_url) ? e.cta_url : undefined,
+    ctaLabel: loc(e, "cta_label") || undefined,
   };
 }
 

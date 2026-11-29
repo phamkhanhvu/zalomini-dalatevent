@@ -2,7 +2,7 @@
   "schema": 1,
   "about": "Nguồn dữ liệu sự kiện của DalatEvent. Sửa file này rồi chạy `npm run validate:data`. Mô tả các trường: docs/architecture.md.",
   "timezone": "Asia/Ho_Chi_Minh",
-  "updated_at": "2026-11-29T18:50:00+07:00",
+  "updated_at": "2026-11-29T19:15:00+07:00",
   "series": [
     {
       "id": "festival-hoa-da-lat-2026",
@@ -79,12 +79,12 @@
     },
     {
       "id": "cddl",
-      "name": "Trường Cao đẳng Đà Lạt",
-      "map_query": "Trường Cao đẳng Đà Lạt, Đà Lạt",
-      "lat": null,
-      "lng": null,
-      "geo_note": "CẦN XÁC MINH: OpenStreetMap ghi trường có hai cơ sở tại Đà Lạt (109 Yersin và 1 Hoàng Văn Thụ); trang Hiệp hội Hoa chưa ghi cơ sở tổ chức, nên chưa ghi tọa độ. Chỉ đường dùng tên địa điểm.",
-      "name_en": "Da Lat College"
+      "name": "Trường Cao đẳng Đà Lạt (109 Yersin)",
+      "map_query": "Trường Cao đẳng Đà Lạt, 109 Yersin, Đà Lạt",
+      "lat": 11.94639,
+      "lng": 108.4527,
+      "name_en": "Da Lat College (109 Yersin)",
+      "geo_source": "© OpenStreetMap contributors (ODbL), tra cứu ngày 29.11.2026; cơ sở 109 Yersin do quản trị DalatEvent xác nhận ngày 29.11.2026"
     }
   ],
   "events": [

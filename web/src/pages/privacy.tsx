@@ -26,7 +26,7 @@ const PrivacyEn: FC<{ home: () => void }> = ({ home }) => (
       <p>DalatEvent (dalatevent.com) is run by Sense Group in Da Lat, Vietnam. For any request about personal data, contact <Contact />.</p>
 
       <h2 className="h2">Without signing in</h2>
-      <p>You can use the whole site without an account. The site and app use no advertising cookies or third-party trackers. DalatEvent only counts, anonymously, how many times pages are opened and buttons are used (such as directions or offers) per day and platform (web, iPhone, Android), with no user ID, device ID or location, to learn which features are useful. Your device only stores the date it was last counted so a day is not counted twice.</p>
+      <p>You can use the whole site without an account. The site and app use no advertising cookies or third-party trackers, with one exception: the app download page (dalatevent.com/app) carries a Meta Pixel, described under "Third-party services". DalatEvent only counts, anonymously, how many times pages are opened and buttons are used (such as directions or offers) per day and platform (web, iPhone, Android), with no user ID, device ID or location, to learn which features are useful. Your device only stores the date it was last counted so a day is not counted twice.</p>
       <ul>
         <li><b>Your plan</b> is stored in your browser on your device. Clearing browser data removes it.</li>
         <li><b>Plan share links</b> contain the list of items you saved. Anyone with the link can see that list; DalatEvent does not store these links.</li>
@@ -60,6 +60,7 @@ const PrivacyEn: FC<{ home: () => void }> = ({ home }) => (
       <ul>
         <li><b>Google Maps</b>: the Map page embeds Google maps and the directions buttons open Google Maps.</li>
         <li><b>Firebase (Google)</b>: only used when you open sign-in, play the game, or turn on offer notifications in the app.</li>
+        <li><b>Meta (Facebook)</b>: only the app download page (dalatevent.com/app) carries a Meta Pixel, which tells Meta that the page was opened and that the App Store button was tapped, so DalatEvent can measure its adverts. Meta may use cookies for this. No other page of the site, and nothing inside the app, carries it.</li>
         <li><b>GitHub</b>: the latest event data is downloaded from GitHub's servers.</li>
         <li><b>Open-Meteo</b>: the Weather page and the weather strip on the home page load the Da Lat forecast from api.open-meteo.com. The request contains only the coordinates of central Da Lat, not your location.</li>
         <li><b>Website hosting</b> keeps technical access logs (IP address, time, page opened) like any web server.</li>
@@ -90,7 +91,7 @@ const PrivacyPage: FC = () => {
         <p>DalatEvent (dalatevent.com) do Sense Group (Đà Lạt) vận hành. Mọi yêu cầu về dữ liệu cá nhân xin liên hệ <Contact />.</p>
 
         <h2 className="h2">Khi bạn không đăng nhập</h2>
-        <p>Bạn dùng được toàn bộ website mà không cần tài khoản. Website và app không dùng cookie quảng cáo hay mã theo dõi của bên thứ ba. DalatEvent chỉ đếm ẩn danh số lần mở trang và bấm các nút (ví dụ chỉ đường, lấy ưu đãi) theo ngày và nền tảng (web, iPhone, Android), không kèm mã người dùng, mã thiết bị hay vị trí, để biết tính năng nào hữu ích. Máy bạn chỉ ghi ngày đã được đếm để không đếm trùng trong một ngày.</p>
+        <p>Bạn dùng được toàn bộ website mà không cần tài khoản. Website và app không dùng cookie quảng cáo hay mã theo dõi của bên thứ ba, trừ một ngoại lệ: trang giới thiệu tải app (dalatevent.com/app) có gắn Meta Pixel, nêu ở mục "Dịch vụ của bên khác". DalatEvent chỉ đếm ẩn danh số lần mở trang và bấm các nút (ví dụ chỉ đường, lấy ưu đãi) theo ngày và nền tảng (web, iPhone, Android), không kèm mã người dùng, mã thiết bị hay vị trí, để biết tính năng nào hữu ích. Máy bạn chỉ ghi ngày đã được đếm để không đếm trùng trong một ngày.</p>
         <ul>
           <li><b>Lịch trình</b> bạn lưu nằm trong bộ nhớ trình duyệt trên máy bạn. Xóa dữ liệu trình duyệt là mất.</li>
           <li><b>Link chia sẻ lịch trình</b> chứa sẵn danh sách mục bạn đã lưu. Ai có link đều xem được danh sách đó; DalatEvent không lưu link này.</li>
@@ -124,6 +125,7 @@ const PrivacyPage: FC = () => {
         <ul>
           <li><b>Google Maps</b>: trang Bản đồ nhúng bản đồ của Google và nút chỉ đường mở Google Maps.</li>
           <li><b>Firebase (Google)</b>: chỉ được dùng khi bạn mở phần đăng nhập, chơi trò chơi, hoặc bật thông báo ưu đãi trong app.</li>
+          <li><b>Meta (Facebook)</b>: riêng trang giới thiệu tải app (dalatevent.com/app) có gắn Meta Pixel, báo cho Meta biết trang được mở và nút sang App Store được bấm, để DalatEvent đo hiệu quả quảng cáo. Meta có thể dùng cookie cho việc này. Các trang khác của website và bên trong app không gắn.</li>
           <li><b>GitHub</b>: dữ liệu lịch sự kiện mới nhất được tải từ máy chủ của GitHub.</li>
           <li><b>Open-Meteo</b>: trang Thời tiết và dải thời tiết trên trang chủ tải dự báo cho Đà Lạt từ api.open-meteo.com. Yêu cầu chỉ chứa tọa độ trung tâm Đà Lạt, không chứa vị trí của bạn.</li>
           <li><b>Máy chủ lưu trữ website</b> ghi nhật ký truy cập kỹ thuật (địa chỉ IP, thời gian, trang đã mở) như mọi máy chủ web.</li>

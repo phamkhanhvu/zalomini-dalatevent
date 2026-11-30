@@ -5,13 +5,23 @@
  *   Rules bảo đảm: mỗi tài khoản một lần cho mỗi ưu đãi, không vượt số lượt, đúng thời hạn, và hai việc ghi phải đi cùng nhau.
  * - Quản trị viên (admins/{uid}) tạo, sửa, tạm dừng ưu đãi; không sửa được số đã dùng.
  */
-import { cleanDeal, Deal, fromRest, makeCode } from "../utils/deals";
+import { cleanDeal, Deal, fromRest, makeCode, seenAfter, unseenDeals } from "../utils/deals";
 import { loadAccount, session } from "./account";
 
 const REST = "https://firestore.googleapis.com/v1/projects/quay-hang-da-lat/databases/(default)/documents";
 
-/** Ưu đãi đã công bố, đọc công khai */
-export async function fetchPublicDeals(): Promise<Deal[]> {
+/** Ưu đãi đã công bố, đọc công khai. Trang chủ có vài chỗ cùng cần danh sách này nên dùng lại kết quả trong 30 giây. */
+let recent: { at: number; p: Promise<Deal[]> } | null = null;
+export function fetchPublicDeals(fresh = false): Promise<Deal[]> {
+  if (!fresh && recent && Date.now() - recent.at < 30000) return recent.p;
+  const p = loadPublicDeals();
+  recent = { at: Date.now(), p };
+  p.catch(() => {
+    if (recent && recent.p === p) recent = null;
+  });
+  return p;
+}
+async function loadPublicDeals(): Promise<Deal[]> {
   const res = await fetch(REST + ":runQuery", {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -26,6 +36,43 @@ export async function fetchPublicDeals(): Promise<Deal[]> {
     if (deal) out.push(deal);
   }
   return out;
+}
+
+/* ----- Ưu đãi mới: nhớ trên máy những ưu đãi khách đã thấy (không gửi đi đâu) ----- */
+const SEEN_KEY = "dalatevent.deals.seen.v1";
+const SEEN_EVENT = "de-deals-seen";
+function readSeen(): string[] | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(SEEN_KEY) || "null");
+    return Array.isArray(v) ? v.filter((x) => typeof x === "string") : null;
+  } catch {
+    return null;
+  }
+}
+function writeSeen(ids: string[]) {
+  try {
+    localStorage.setItem(SEEN_KEY, JSON.stringify(ids));
+  } catch {
+    /* chế độ riêng tư hoặc hết chỗ: bỏ qua, chỉ mất dấu "mới" */
+  }
+  window.dispatchEvent(new Event(SEEN_EVENT));
+}
+/** Mã các ưu đãi chưa thấy. Lần đầu dùng thì ghi nhận mọi ưu đãi hiện có là đã thấy và trả về rỗng. */
+export function newDealIds(list: Deal[], now = Date.now()): string[] {
+  const seen = readSeen();
+  if (seen === null) {
+    writeSeen(seenAfter(list, null, now));
+    return [];
+  }
+  return unseenDeals(list, seen, now).map((d) => d.id);
+}
+/** Khách đã mở trang ưu đãi: từ giờ các ưu đãi đang hiện không còn là mới */
+export function markDealsSeen(list: Deal[], now = Date.now()) {
+  writeSeen(seenAfter(list, readSeen(), now));
+}
+export function onDealsSeen(fn: () => void): () => void {
+  window.addEventListener(SEEN_EVENT, fn);
+  return () => window.removeEventListener(SEEN_EVENT, fn);
 }
 
 export interface Redemption { code: string; at: number }

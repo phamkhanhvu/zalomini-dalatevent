@@ -87,6 +87,22 @@ export function visibleDeals(list: Deal[], now: number): Deal[] {
     .sort((a, b) => rank[dealState(a, now)] - rank[dealState(b, now)] || a.endAt - b.endAt || a.id.localeCompare(b.id));
 }
 
+/** Ưu đãi "mới" với máy này: đang áp dụng hoặc sắp mở mà chưa nằm trong danh sách đã thấy.
+ *  seen = null là lần đầu dùng: không coi cái nào là mới, để người mới cài không thấy chấm đỏ vô cớ. */
+export function unseenDeals(list: Deal[], seen: readonly string[] | null, now: number): Deal[] {
+  if (!seen) return [];
+  const s = new Set(seen);
+  return list.filter((d) => {
+    const st = dealState(d, now);
+    return (st === "active" || st === "upcoming") && !s.has(d.id);
+  });
+}
+/** Danh sách đã thấy sau khi khách xem các ưu đãi đang hiện; giữ 200 mã gần nhất */
+export function seenAfter(list: Deal[], seen: readonly string[] | null, now: number): string[] {
+  const ids = visibleDeals(list, now).map((d) => d.id);
+  return [...new Set([...(seen || []), ...ids])].slice(-200);
+}
+
 /** Những lỗi quản trị viên cần sửa trước khi lưu một ưu đãi */
 export function dealErrors(d: Deal): string[] {
   const e: string[] = [];

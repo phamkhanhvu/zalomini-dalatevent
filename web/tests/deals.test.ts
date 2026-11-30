@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cleanDeal, dealErrors, dealState, fromRest, makeCode, visibleDeals } from "../src/utils/deals.ts";
+import { cleanDeal, dealErrors, dealState, fromRest, makeCode, seenAfter, unseenDeals, visibleDeals } from "../src/utils/deals.ts";
 
 const T = Date.parse("2026-12-01T10:00:00+07:00");
 const base = { title: "Mua 1 tặng 1", partner: "Quán Thử", summary: "s", terms: "Mỗi bàn một lần", place: "Đà Lạt", startAt: T - 1000, endAt: T + 86400000, limit: 50, count: 3, status: "published", confirmed: true, confirmedNote: "Chị A, 20.11" };
@@ -52,4 +52,18 @@ test("mã đối tác cấp và trang đặt vé: làm sạch, chỉ nhận http
   assert.equal(d.url, "https://maylangthang.com.vn/");
   assert.equal(cleanDeal("mlt-10", { ...base, url: "javascript:alert(1)" })!.url, "");
   assert.equal(cleanDeal("mlt-10", base)!.code, "");
+});
+
+test("ưu đãi mới: lần đầu dùng không có gì mới; sau đó chỉ ưu đãi đang mở hoặc sắp mở mà chưa thấy", () => {
+  const list = [mk({}, "cu"), mk({}, "moi"), mk({ startAt: T + 5000 }, "sap-moi"), mk({ count: 50 }, "het-luot"), mk({ status: "draft" }, "nhap")];
+  assert.deepEqual(unseenDeals(list, null, T), []);
+  assert.deepEqual(unseenDeals(list, ["cu"], T).map((d) => d.id), ["moi", "sap-moi"]);
+  // Xem trang ưu đãi xong thì mọi ưu đãi đang hiện đều thành đã thấy, kể cả cái hết lượt; nháp thì không
+  const seen = seenAfter(list, ["cu", "da-go"], T);
+  assert.deepEqual([...seen].sort(), ["cu", "da-go", "het-luot", "moi", "sap-moi"]);
+  assert.deepEqual(unseenDeals(list, seen, T), []);
+  // Giữ tối đa 200 mã gần nhất
+  const many = Array.from({ length: 260 }, (_, i) => "x" + i);
+  assert.equal(seenAfter([], many, T).length, 200);
+  assert.equal(seenAfter([], many, T)[199], "x259");
 });

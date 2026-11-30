@@ -20,6 +20,7 @@ import f2 from "../static/img/md-dem-nhac-acoustic.jpg";
 import f3 from "../static/img/md-cho-dem.jpg";
 import logoImg from "../static/img/dalatevent-logo.png";
 import { DealsBanner } from "../components/deals-banner";
+import { fetchPublicDeals, newDealIds, onDealsSeen } from "../platform/deals";
 import { WeatherCard } from "../components/weather-card";
 import { ToplistBanner } from "../components/toplist-banner";
 import { GameBanner, SubmitEventCard } from "../components/game-banner";
@@ -33,6 +34,21 @@ const HomePage: FC = () => {
   const { openSnackbar } = useSnackbar();
   const { sheet, openProgram } = useProgramSheet();
   const [tick, setTick] = useState(0);
+  // Số ưu đãi khách chưa thấy, để gắn chấm đỏ ở nút Ưu đãi
+  const [newDeals, setNewDeals] = useState(0);
+  useEffect(() => {
+    let live = true;
+    const count = () =>
+      fetchPublicDeals()
+        .then((l) => live && setNewDeals(newDealIds(l).length))
+        .catch(() => undefined);
+    count();
+    const off = onDealsSeen(count);
+    return () => {
+      live = false;
+      off();
+    };
+  }, []);
   useEffect(() => onDataChange(() => setTick((n) => n + 1)), []);
   const [minute, setMinute] = useState(() => Math.floor(Date.now() / 60000));
   useEffect(() => {
@@ -166,7 +182,7 @@ const HomePage: FC = () => {
               <IconShare /><span>{tr("Chia sẻ", "Share")}</span>
             </button>
             <button type="button" onClick={() => navigate("/uu-dai")}>
-              <IconBookmark /><span>{tr("Ưu đãi", "Offers")}</span>
+              <IconBookmark /><span>{tr("Ưu đãi", "Offers")}{newDeals > 0 && <i className="new-dot" role="img" aria-label={tr(newDeals + " ưu đãi mới", newDeals + " new offers")} />}</span>
             </button>
             <button type="button" onClick={() => navigate("/gui-su-kien")}>
               <IconCompass size={22} /><span>{tr("Gửi sự kiện", "Submit event")}</span>

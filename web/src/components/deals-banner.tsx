@@ -1,7 +1,7 @@
 import React, { FC, useEffect, useRef, useState } from "react";
 import m_deals from "../static/img/mascots/deals.webp";
 import { useNavigate } from "react-router";
-import { fetchPublicDeals } from "../platform/deals";
+import { fetchPublicDeals, newDealIds, onDealsSeen } from "../platform/deals";
 import { Deal, dealState, remaining, visibleDeals } from "../utils/deals";
 import { tr } from "../i18n";
 
@@ -30,8 +30,13 @@ export const DealsBanner: FC = () => {
       live = false;
     };
   }, []);
+  const [, bump] = useState(0);
+  useEffect(() => onDealsSeen(() => bump((x) => x + 1)), []);
   const now = Date.now();
-  const list = (deals || []).filter((d) => dealState(d, now) === "active" || dealState(d, now) === "upcoming");
+  const open = (deals || []).filter((d) => dealState(d, now) === "active" || dealState(d, now) === "upcoming");
+  // Ưu đãi khách chưa thấy lần nào: gắn nhãn "Mới" và đưa lên đầu
+  const fresh = new Set(deals ? newDealIds(deals, now) : []);
+  const list = [...open.filter((d) => fresh.has(d.id)), ...open.filter((d) => !fresh.has(d.id))];
   const n = list.length;
 
   // Tự chuyển slide, dừng khi khách đang chạm hoặc vuốt
@@ -72,7 +77,7 @@ export const DealsBanner: FC = () => {
             <Ticket />
             <img className="mascot" src={m_deals} alt="" aria-hidden="true" />
             <span className="deals-text">
-              <span className="deals-kicker">Dalat Deals · {i + 1}/{n}</span>
+              <span className="deals-kicker">Dalat Deals · {i + 1}/{n}{fresh.has(d.id) && <em className="deals-new">{tr("Mới", "New")}</em>}</span>
               <b>{d.title}</b>
               <i>{d.partner}{dealState(d, now) === "upcoming" ? tr(" · sắp mở", " · coming soon") : tr(" · còn " + remaining(d) + " lượt", " · " + remaining(d) + " left")}</i>
             </span>
@@ -82,7 +87,7 @@ export const DealsBanner: FC = () => {
       </div>
       <div className="deals-foot">
         <span className="deals-dots" aria-hidden="true">{list.map((d, i) => <i key={d.id} className={i === idx ? "on" : ""} />)}</span>
-        <button type="button" className="deals-all" onClick={() => navigate("/uu-dai")}>{tr("Xem tất cả " + n + " ưu đãi", "See all " + n + " offers")} →</button>
+        <button type="button" className="deals-all" onClick={() => navigate("/uu-dai")}>{fresh.size > 0 && <i className="new-dot" aria-hidden="true" />}{fresh.size > 0 ? tr(fresh.size + " ưu đãi mới · xem tất cả " + n, fresh.size + " new · see all " + n) : tr("Xem tất cả " + n + " ưu đãi", "See all " + n + " offers")} →</button>
       </div>
     </section>
   );

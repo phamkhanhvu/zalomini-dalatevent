@@ -6,7 +6,7 @@ import { Sheet, useSnackbar } from "../ui";
 import { shareCard, shareCardMessage } from "../utils/share-card";
 import { openAccount } from "../components/account-panel";
 import { getAccount, onAccount } from "../platform/account";
-import { fetchPublicDeals, myRedemption, redeem, Redemption } from "../platform/deals";
+import { fetchPublicDeals, markDealsSeen, myRedemption, newDealIds, redeem, Redemption } from "../platform/deals";
 import { vnDayMonth, vnTime } from "../utils/agenda";
 import { Deal, dealState, remaining, visibleDeals } from "../utils/deals";
 import { openDirections, openUrl } from "../utils/device";
@@ -59,13 +59,25 @@ const DealsPage: FC = () => {
   const [mine, setMine] = useState<Redemption | null>(null);
   const [agree, setAgree] = useState(false);
   const [busy, setBusy] = useState(false);
-  const load = () => {
+  // Ưu đãi chưa thấy tính một lần khi vào trang, giữ nhãn "Mới" suốt lần xem này rồi mới ghi nhận là đã thấy
+  const [fresh, setFresh] = useState<Set<string> | null>(null);
+  const load = (again = false) => {
     setErr(false);
-    fetchPublicDeals().then(setDeals).catch(() => setErr(true));
+    fetchPublicDeals(again)
+      .then((l) => {
+        setFresh((f) => f || new Set(newDealIds(l)));
+        markDealsSeen(l);
+        setDeals(l);
+      })
+      .catch(() => setErr(true));
   };
-  useEffect(load, []);
+  useEffect(() => load(), []);
   const now = Date.now();
-  const list = useMemo(() => (deals ? visibleDeals(deals, now) : []), [deals, Math.floor(now / 60000)]);
+  const list = useMemo(() => {
+    const l = deals ? visibleDeals(deals, now) : [];
+    // Ưu đãi chưa thấy lên đầu danh sách
+    return fresh && fresh.size ? [...l.filter((d) => fresh.has(d.id)), ...l.filter((d) => !fresh.has(d.id))] : l;
+  }, [deals, fresh, Math.floor(now / 60000)]);
   const signedIn = getAccount().status === "in";
 
   const show = (d: Deal) => {
@@ -96,7 +108,7 @@ const DealsPage: FC = () => {
     setBusy(false);
     if (r.ok) {
       setMine(r.redemption);
-      load();
+      load(true);
     } else if (r.reason === "signin") openAccount();
     else openSnackbar({ text: r.reason === "unavailable" ? tr("Ưu đãi này vừa hết lượt hoặc đã ngừng", "This offer just ran out or was stopped") : tr("Mất kết nối, hãy thử lại", "Connection lost, please try again"), duration: 3200 });
   };
@@ -111,7 +123,7 @@ const DealsPage: FC = () => {
       </header>
       <section className="sec">
         {err ? (
-          <div className="ag-empty"><b>{tr("Chưa tải được danh sách ưu đãi.", "Couldn't load offers.")}</b><button type="button" className="btn btn-line" onClick={load}>{tr("Thử lại", "Retry")}</button></div>
+          <div className="ag-empty"><b>{tr("Chưa tải được danh sách ưu đãi.", "Couldn't load offers.")}</b><button type="button" className="btn btn-line" onClick={() => load(true)}>{tr("Thử lại", "Retry")}</button></div>
         ) : !deals ? (
           <p className="muted">{tr("Đang tải…", "Loading…")}</p>
         ) : list.length === 0 ? (
@@ -126,7 +138,7 @@ const DealsPage: FC = () => {
               return (
                 <li key={d.id}>
                   <button type="button" className={"deal is-" + s} onClick={() => show(d)}>
-                    <span className="pc-tags"><span className="chip">{tr("Ưu đãi đối tác", "Partner offer")}</span><span className={"chip " + (s === "active" ? "chip-live" : "chip-muted")}>{STATE_LABEL()[s]}</span></span>
+                    <span className="pc-tags">{fresh?.has(d.id) && <span className="chip chip-new">{tr("Mới", "New")}</span>}<span className="chip">{tr("Ưu đãi đối tác", "Partner offer")}</span><span className={"chip " + (s === "active" ? "chip-live" : "chip-muted")}>{STATE_LABEL()[s]}</span></span>
                     <b className="deal-title">{d.title}</b>
                     <span className="deal-partner">{d.partner}{d.place ? " · " + d.place : ""}</span>
                     {d.summary && <span className="deal-sum">{d.summary}</span>}
@@ -151,7 +163,7 @@ const DealsPage: FC = () => {
       <Sheet visible={!!open} onClose={() => setOpen(null)}>
         {open && (
           <div className="ps acc">
-            <span className="pc-tags"><span className="chip">{tr("Ưu đãi đối tác", "Partner offer")}</span>{STATE_LABEL()[st] && <span className={"chip " + (st === "active" ? "chip-live" : "chip-muted")}>{STATE_LABEL()[st]}</span>}</span>
+            <span className="pc-tags">{fresh?.has(open.id) && <span className="chip chip-new">{tr("Mới", "New")}</span>}<span className="chip">{tr("Ưu đãi đối tác", "Partner offer")}</span>{STATE_LABEL()[st] && <span className={"chip " + (st === "active" ? "chip-live" : "chip-muted")}>{STATE_LABEL()[st]}</span>}</span>
             <h2 className="ps-title">{open.title}</h2>
             <p className="ps-desc"><b>{open.partner}</b>{open.place ? " · " + open.place : ""}</p>
             {open.summary && <p className="ps-desc">{open.summary}</p>}

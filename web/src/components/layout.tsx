@@ -1,4 +1,5 @@
 import React, { FC, useEffect, useState } from "react";
+import { initPush } from "../platform/push";
 import { track } from "../platform/stats";
 import { Route, Routes, useLocation } from "react-router";
 import { Navigation } from "./navigation";
@@ -65,6 +66,8 @@ const OfflineBar: FC = () => {
 };
 
 export const Layout: FC = () => {
+  // Bấm vào thông báo ưu đãi thì mở đúng trang; chỉ có tác dụng trong app cài trên máy
+  useEffect(() => initPush(), []);
   const { pathname } = useLocation();
   // Khung nhúng trên website của đối tác: chỉ có danh sách, không có thanh điều hướng
   if (pathname === "/nhung") return <EmbedPage />;

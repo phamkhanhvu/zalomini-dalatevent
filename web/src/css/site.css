@@ -715,6 +715,16 @@ html, body { background: #fff6ef; }
 .remind-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; font-size: 14px; }
 .remind-row > span { font-weight: 700; margin-right: 2px; }
 .remind-row .fb { padding: 6px 12px; font-size: 13px; }
+/* Công tắc nhận thông báo ưu đãi */
+.push-row { display: flex; align-items: center; gap: 12px; margin: 10px 0 14px; padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,.72); border: 1px solid rgba(15,30,51,.08); text-align: left; }
+.push-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.push-text b { font-size: 15px; }
+.push-text i { font-style: normal; font-size: 13px; line-height: 1.4; color: var(--ink2); }
+.switch { flex: none; width: 52px; height: 32px; padding: 3px; border-radius: 999px; background: #c7ced8; transition: background .2s; }
+.switch i { display: block; width: 26px; height: 26px; border-radius: 999px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
+.switch.on { background: var(--green); }
+.switch.on i { transform: translateX(20px); }
+.switch:disabled { opacity: .6; }
 
 /* Bản đồ: tiện ích mùa lễ hội */
 .season { margin: 4px 0 10px; }
@@ -741,3 +751,8 @@ html, body { background: #fff6ef; }
 .pt-nums span { display: grid; padding: 8px 10px; border-radius: 12px; background: #fff4e6; }
 .pt-nums i { font-style: normal; font-size: 12px; color: var(--muted, #6b7280); }
 .pt-nums b { font-size: 20px; }
+
+/* Trang quản trị: soạn thông báo đẩy cho một ưu đãi */
+.adm-push-open { margin: 8px 0 2px; font-size: 14px; }
+.adm-push { margin-top: 8px; padding: 12px; border-radius: 12px; background: rgba(15,30,51,.04); display: grid; gap: 8px; }
+.adm-push ol { margin: 0; padding-left: 18px; display: grid; gap: 4px; }

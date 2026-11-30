@@ -10,6 +10,7 @@ import { fetchPublicDeals, markDealsSeen, myRedemption, newDealIds, redeem, Rede
 import { vnDayMonth, vnTime } from "../utils/agenda";
 import { Deal, dealState, remaining, visibleDeals } from "../utils/deals";
 import { openDirections, openUrl } from "../utils/device";
+import { DealsPushToggle } from "../components/deals-push";
 import { tr } from "../i18n";
 
 const STATE_LABEL = (): Record<string, string> => ({ active: tr("Đang áp dụng", "Active"), upcoming: tr("Sắp mở", "Coming soon"), soldout: tr("Đã hết lượt", "All used") });
@@ -122,6 +123,7 @@ const DealsPage: FC = () => {
         <p className="muted">{tr("Ưu đãi do các quán, điểm diễn và điểm tham quan tại Đà Lạt dành cho người dùng DalatEvent. Mỗi tài khoản dùng mỗi ưu đãi một lần.", "Offers from cafés, venues and attractions in Da Lat for DalatEvent users. Each account can use each offer once.")}</p>
       </header>
       <section className="sec">
+        <DealsPushToggle />
         {err ? (
           <div className="ag-empty"><b>{tr("Chưa tải được danh sách ưu đãi.", "Couldn't load offers.")}</b><button type="button" className="btn btn-line" onClick={() => load(true)}>{tr("Thử lại", "Retry")}</button></div>
         ) : !deals ? (

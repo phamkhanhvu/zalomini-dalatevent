@@ -1,7 +1,8 @@
 import React, { FC, useEffect, useState } from "react";
 import { useSnackbar } from "../ui";
 import { adminListDeals, adminSaveDeal } from "../platform/deals";
-import { Deal, dealErrors, dealState, DealStatus } from "../utils/deals";
+import { Deal, dealErrors, dealState, DealStatus, pushDraft } from "../utils/deals";
+import { openUrl } from "../utils/device";
 
 const STATUS: { id: DealStatus; label: string }[] = [
   { id: "draft", label: "Nháp (khách không thấy)" },
@@ -22,6 +23,39 @@ const blank = (): Deal => {
   return { id: "", title: "", partner: "", summary: "", terms: "", place: "", startAt: t, endAt: t + 7 * 86400000, limit: 50, count: 0, status: "draft", confirmed: false, confirmedNote: "", code: "", url: "" };
 };
 const Field: FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => <label className="adm-field">{label}{children}</label>;
+
+const PUSH_CONSOLE = "https://console.firebase.google.com/project/quay-hang-da-lat/messaging";
+/** Soạn thông báo đẩy cho một ưu đãi đang hiện với khách. Gửi bằng tay trong Firebase để không bao giờ tự gửi hàng loạt. */
+const PushHelper: FC<{ deal: Deal }> = ({ deal }) => {
+  const { openSnackbar } = useSnackbar();
+  const [open, setOpen] = useState(false);
+  const draft = pushDraft(deal);
+  const copy = (text: string, what: string) =>
+    navigator.clipboard?.writeText(text).then(
+      () => openSnackbar({ text: "Đã chép " + what, duration: 1800 }),
+      () => openSnackbar({ text: "Không chép được, hãy bôi đen rồi chép tay", duration: 2600 }),
+    );
+  if (!open) return <button type="button" className="btn btn-line adm-push-open" onClick={() => setOpen(true)}>🔔 Soạn thông báo cho người dùng app</button>;
+  return (
+    <div className="adm-push">
+      <p className="muted small">Thông báo chỉ tới người đã bật "Nhận thông báo ưu đãi" trong app (từ bản 1.0.3). Mỗi ưu đãi chỉ nên gửi một lần.</p>
+      <p><b>Tiêu đề:</b> {draft.title}</p>
+      <p><b>Nội dung:</b> {draft.body}</p>
+      <div className="adm-row">
+        <button type="button" className="btn btn-line" onClick={() => copy(draft.title, "tiêu đề")}>Chép tiêu đề</button>
+        <button type="button" className="btn btn-line" onClick={() => copy(draft.body, "nội dung")}>Chép nội dung</button>
+      </div>
+      <ol className="muted small">
+        <li>Bấm "Mở trang gửi thông báo", chọn tạo chiến dịch mới, loại Thông báo.</li>
+        <li>Dán tiêu đề và nội dung ở trên.</li>
+        <li>Mục tiêu: chọn Chủ đề (Topic), nhập <b>deals</b>.</li>
+        <li>Tuỳ chọn bổ sung, Dữ liệu tuỳ chỉnh: khoá <b>deal</b>, giá trị <b>{deal.id}</b> (để bấm thông báo là mở đúng ưu đãi này).</li>
+        <li>Xem lại rồi xuất bản.</li>
+      </ol>
+      <button type="button" className="btn btn-ink btn-wide" onClick={() => openUrl(PUSH_CONSOLE)}>Mở trang gửi thông báo (Firebase)</button>
+    </div>
+  );
+};
 
 /** Thẻ "Ưu đãi" của trang quản trị: tạo, sửa, công bố, tạm dừng. Lưu thẳng vào Firestore nên có hiệu lực ngay. */
 export const DealsEditor: FC = () => {
@@ -95,6 +129,7 @@ export const DealsEditor: FC = () => {
             <b>{d.title}</b>
             <i>{d.partner} · {LABEL[dealState(d, now)]} · đã dùng {d.count}/{d.limit}</i>
           </button>
+          {(dealState(d, now) === "active" || dealState(d, now) === "upcoming") && <PushHelper deal={d} />}
         </div>
       ))}
       <button type="button" className="btn btn-ink btn-wide" onClick={() => { setErrors([]); setEdit({ deal: blank(), isNew: true }); }}>+ Tạo ưu đãi</button>

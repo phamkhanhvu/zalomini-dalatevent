@@ -50,6 +50,10 @@ jobs:
         working-directory: ios-app
       - run: npx cap sync ios
         working-directory: ios-app
+      - name: Bật quyền nhận thông báo đẩy cho App ID (đã bật thì bỏ qua)
+        # Không chặn bản dựng nếu khóa API không đủ quyền: bước ký tự động bên dưới vẫn thử cấp hồ sơ
+        continue-on-error: true
+        run: node scripts/asc-push-capability.mjs
       - name: Đóng gói (archive, ký khi xuất bản)
         working-directory: ios-app
         shell: bash
@@ -63,12 +67,13 @@ jobs:
             CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
             MARKETING_VERSION="$APP_VERSION" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
             archive | tail -n 40
-          # Archive không ký nên chưa mang quyền (entitlements). Ký tạm để gắn quyền "Đăng nhập bằng Apple";
+          # Archive không ký nên chưa mang quyền (entitlements). Ký tạm để gắn quyền "Đăng nhập bằng Apple" và nhận thông báo đẩy;
           # bước xuất bên dưới ký lại bằng chứng chỉ phân phối và giữ nguyên các quyền này.
           APP="$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app"
           test -d "$APP"
           codesign --force --sign - --entitlements ios/App/App/App.entitlements "$APP"
           codesign -d --entitlements - "$APP" 2>/dev/null | grep -q applesignin
+          codesign -d --entitlements - "$APP" 2>/dev/null | grep -q aps-environment
       - name: Đưa lên App Store Connect (TestFlight)
         shell: bash
         run: |

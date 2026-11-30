@@ -103,6 +103,19 @@ export function seenAfter(list: Deal[], seen: readonly string[] | null, now: num
   return [...new Set([...(seen || []), ...ids])].slice(-200);
 }
 
+/** Trang mở ra khi khách bấm vào một thông báo đẩy. Dữ liệu kèm thông báo là của bên ngoài nên chỉ nhận mã ưu đãi đúng dạng. */
+export function pushRoute(data: unknown): string {
+  const id = data && typeof data === "object" ? (data as Record<string, unknown>).deal : null;
+  return typeof id === "string" && id.length <= 80 && DEAL_ID.test(id) ? "/uu-dai?d=" + id : "/uu-dai";
+}
+
+/** Nội dung gợi ý cho thông báo đẩy về một ưu đãi: tiêu đề tối đa 60 ký tự, nội dung tối đa 140 để không bị cắt trên màn hình khoá */
+export function pushDraft(d: Deal): { title: string; body: string } {
+  const cut = (t: string, max: number) => (t.length <= max ? t : t.slice(0, max - 1).trimEnd() + "…");
+  const one = (t: string) => t.replace(/\s+/g, " ").trim();
+  return { title: cut("Ưu đãi mới: " + one(d.title), 60), body: cut(one(d.partner + (d.summary ? " · " + d.summary : "")), 140) };
+}
+
 /** Những lỗi quản trị viên cần sửa trước khi lưu một ưu đãi */
 export function dealErrors(d: Deal): string[] {
   const e: string[] = [];

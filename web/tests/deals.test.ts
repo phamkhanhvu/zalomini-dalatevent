@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cleanDeal, dealErrors, dealState, fromRest, makeCode, seenAfter, unseenDeals, visibleDeals } from "../src/utils/deals.ts";
+import { cleanDeal, dealErrors, dealState, fromRest, makeCode, pushDraft, pushRoute, seenAfter, unseenDeals, visibleDeals } from "../src/utils/deals.ts";
 
 const T = Date.parse("2026-12-01T10:00:00+07:00");
 const base = { title: "Mua 1 tặng 1", partner: "Quán Thử", summary: "s", terms: "Mỗi bàn một lần", place: "Đà Lạt", startAt: T - 1000, endAt: T + 86400000, limit: 50, count: 3, status: "published", confirmed: true, confirmedNote: "Chị A, 20.11" };
@@ -66,4 +66,24 @@ test("ưu đãi mới: lần đầu dùng không có gì mới; sau đó chỉ �
   const many = Array.from({ length: 260 }, (_, i) => "x" + i);
   assert.equal(seenAfter([], many, T).length, 200);
   assert.equal(seenAfter([], many, T)[199], "x259");
+});
+
+test("bấm thông báo đẩy: chỉ mở ưu đãi khi mã đúng dạng, còn lại về trang ưu đãi", () => {
+  assert.equal(pushRoute({ deal: "sense-mua-1-tang-1" }), "/uu-dai?d=sense-mua-1-tang-1");
+  assert.equal(pushRoute({ deal: "../admin" }), "/uu-dai");
+  assert.equal(pushRoute({ deal: "x?d=1#/admin" }), "/uu-dai");
+  assert.equal(pushRoute({ deal: 5 }), "/uu-dai");
+  assert.equal(pushRoute(null), "/uu-dai");
+  assert.equal(pushRoute("deal"), "/uu-dai");
+});
+
+test("thông báo đẩy gợi ý: gọn một dòng, không vượt 60 và 140 ký tự", () => {
+  const a = pushDraft(mk({ title: "Mua 1  tặng 1\ncà phê muối", summary: "Áp dụng cả tuần" }));
+  assert.equal(a.title, "Ưu đãi mới: Mua 1 tặng 1 cà phê muối");
+  assert.equal(a.body, "Quán Thử · Áp dụng cả tuần");
+  const b = pushDraft(mk({ title: "x".repeat(120), summary: "y".repeat(300) }));
+  assert.equal(b.title.length, 60);
+  assert.equal(b.body.length, 140);
+  assert.ok(b.title.endsWith("…") && b.body.endsWith("…"));
+  assert.equal(pushDraft(mk({ summary: "" })).body, "Quán Thử");
 });

@@ -17,6 +17,7 @@ import { IS_NATIVE, openUrl, shareText } from "../utils/device";
 import { LEAD_CHOICES, remindLead, setRemindLead } from "../platform/reminders";
 import { SAVED_EVENT } from "../utils/saved";
 import { shareFail } from "../utils/platform";
+import { DealsPushToggle } from "../components/deals-push";
 import { tr, wdLong } from "../i18n";
 
 const dmy = (d: string) => d.slice(8, 10) + "." + d.slice(5, 7) + "." + d.slice(0, 4);
@@ -194,6 +195,7 @@ const SavedPage: FC = () => {
           </div>
         )}
         {!isShared && IS_NATIVE && <RemindPicker />}
+        {!isShared && <DealsPushToggle />}
       </header>
       <div className="scroll grow">
         {!isShared && <div className="pad acc-wrap"><AccountPanel /></div>}

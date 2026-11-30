@@ -11,3 +11,6 @@ capacitor-cordova-ios-plugins
 # Generated Config files
 App/App/capacitor.config.json
 App/App/config.xml
+
+# Liên kết do Capacitor tạo lại mỗi lần cap sync (đường dẫn tuyệt đối theo máy)
+App/CapApp-SPM/symlinks

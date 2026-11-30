@@ -5,7 +5,7 @@ import { CONTACT_EMAIL } from "../utils/contact";
 import { isEn, tr } from "../i18n";
 
 const CONTACT = CONTACT_EMAIL;
-const UPDATED = "27.11.2026";
+const UPDATED = "30.11.2026";
 
 const Contact: FC<{ subject?: string }> = ({ subject }) =>
   CONTACT ? (
@@ -33,6 +33,7 @@ const PrivacyEn: FC<{ home: () => void }> = ({ home }) => (
         <li><b>Location</b> is only requested when you tap "Use my location" on the Map page or "Stamp here" in the Da Lat Passport. It is used on your device to measure distance and is never sent or stored.</li>
         <li><b>Da Lat Passport</b>: your device records only the stamp name and time, not your coordinates.</li>
         <li><b>Language</b>: your choice of Vietnamese or English is stored in your browser.</li>
+        <li><b>Offer notifications</b> (app only, off by default): when you turn on "Offer notifications", your device gets a notification token from Firebase Cloud Messaging (Google) so DalatEvent can send you a notification when there is a new offer. The token is not linked to your name, email or account, and DalatEvent does not store it. Turning the switch off deletes the token.</li>
       </ul>
 
       <h2 className="h2">When you sign in (optional)</h2>
@@ -58,7 +59,7 @@ const PrivacyEn: FC<{ home: () => void }> = ({ home }) => (
       <h2 className="h2">Third-party services</h2>
       <ul>
         <li><b>Google Maps</b>: the Map page embeds Google maps and the directions buttons open Google Maps.</li>
-        <li><b>Firebase (Google)</b>: only used when you open sign-in or play the game.</li>
+        <li><b>Firebase (Google)</b>: only used when you open sign-in, play the game, or turn on offer notifications in the app.</li>
         <li><b>GitHub</b>: the latest event data is downloaded from GitHub's servers.</li>
         <li><b>Open-Meteo</b>: the Weather page and the weather strip on the home page load the Da Lat forecast from api.open-meteo.com. The request contains only the coordinates of central Da Lat, not your location.</li>
         <li><b>Website hosting</b> keeps technical access logs (IP address, time, page opened) like any web server.</li>
@@ -96,6 +97,7 @@ const PrivacyPage: FC = () => {
           <li><b>Vị trí</b> chỉ được hỏi khi bạn bấm "Dùng vị trí của tôi" trên trang Bản đồ hoặc "Đóng dấu tại đây" trong Hộ chiếu Đà Lạt, chỉ dùng trên máy bạn để tính khoảng cách, không gửi đi và không lưu lại.</li>
           <li><b>Hộ chiếu Đà Lạt</b>: máy chỉ ghi tên dấu và thời điểm đóng dấu, không ghi tọa độ của bạn.</li>
           <li><b>Ngôn ngữ</b>: lựa chọn tiếng Việt hoặc tiếng Anh được lưu trong trình duyệt của bạn.</li>
+          <li><b>Thông báo ưu đãi</b> (chỉ trong app, mặc định tắt): khi bạn bật "Nhận thông báo ưu đãi", máy bạn được dịch vụ Firebase Cloud Messaging (Google) cấp một mã nhận thông báo để DalatEvent gửi được thông báo khi có ưu đãi mới. Mã này không gắn với tên, email hay tài khoản của bạn, và DalatEvent không lưu mã. Tắt công tắc thì mã bị xóa.</li>
         </ul>
 
         <h2 className="h2">Khi bạn đăng nhập (tùy chọn)</h2>
@@ -121,7 +123,7 @@ const PrivacyPage: FC = () => {
         <h2 className="h2">Dịch vụ của bên khác</h2>
         <ul>
           <li><b>Google Maps</b>: trang Bản đồ nhúng bản đồ của Google và nút chỉ đường mở Google Maps.</li>
-          <li><b>Firebase (Google)</b>: chỉ được dùng khi bạn mở phần đăng nhập hoặc chơi trò chơi.</li>
+          <li><b>Firebase (Google)</b>: chỉ được dùng khi bạn mở phần đăng nhập, chơi trò chơi, hoặc bật thông báo ưu đãi trong app.</li>
           <li><b>GitHub</b>: dữ liệu lịch sự kiện mới nhất được tải từ máy chủ của GitHub.</li>
           <li><b>Open-Meteo</b>: trang Thời tiết và dải thời tiết trên trang chủ tải dự báo cho Đà Lạt từ api.open-meteo.com. Yêu cầu chỉ chứa tọa độ trung tâm Đà Lạt, không chứa vị trí của bạn.</li>
           <li><b>Máy chủ lưu trữ website</b> ghi nhật ký truy cập kỹ thuật (địa chỉ IP, thời gian, trang đã mở) như mọi máy chủ web.</li>

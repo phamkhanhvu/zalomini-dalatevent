@@ -13,7 +13,7 @@ Có từ bản app 1.0.3 (iOS và Android). Web không có thông báo đẩy; w
 2. Firebase → Project settings → Cloud Messaging → Apple app `vn.sensegroup.dalatevent` → APNs Authentication Key → Upload: chọn tệp `.p8`, nhập Key ID và Team ID `LHRS82G34C`.
 Không gửi tệp `.p8` qua chat, không đưa vào repo.
 
-Tình trạng 30.11.2026: khoá đã tạo, tên "DalatEvent Push", Key ID `LF5X7MN85Q` (Sandbox & Production, Team Scoped). Tệp `AuthKey_LF5X7MN85Q.p8` đã tải về máy của chủ dự án và không tải lại được: cần cất một bản ở nơi an toàn. Bước 2 (chọn tệp và bấm Upload ở Firebase) chờ chủ dự án làm.
+Tình trạng 30.11.2026: khoá đã tạo, tên "DalatEvent Push", Key ID `LF5X7MN85Q` (Sandbox & Production, Team Scoped). Tệp `AuthKey_LF5X7MN85Q.p8` đã tải về máy của chủ dự án và không tải lại được: cần cất một bản ở nơi an toàn. Chủ dự án đã tải khoá lên Firebase cùng ngày (dòng "Production APNs auth key" hiện Key ID `LF5X7MN85Q`, Team ID `LHRS82G34C`). Chưa thử gửi thông báo thật: cần một bản TestFlight 1.0.3.
 
 Quyền Push Notifications của App ID được bật tự động khi chạy workflow "Đưa app iOS lên TestFlight" (`scripts/asc-push-capability.mjs`).
 

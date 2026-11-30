@@ -74,13 +74,14 @@ const TEXT = {
 Không cần tài khoản để xem lịch. Đăng nhập (tùy chọn) bằng Apple, Google hoặc email để đồng bộ lịch trình giữa các máy.
 
 Lịch có thể thay đổi; hãy xem lại trước khi đến.`,
-    whatsNew: `• Giao diện mới: nền màu nhận diện, thẻ kính trong, nhân vật minh họa
-• Dalat Deals dạng slide; mã ưu đãi đối tác hiện kèm nút chép mã và đặt vé
-• Chấm sao địa điểm trong Top list
-• Gửi sự kiện cho DalatEvent duyệt (một lần, hằng đêm hoặc hằng tuần)
-• Thẻ Game 3D "Khám phá sự kiện Đà Lạt" mở trên trình duyệt
-• Đếm ngược tới đêm khai mạc Festival Hoa 20.12
-• Báo khi có bản cập nhật mới; trang Điều khoản sử dụng`,
+    whatsNew: `• Icon mới
+• Thông báo ưu đãi: bật công tắc "Nhận thông báo ưu đãi" để được báo khi có ưu đãi mới (mặc định tắt); ưu đãi chưa xem có nhãn "Mới"
+• Nhắc giờ sự kiện: chọn nhắc trước 30 phút, 1 hoặc 2 tiếng
+• Chia sẻ chương trình, ưu đãi, địa điểm bằng ảnh có mã QR
+• Top list: mục "Nổi bật" với 5 địa điểm được chấm cao nhất
+• Bản đồ mùa lễ hội: điểm gửi xe, nhà vệ sinh, y tế, đường cấm
+• Festival: thêm chương trình của Hiệp hội Hoa Đà Lạt, có nút đăng ký
+• Trang dành cho đối tác: đăng ký, đề xuất ưu đãi, xem lượt xem và lượt dùng mã`,
   },
   "en-US": {
     name: "DalatEvent",
@@ -104,40 +105,43 @@ Lịch có thể thay đổi; hãy xem lại trước khi đến.`,
 No account needed to browse. Optionally sign in with Apple, Google or email to sync your plan across devices.
 
 Schedules can change; please check before you go.`,
-    whatsNew: `• New look: brand-colour background, glass cards and illustrations
-• Dalat Deals slider; partner offer codes with copy and booking buttons
-• Star ratings for Top list places
-• Submit events for review (one-off, nightly or weekly)
-• "Explore Da Lat events" 3D web game card (opens in the browser)
-• Countdown to the Flower Festival opening night (20.12)
-• Update notice when a new version is out; Terms of use page`,
+    whatsNew: `• New app icon
+• Offer notifications: turn on "Offer notifications" to hear about new offers (off by default); unseen offers are marked "New"
+• Event reminders: choose 30 minutes, 1 hour or 2 hours before
+• Share programmes, offers and places as an image with a QR code
+• Top lists: a "Top rated" section with the 5 best-rated places
+• Festival map: parking, toilets, first aid and road closures
+• Festival: Dalat Flower Association programmes with registration links
+• Partner page: sign up, propose offers, see views and code uses`,
   },
 };
 const SUPPORT_URL = "https://dalatevent.com/";
 const COPYRIGHT = "© 2026 Sense Group";
 const VIDEO_URL = process.env.REVIEW_VIDEO_URL || "";
 const REVIEW_NOTES = `1) SCREEN RECORDING (physical iPhone, latest iOS): ${VIDEO_URL || "(link will be added)"}
-It starts at app launch and shows browsing events, the assistant, map, passport, weather, language switch, and account registration, sign-in, sign-out and account deletion. It was recorded on version 1.0; the look has since been refreshed and new features are described in 3).
+It starts at app launch and shows browsing events, the assistant, map, passport, weather, language switch, and account registration, sign-in, sign-out and account deletion. Recorded on 1.0; new features are described in 3).
 
 2) PURPOSE AND AUDIENCE
-DalatEvent is a free events guide for Da Lat, Vietnam, run by Sense Group (a local Da Lat company). Audience: domestic and international visitors and residents. Problem it solves: event information in Da Lat (Flower Festival 2026, exhibitions, live music) is scattered across many sites; DalatEvent gathers it in one daily-updated, source-checked calendar and helps users plan their day.
+DalatEvent is a free events guide for Da Lat, Vietnam, run by Sense Group (a local Da Lat company). Audience: visitors and residents. Event information in Da Lat (Flower Festival 2026, exhibitions, live music) is scattered; DalatEvent gathers it in one daily-updated, source-checked calendar.
 
 3) HOW TO USE / ACCESS
 No login is required for any core feature: Home (Today / Tonight / Weekend filters, search), Festival tab, Shows tab, Map tab ("Use my location" is optional), assistant (pink "Assistant" button: type e.g. "Saturday, two people, live music"), Weather & cloud forecast (strip on Home), Da Lat Passport (stamps only work within 300 m of a venue), Dalat Deals (offers from partner venues; browsing is open, using an offer needs sign-in).
-Top lists (banner on Home, added in 1.0.1): 1,000+ Da Lat places in 127 themes with photos, search, optional "Sort by nearest" (location stays on the device) and Google Maps directions. "Watch clip" opens a public TikTok link outside the app.
+Top lists (banner on Home): 1,000+ places in 127 themes, search, optional "Sort by nearest" (location stays on the device), directions. "Watch clip" opens a public TikTok link outside the app.
 Account is optional and only syncs the saved plan and passport stamps across devices. To test: tap "Sign in" (top right) → "Sign up" tab → create an account with any email and a 6+ character password, or use Sign in with Apple / Google.
 Account deletion: "My plan" tab → tap the account strip → "Delete account" → confirm. This deletes the account and all its data.
 Language: tap EN / VI at the top of any page.
-New in 1.0.2:
-- Star ratings (Top list → any place → "Rate"): signed-in users give 1–5 stars; only the average and count are shown, never who rated. No text reviews.
-- Submit an event (Home → "Hosting an event in Da Lat?"): signed-in users send event details. Nothing is published automatically; every submission is reviewed by our team in an admin page before it appears, and can be rejected. Contact details are only visible to our admins.
-- A banner at the bottom of Home promotes Sense Group's own event services (our company, labelled "Ad"). No third-party ad networks.
-- Anonymous daily usage counts (page opens, button taps; no user/device identifiers). No tracking.
-- The "3D game" card on Home only opens dalatevent.com/game in Safari, outside the app.
-- Terms of use: Home → bottom → "Terms". No user-to-user messaging, no in-app purchases.
+New in 1.0.2–1.0.3:
+- Star ratings (Top list → a place → "Rate"): signed-in users give 1–5 stars; only average and count are shown. No text reviews.
+- Submit an event (Home → "Hosting an event in Da Lat?") and Partner page (Home → bottom → "Partners"): signed-in users send event or offer proposals. Nothing is published automatically; our team reviews each one in an admin page and can reject it.
+- Offer notifications (Offers page or "My plan" tab → "Offer notifications" switch): OFF by default. Only when the user turns it on does the app ask for notification permission and subscribe to a topic; turning it off unsubscribes and deletes the token. Used only for new partner offers (guideline 4.5.4).
+- Share as image (share buttons): saves/shares a picture; asks for photo-library add permission only when saving.
+- Home banner promotes Sense Group's own services (labelled "Ad"). No ad networks. Anonymous daily usage counts, no identifiers, no tracking.
+- The "3D game" card opens dalatevent.com/game in Safari, outside the app.
+- Terms: Home → bottom → "Terms". No user-to-user messaging, no in-app purchases.
 
 4) EXTERNAL SERVICES
-- Firebase Authentication and Cloud Firestore (Google): optional accounts, plan sync, offers, star ratings and event submissions.
+- Firebase Authentication and Cloud Firestore (Google): optional accounts, plan sync, offers, ratings, submissions.
+- Firebase Cloud Messaging (Google): opt-in offer notifications.
 - Firebase Realtime Database (Google): anonymous daily usage counts.
 - Sign in with Apple, Google Sign-In.
 - GitHub (raw.githubusercontent.com): hosts the public event data files (updated daily by our team) and the Top list data and place photos.
@@ -147,10 +151,10 @@ New in 1.0.2:
 No AI services, no payment processors.
 
 5) REGIONS
-The app works the same in all regions. Content is about Da Lat, Vietnam, in Vietnamese and English. Not distributed in mainland China.
+Same in all regions; content about Da Lat, Vietnam, in Vietnamese and English.
 
 6) REGULATED INDUSTRY / THIRD-PARTY MATERIAL
-Not a regulated industry. Event information is factual schedule data checked against public official sources (festival portal, venue websites) with links back to them. Top list entries are compiled by Sense Group's local content team; the place photos come from the media library that team gathered. Other artwork in the app is Sense Group's own illustration.`;
+Not a regulated industry. Event information is factual schedule data checked against public official sources, linked back. Top list entries are compiled by Sense Group's local content team; the place photos come from the media library that team gathered. Other artwork in the app is Sense Group's own illustration.`;
 
 /* ---------- Các bước ---------- */
 async function main() {

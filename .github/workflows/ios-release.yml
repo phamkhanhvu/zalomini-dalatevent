@@ -51,8 +51,7 @@ jobs:
       - run: npx cap sync ios
         working-directory: ios-app
       - name: Bật quyền nhận thông báo đẩy cho App ID (đã bật thì bỏ qua)
-        # Không chặn bản dựng nếu khóa API không đủ quyền: bước ký tự động bên dưới vẫn thử cấp hồ sơ
-        continue-on-error: true
+        # Phải bật được quyền này thì bước ký tự động mới cấp được hồ sơ có aps-environment
         run: node scripts/asc-push-capability.mjs
       - name: Đóng gói (archive, ký khi xuất bản)
         working-directory: ios-app

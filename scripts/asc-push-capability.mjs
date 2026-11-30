@@ -30,7 +30,7 @@ async function api(method, url, body) {
 const ids = await api("GET", `/v1/bundleIds?filter[identifier]=${BUNDLE}&limit=10`);
 const bundle = (ids.data || []).find((b) => b.attributes?.identifier === BUNDLE);
 if (!bundle) throw new Error("Không thấy App ID " + BUNDLE + " trong tài khoản Apple Developer");
-const caps = await api("GET", `/v1/bundleIds/${bundle.id}/bundleIdCapabilities?limit=200`);
+const caps = await api("GET", `/v1/bundleIds/${bundle.id}/bundleIdCapabilities`);
 const have = (caps.data || []).map((c) => c.attributes?.capabilityType);
 console.log("• Quyền đang bật:", have.join(", ") || "(chưa có)");
 if (have.includes("PUSH_NOTIFICATIONS")) {

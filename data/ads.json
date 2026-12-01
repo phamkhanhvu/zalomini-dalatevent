@@ -1,7 +1,14 @@
 {
  "schema": 1,
- "note": "Quảng cáo hiện ngẫu nhiên ở cuối trang chủ. Thêm/bớt ảnh trong data/ads/ và sửa danh sách này.",
+ "note": "Quảng cáo hiện ngẫu nhiên ở cuối trang chủ. Thêm/bớt ảnh trong data/ads/ và sửa danh sách này. weight (tùy chọn, mặc định 1): số lần ưu tiên. Link https://dalatevent.com/#/... mở ngay trong app.",
  "items": [
+  {
+   "img": "ads/mlt-giam-10.webp",
+   "url": "https://dalatevent.com/#/uu-dai",
+   "alt": "Giảm 10% vé Mây Lang Thang khi đặt qua DalatEvent",
+   "alt_en": "10% off Mây Lang Thang tickets when you book through DalatEvent",
+   "weight": 3
+  },
   {
    "img": "ads/sense-su-kien-1.webp",
    "url": "https://www.sensegroup.vn",

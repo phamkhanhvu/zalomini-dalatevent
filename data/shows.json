@@ -2,14 +2,14 @@
   "schema": 1,
   "about": "Lịch show của các điểm diễn tại Đà Lạt. Lịch và giá vé do từng điểm diễn công bố; mỗi mục có link về trang gốc.",
   "timezone": "Asia/Ho_Chi_Minh",
-  "updated_at": "2026-12-01T05:50:00+07:00",
+  "updated_at": "2026-12-03T05:50:00+07:00",
   "stages": [
     {
       "id": "may-lang-thang",
       "name": "Mây Lang Thang",
       "kind": "dated",
       "source_url": "https://maylangthang.com.vn/",
-      "verified_at": "2026-12-01",
+      "verified_at": "2026-12-03",
       "intro": "Đêm nhạc tại Đà Lạt. Lịch và vé do Mây Lang Thang công bố, có thể thay đổi.",
       "address": "Mây Lang Thang: 519 thôn Măng Lin, phường Lang Biang – Đà Lạt. Mây Heritage: khu Ga Đà Lạt, số 01 Quang Trung, phường Xuân Hương – Đà Lạt.",
       "cta_label": "Xem vé",
@@ -113,7 +113,7 @@
       "name": "Lululola Show",
       "kind": "dated",
       "source_url": "https://lululolashow.com/",
-      "verified_at": "2026-12-01",
+      "verified_at": "2026-12-03",
       "intro": "Đêm diễn ca sĩ khách mời. Lịch và giá vé do Lululola Show công bố, có thể thay đổi.",
       "address": "Lululola Show: số 32/2 đường 3/4, phường Xuân Hương – Đà Lạt. Ngoài các đêm ca sĩ khách mời, Lululola có đêm acoustic lúc 19:30 vào nhiều tối trong tuần, vé từ 150.000đ.",
       "cta_label": "Xem vé",
@@ -175,18 +175,18 @@
           "price": "520.000₫"
         },
         {
+          "date": "2027-01-23",
+          "time": "17:00",
+          "title": "Anh Quân Idol – Mang cơn đau Em đi",
+          "url": "https://lululolashow.com/show/2027-01-23-1753",
+          "price": "300.000₫"
+        },
+        {
           "date": "2027-02-10",
           "time": "17:00",
           "title": "Vicky Nhung và Chu Thuý Quỳnh",
           "url": "https://lululolashow.com/show/2027-02-10-db85",
           "price": "390.000₫"
-        },
-        {
-          "date": "2027-02-12",
-          "time": "17:00",
-          "title": "Bạch Công Khanh – Nguyễn Kiều Oanh",
-          "url": "https://lululolashow.com/show/2027-02-12-55bc",
-          "price": "300.000₫"
         }
       ],
       "places": [
@@ -208,7 +208,7 @@
       "name": "Sense Acoustic Cafe",
       "kind": "weekly",
       "source_url": "https://sensegroup.vn/sense-acoustic-cafe/",
-      "verified_at": "2026-11-23",
+      "verified_at": "2026-12-03",
       "intro": "Góc nhỏ rất riêng giữa một Đà Lạt yên bình. Quán mở cửa 17:00 – 23:00, nhạc sống 20:00 – 22:00 cả 7 tối trong tuần. Lịch band có thể thay đổi theo tuần.",
       "address": "Sense Acoustic Cafe: 304 Hai Bà Trưng, Đà Lạt. Phiếu nước từ 115.000đ.",
       "phone": "0912097502",

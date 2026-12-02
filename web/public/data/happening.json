@@ -2,20 +2,9 @@
   "schema": 1,
   "about": "Các sự kiện khác đang và sắp diễn ra tại Đà Lạt (ngoài chương trình Festival Hoa trong events.json). Mỗi mục có ngày bắt đầu và kết thúc để lọc theo ngày.",
   "timezone": "Asia/Ho_Chi_Minh",
-  "updated_at": "2026-11-26T05:50:00+07:00",
-  "updated_label": "26.11.2026",
+  "updated_at": "2026-12-03T05:50:00+07:00",
+  "updated_label": "03.12.2026",
   "items": [
-    {
-      "title": "Triển lãm tranh cổ động Ngày Văn hóa Việt Nam",
-      "start_date": "2026-11-16",
-      "end_date": "2026-11-26",
-      "venue": "Quảng trường Lâm Viên",
-      "when": "16 — 26.11.2026",
-      "desc": "150 tranh cổ động tấm lớn tuyển chọn từ cuộc thi sáng tác toàn quốc, trưng bày tại khu vực đài phun nước Quảng trường Lâm Viên và quanh hồ Xuân Hương.",
-      "title_en": "Vietnam Culture Day poster exhibition",
-      "venue_en": "Lam Vien Square",
-      "desc_en": "150 large propaganda posters selected from a national design contest, shown around the Lam Vien Square fountain and Xuan Huong Lake."
-    },
     {
       "title": "Mùa hội cỏ hồng Lang Biang năm 2026",
       "start_date": "2026-11-21",
@@ -26,6 +15,40 @@
       "title_en": "Lang Biang pink grass season festival 2026",
       "venue_en": "Da Nghit pink grass hill, Lang Biang ward – Da Lat",
       "desc_en": "Opened on the morning of 21.11 in support of the 11th Da Lat Flower Festival: traditional ethnic costume shows, bareback horse racing and other cultural, sports and tourism activities."
+    },
+    {
+      "title": "Chuỗi Workshop “Cùng em kết nối an toàn” – Chiến dịch Không Một Mình 2026",
+      "start_date": "2026-11-28",
+      "end_date": "2026-12-05",
+      "venue": "Trường Cao đẳng Đà Lạt, 109 Yersin (buổi 05.12)",
+      "when": "28.11 — 05.12.2026",
+      "desc": "Lực lượng An ninh mạng Lâm Đồng tổ chức workshop kỹ năng an toàn trên không gian mạng cho học sinh, sinh viên. Lịch còn lại: 28.11 ĐH Phan Thiết; 29.11 Trường Lê Quý Đôn (Hàm Thắng); 05.12 Cao đẳng Đà Lạt, dành cho sinh viên CĐ Đà Lạt, ĐH Đà Lạt, ĐH Yersin và CĐ Y tế Lâm Đồng. Chương trình trong trường, dành cho học sinh, sinh viên.",
+      "title_en": "“Connecting safely together” workshops – Not Alone 2026 campaign",
+      "venue_en": "Da Lat College, 109 Yersin (05.12 session)",
+      "desc_en": "Lam Dong cybersecurity police run online-safety workshops for students. Remaining dates: 28.11 Phan Thiet University; 29.11 Le Quy Don School (Ham Thang); 05.12 Da Lat College, for students of Da Lat College, Da Lat University, Yersin University and Lam Dong Medical College. School programme, for students only.",
+      "manual": true
+    },
+    {
+      "title": "Giải chạy địa hình Prenn Trail Summit 2026",
+      "start_date": "2026-12-09",
+      "end_date": "2026-12-13",
+      "venue": "Thác Prenn (Tea Resort Prenn), chân đèo Prenn – Đà Lạt",
+      "when": "09 — 13.12.2026",
+      "desc": "Mùa thứ 4 của giải chạy địa hình do Unique Events & Media tổ chức. Đường chạy đi từ cao nguyên Di Linh lên cao nguyên Lâm Viên và về đích tại thác Prenn.",
+      "title_en": "Prenn Trail Summit 2026 trail race",
+      "venue_en": "Prenn Waterfall (Tea Resort Prenn), foot of Prenn Pass – Da Lat",
+      "desc_en": "Season 4 of the trail running race organised by Unique Events & Media. The course runs from the Di Linh plateau up to the Lam Vien plateau and finishes at Prenn Waterfall."
+    },
+    {
+      "title": "Giải chạy Cầu Đất Hybrid Run 2026",
+      "start_date": "2026-12-26",
+      "end_date": "2026-12-27",
+      "venue": "Khu vực Cầu Đất, phường Xuân Trường – Đà Lạt",
+      "when": "26 — 27.12.2026",
+      "desc": "Mùa giải đầu tiên của giải chạy kết hợp đường nhựa và đường mòn giữa vùng chè, cà phê Cầu Đất, với ba cự ly 5, 15 và 30 km. UBND phường Xuân Trường – Đà Lạt là đơn vị chủ nhà; giải là hoạt động chào mừng Festival Hoa Đà Lạt 2026.",
+      "title_en": "Cau Dat Hybrid Run 2026",
+      "venue_en": "Cau Dat area, Xuan Truong – Da Lat Ward",
+      "desc_en": "First edition of a race combining road and trail through the tea and coffee country of Cau Dat, with three distances: 5, 15 and 30 km. Hosted by the People's Committee of Xuan Truong – Da Lat Ward; the race is an activity welcoming the 2026 Dalat Flower Festival."
     }
   ]
 }

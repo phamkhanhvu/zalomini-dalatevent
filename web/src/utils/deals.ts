@@ -97,6 +97,11 @@ export function unseenDeals(list: Deal[], seen: readonly string[] | null, now: n
     return (st === "active" || st === "upcoming") && !s.has(d.id);
   });
 }
+/** Ưu đãi hiện thành hộp báo khi mở app: đang áp dụng và máy này chưa được báo lần nào (kể cả người mới cài). Tối đa 3. */
+export function popupDeals(list: Deal[], shown: readonly string[], now: number): Deal[] {
+  const s = new Set(shown);
+  return visibleDeals(list, now).filter((d) => dealState(d, now) === "active" && !s.has(d.id)).slice(0, 3);
+}
 /** Danh sách đã thấy sau khi khách xem các ưu đãi đang hiện; giữ 200 mã gần nhất */
 export function seenAfter(list: Deal[], seen: readonly string[] | null, now: number): string[] {
   const ids = visibleDeals(list, now).map((d) => d.id);

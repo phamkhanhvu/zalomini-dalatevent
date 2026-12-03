@@ -26,6 +26,7 @@ const AdminPage = React.lazy(() => import("../pages/admin"));
 import { getData } from "../data/store";
 import { AccountButton, AccountSheet } from "./account-panel";
 import { AssistantFab } from "./assistant-fab";
+import { DealsPopup } from "./deals-popup";
 import { isEn, setLang, tr } from "../i18n";
 
 /** Nút đổi ngôn ngữ cạnh nút tài khoản: đang tiếng Việt thì ghi EN, đang tiếng Anh thì ghi VI */
@@ -108,6 +109,7 @@ export const Layout: FC = () => {
       <AccountButton />
     </div>
     <AccountSheet />
+    <DealsPopup />
   </div>
   );
 };

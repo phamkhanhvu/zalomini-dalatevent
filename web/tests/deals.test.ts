@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cleanDeal, dealErrors, dealState, fromRest, makeCode, pushDraft, pushRoute, seenAfter, unseenDeals, visibleDeals } from "../src/utils/deals.ts";
+import { cleanDeal, dealErrors, dealState, fromRest, makeCode, popupDeals, pushDraft, pushRoute, seenAfter, unseenDeals, visibleDeals } from "../src/utils/deals.ts";
 
 const T = Date.parse("2026-12-01T10:00:00+07:00");
 const base = { title: "Mua 1 tặng 1", partner: "Quán Thử", summary: "s", terms: "Mỗi bàn một lần", place: "Đà Lạt", startAt: T - 1000, endAt: T + 86400000, limit: 50, count: 3, status: "published", confirmed: true, confirmedNote: "Chị A, 20.11" };
@@ -86,4 +86,11 @@ test("thông báo đẩy gợi ý: gọn một dòng, không vượt 60 và 140 
   assert.equal(b.body.length, 140);
   assert.ok(b.title.endsWith("…") && b.body.endsWith("…"));
   assert.equal(pushDraft(mk({ summary: "" })).body, "Quán Thử");
+});
+
+test("hộp báo khi mở app: người mới cài cũng thấy; chỉ ưu đãi đang áp dụng, mỗi cái một lần, tối đa 3", () => {
+  const list = [mk({}, "a"), mk({ startAt: T + 5000 }, "sap"), mk({ count: 50 }, "het"), mk({ status: "draft" }, "nhap"), mk({}, "b"), mk({}, "c"), mk({}, "d")];
+  assert.deepEqual(popupDeals(list, [], T).map((d) => d.id), ["a", "b", "c"]);
+  assert.deepEqual(popupDeals(list, ["a", "b"], T).map((d) => d.id), ["c", "d"]);
+  assert.deepEqual(popupDeals(list, ["a", "b", "c", "d"], T), []);
 });

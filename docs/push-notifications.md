@@ -28,3 +28,6 @@ Chỉ gửi bằng tay, sau khi ưu đãi đã công bố:
 ## Khi nộp bản 1.0.3
 - Nhãn quyền riêng tư trên App Store Connect và mục An toàn dữ liệu trên Google Play: khai thêm mã thiết bị dùng cho thông báo (Firebase Cloud Messaging), mục đích là chức năng của app, không dùng để theo dõi. CẦN XÁC MINH cách khai chính xác theo hướng dẫn hiện hành của Firebase trước khi sửa.
 - Ghi chú cho người duyệt: thông báo chỉ gửi khi người dùng bật công tắc trong app; nêu đường tới công tắc.
+
+## Thông báo chung (từ 1.0.4)
+Trang quản trị → thẻ **Thông báo**: soạn tiêu đề/nội dung, chọn trang mở khi bấm, rồi gửi bằng tay trong Firebase tới chủ đề `deals` (chủ đề chung của mọi người đã bật thông báo). Dữ liệu tuỳ chỉnh `route` = trang trong app (vd `/chuong-trinh`); `deal` = mã ưu đãi. Không bao giờ tự gửi hàng loạt.

@@ -73,8 +73,8 @@ test("bấm thông báo đẩy: chỉ mở ưu đãi khi mã đúng dạng, còn
   assert.equal(pushRoute({ deal: "../admin" }), "/uu-dai");
   assert.equal(pushRoute({ deal: "x?d=1#/admin" }), "/uu-dai");
   assert.equal(pushRoute({ deal: 5 }), "/uu-dai");
-  assert.equal(pushRoute(null), "/uu-dai");
-  assert.equal(pushRoute("deal"), "/uu-dai");
+  assert.equal(pushRoute(null), "/");
+  assert.equal(pushRoute("deal"), "/");
 });
 
 test("thông báo đẩy gợi ý: gọn một dòng, không vượt 60 và 140 ký tự", () => {
@@ -93,4 +93,14 @@ test("hộp báo khi mở app: người mới cài cũng thấy; chỉ ưu đãi
   assert.deepEqual(popupDeals(list, [], T).map((d) => d.id), ["a", "b", "c"]);
   assert.deepEqual(popupDeals(list, ["a", "b"], T).map((d) => d.id), ["c", "d"]);
   assert.deepEqual(popupDeals(list, ["a", "b", "c", "d"], T), []);
+});
+
+test("thông báo chung: khoá route mở đúng trang trong app, chặn trang quản trị và đường lạ", () => {
+  assert.equal(pushRoute({ route: "/festival" }), "/festival");
+  assert.equal(pushRoute({ route: "/show?tab=lululola" }), "/show?tab=lululola");
+  assert.equal(pushRoute({ route: "/quan-tri" }), "/");
+  assert.equal(pushRoute({ route: "https://evil.com" }), "/");
+  assert.equal(pushRoute({ route: "//evil.com" }), "/");
+  assert.equal(pushRoute({ route: "/a/../quan-tri" }), "/");
+  assert.equal(pushRoute({}), "/");
 });

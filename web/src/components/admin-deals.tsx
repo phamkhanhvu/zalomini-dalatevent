@@ -38,7 +38,7 @@ const PushHelper: FC<{ deal: Deal }> = ({ deal }) => {
   if (!open) return <button type="button" className="btn btn-line adm-push-open" onClick={() => setOpen(true)}>🔔 Soạn thông báo cho người dùng app</button>;
   return (
     <div className="adm-push">
-      <p className="muted small">Thông báo chỉ tới người đã bật "Nhận thông báo ưu đãi" trong app (từ bản 1.0.3). Mỗi ưu đãi chỉ nên gửi một lần.</p>
+      <p className="muted small">Thông báo tới mọi người đã bật "Nhận thông báo DalatEvent" trong app (từ bản 1.0.3). Mỗi ưu đãi chỉ nên gửi một lần.</p>
       <p><b>Tiêu đề:</b> {draft.title}</p>
       <p><b>Nội dung:</b> {draft.body}</p>
       <div className="adm-row">
@@ -133,6 +133,55 @@ export const DealsEditor: FC = () => {
         </div>
       ))}
       <button type="button" className="btn btn-ink btn-wide" onClick={() => { setErrors([]); setEdit({ deal: blank(), isNew: true }); }}>+ Tạo ưu đãi</button>
+    </div>
+  );
+};
+
+const PUSH_PAGES: { route: string; label: string }[] = [
+  { route: "/", label: "Trang chủ" },
+  { route: "/chuong-trinh", label: "Festival" },
+  { route: "/show", label: "Show diễn" },
+  { route: "/ban-do", label: "Bản đồ" },
+  { route: "/uu-dai", label: "Ưu đãi" },
+  { route: "/top-list", label: "Top list" },
+  { route: "/thoi-tiet", label: "Thời tiết" },
+  { route: "/da-luu", label: "Lịch trình" },
+];
+
+/** Thẻ "Thông báo" của trang quản trị: soạn thông báo chung (sự kiện, show, tin lễ hội) rồi gửi bằng tay trong Firebase. */
+export const GeneralPush: FC = () => {
+  const { openSnackbar } = useSnackbar();
+  const [title, setTitle] = useState("");
+  const [body, setBody] = useState("");
+  const [route, setRoute] = useState("/");
+  const copy = (text: string, what: string) =>
+    navigator.clipboard?.writeText(text).then(
+      () => openSnackbar({ text: "Đã chép " + what, duration: 1800 }),
+      () => openSnackbar({ text: "Không chép được, hãy bôi đen rồi chép tay", duration: 2600 }),
+    );
+  return (
+    <div className="adm-push">
+      <p className="muted small">Thông báo tới mọi người đã bật "Nhận thông báo DalatEvent" trong app. Dùng cho sự kiện, show, ưu đãi, phân luồng giao thông, đổi lịch. Nên gửi ít (tối đa 1 lần/ngày) để khách không tắt thông báo. Muốn gửi về một ưu đãi cụ thể thì vào thẻ Ưu đãi, bấm "Soạn thông báo" ở ưu đãi đó.</p>
+      <Field label={`Tiêu đề (${title.length}/60)`}><input value={title} maxLength={60} onChange={(e) => setTitle(e.target.value)} placeholder="VD: Tối nay 19:00 bắn pháo hoa hồ Xuân Hương" /></Field>
+      <Field label={`Nội dung (${body.length}/140)`}><textarea value={body} maxLength={140} rows={3} onChange={(e) => setBody(e.target.value)} placeholder="VD: Đường quanh hồ cấm xe từ 17:00. Xem điểm gửi xe trên bản đồ DalatEvent." /></Field>
+      <Field label="Bấm thông báo thì mở trang">
+        <select value={route} onChange={(e) => setRoute(e.target.value)}>
+          {PUSH_PAGES.map((p) => <option key={p.route} value={p.route}>{p.label}</option>)}
+        </select>
+      </Field>
+      <div className="adm-row">
+        <button type="button" className="btn btn-line" disabled={!title} onClick={() => copy(title, "tiêu đề")}>Chép tiêu đề</button>
+        <button type="button" className="btn btn-line" disabled={!body} onClick={() => copy(body, "nội dung")}>Chép nội dung</button>
+      </div>
+      <ol className="muted small">
+        <li>Bấm "Mở trang gửi thông báo", chọn tạo chiến dịch mới, loại Thông báo.</li>
+        <li>Dán tiêu đề và nội dung ở trên.</li>
+        <li>Mục tiêu: chọn Chủ đề (Topic), nhập <b>deals</b> (chủ đề chung của mọi người đã bật thông báo).</li>
+        {route !== "/" && <li>Tuỳ chọn bổ sung, Dữ liệu tuỳ chỉnh: khoá <b>route</b>, giá trị <b>{route}</b>.</li>}
+        <li>Lên lịch: Bây giờ, hoặc chọn giờ (nhớ đổi múi giờ sang Việt Nam).</li>
+        <li>Xem lại rồi xuất bản.</li>
+      </ol>
+      <button type="button" className="btn btn-ink btn-wide" onClick={() => openUrl(PUSH_CONSOLE)}>Mở trang gửi thông báo (Firebase)</button>
     </div>
   );
 };

@@ -82,8 +82,8 @@ export const DealsPopup: FC = () => {
       <div className="deal-pop" role="dialog" aria-modal="true" aria-labelledby="push-ask-t">
         <div className="deal-pop-card">
           <span className="deal-pop-bell" aria-hidden="true">🔔</span>
-          <h2 id="push-ask-t">{tr("Nhận thông báo ưu đãi?", "Get offer notifications?")}</h2>
-          <p className="deal-pop-sum">{tr("DalatEvent sẽ báo khi có ưu đãi mới từ quán, homestay, show diễn ở Đà Lạt. Bạn tắt được bất cứ lúc nào trong trang Ưu đãi.", "DalatEvent will let you know when cafés, homestays and shows in Da Lat post new offers. You can turn this off any time on the Offers page.")}</p>
+          <h2 id="push-ask-t">{tr("Nhận thông báo từ DalatEvent?", "Get DalatEvent notifications?")}</h2>
+          <p className="deal-pop-sum">{tr("Báo cho bạn khi có sự kiện, show diễn, ưu đãi mới và thông tin lễ hội như phân luồng giao thông, đổi lịch. Tắt được bất cứ lúc nào trong trang Ưu đãi hoặc Lịch trình.", "We\u2019ll tell you about new events, shows, offers and festival news such as road closures and schedule changes. Turn it off any time on the Offers or My plan page.")}</p>
           <button type="button" className="btn btn-ink btn-wide" onClick={async () => { const r = await setDealsPush(true); track("push_ask", r); finishAsk(); }}>{tr("Đồng ý", "Yes, notify me")}</button>
           <button type="button" className="deal-pop-later" onClick={() => { track("push_ask", "later"); finishAsk(); }}>{tr("Để sau", "Not now")}</button>
         </div>
@@ -101,7 +101,7 @@ export const DealsPopup: FC = () => {
   const turnOn = async () => {
     const r = await setDealsPush(true);
     setPushMsg(
-      r === "on" ? tr("Đã bật thông báo ưu đãi.", "Offer notifications are on.")
+      r === "on" ? tr("Đã bật thông báo.", "Notifications are on.")
       : r === "denied" ? tr("Thông báo đang tắt trong Cài đặt của máy: mở Cài đặt › DalatEvent › Thông báo.", "Notifications are off in Settings › DalatEvent › Notifications.")
       : tr("Chưa bật được, thử lại sau trong trang Ưu đãi.", "Couldn't turn on, try again later on the Offers page."),
     );
@@ -117,7 +117,7 @@ export const DealsPopup: FC = () => {
         {d.code && <p className="deal-pop-code">{tr("Mã", "Code")}: <b>{d.code}</b></p>}
         {deals.length > 1 && <p className="deal-pop-more">{tr(`và ${deals.length - 1} ưu đãi khác đang chờ bạn`, deals.length > 2 ? `and ${deals.length - 1} more offers` : "and 1 more offer")}</p>}
         <button type="button" className="btn btn-ink btn-wide" onClick={open}>{tr("Xem ưu đãi", "See offer")}</button>
-        {askPush && !pushMsg && <button type="button" className="btn btn-wide deal-pop-push" onClick={turnOn}>🔔 {tr("Bật thông báo khi có ưu đãi mới", "Notify me about new offers")}</button>}
+        {askPush && !pushMsg && <button type="button" className="btn btn-wide deal-pop-push" onClick={turnOn}>🔔 {tr("Bật thông báo DalatEvent", "Turn on notifications")}</button>}
         {pushMsg && <p className="deal-pop-msg" role="status">{pushMsg}</p>}
         <button type="button" className="deal-pop-later" onClick={close}>{tr("Để sau", "Later")}</button>
       </div>

@@ -3,7 +3,7 @@ import React, { FC, useEffect, useMemo, useState } from "react";
 import { validate } from "../../../scripts/validate-core.mjs";
 import { useSnackbar } from "../ui";
 import { openAccount } from "../components/account-panel";
-import { DealsEditor } from "../components/admin-deals";
+import { DealsEditor, GeneralPush } from "../components/admin-deals";
 import { SubmissionsEditor } from "../components/admin-submissions";
 import { StatsPanel } from "../components/admin-stats";
 import { PartnersEditor } from "../components/admin-partners";
@@ -257,12 +257,13 @@ const FestivalEditor: FC<{ data: Loaded; onSave: (file: FileId, doc: unknown, ch
   );
 };
 
-type TabId = FileId | "deals" | "inbox" | "stats" | "partners";
+type TabId = FileId | "deals" | "push" | "inbox" | "stats" | "partners";
 const TABS: { id: TabId; label: string }[] = [
   { id: "happening", label: "Sự kiện khác" },
   { id: "shows", label: "Lịch nhạc Sense" },
   { id: "events", label: "Festival" },
   { id: "deals", label: "Ưu đãi" },
+  { id: "push", label: "Thông báo" },
   { id: "inbox", label: "Chờ duyệt" },
   { id: "partners", label: "Đối tác" },
   { id: "stats", label: "Thống kê" },
@@ -366,12 +367,13 @@ const AdminPage: FC = () => {
           <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} className={"fb" + (tab === t.id ? " on" : "")} onClick={() => { setTab(t.id); setErrors([]); }}>{t.label}</button>
         ))}
       </div>
-      {tab !== "deals" && tab !== "inbox" && tab !== "stats" && tab !== "partners" && <StatusLine file={tab} data={data} sentAt={sent[tab]} />}
+      {tab !== "deals" && tab !== "push" && tab !== "inbox" && tab !== "stats" && tab !== "partners" && <StatusLine file={tab} data={data} sentAt={sent[tab]} />}
       {errors.length > 0 && <div className="adm-status is-bad" role="alert"><b>Cần sửa trước khi lưu:</b><ul>{errors.map((e) => <li key={e}>{e}</li>)}</ul></div>}
       {tab === "happening" && <HappeningEditor key={"h" + round} data={data} onSave={onSave} />}
       {tab === "shows" && <BandEditor key={"s" + round} data={data} onSave={onSave} />}
       {tab === "events" && <FestivalEditor key={"e" + round} data={data} onSave={onSave} />}
       {tab === "deals" && <DealsEditor key={"d" + round} />}
+      {tab === "push" && <GeneralPush key={"pu" + round} />}
       {tab === "inbox" && <SubmissionsEditor key={"i" + round} onApprove={approve} />}
       {tab === "stats" && <StatsPanel key={"st" + round} />}
       {tab === "partners" && <PartnersEditor key={"p" + round} />}

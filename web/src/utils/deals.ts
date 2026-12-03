@@ -110,8 +110,13 @@ export function seenAfter(list: Deal[], seen: readonly string[] | null, now: num
 
 /** Trang mở ra khi khách bấm vào một thông báo đẩy. Dữ liệu kèm thông báo là của bên ngoài nên chỉ nhận mã ưu đãi đúng dạng. */
 export function pushRoute(data: unknown): string {
-  const id = data && typeof data === "object" ? (data as Record<string, unknown>).deal : null;
-  return typeof id === "string" && id.length <= 80 && DEAL_ID.test(id) ? "/uu-dai?d=" + id : "/uu-dai";
+  const o = data && typeof data === "object" ? (data as Record<string, unknown>) : {};
+  const id = o.deal;
+  if (typeof id === "string" && id.length <= 80 && DEAL_ID.test(id)) return "/uu-dai?d=" + id;
+  // Thông báo chung: khoá "route" là một trang trong app, ví dụ /festival, /show, /ban-do. Không có thì mở trang chủ.
+  const r = o.route;
+  if (typeof r === "string" && r.length <= 120 && /^\/[a-z0-9\-/]*(\?[a-z0-9=&\-]*)?$/.test(r) && !r.includes("//") && !r.startsWith("/quan-tri")) return r;
+  return id !== undefined ? "/uu-dai" : "/";
 }
 
 /** Nội dung gợi ý cho thông báo đẩy về một ưu đãi: tiêu đề tối đa 60 ký tự, nội dung tối đa 140 để không bị cắt trên màn hình khoá */

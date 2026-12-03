@@ -74,7 +74,8 @@ const TEXT = {
 Không cần tài khoản để xem lịch. Đăng nhập (tùy chọn) bằng Apple, Google hoặc email để đồng bộ lịch trình giữa các máy.
 
 Lịch có thể thay đổi; hãy xem lại trước khi đến.`,
-    whatsNew: `• Ưu đãi mới hiện ngay khi mở app, kèm nút bật thông báo ưu đãi
+    whatsNew: `• Lần đầu mở app: mời bật thông báo ưu đãi (bấm Để sau nếu chưa muốn)
+• Ưu đãi mới hiện ngay khi mở app
 • Banner ưu đãi đưa lên đầu trang chủ
 • Sửa lỗi nhỏ và cập nhật dữ liệu`,
   },
@@ -100,7 +101,8 @@ Lịch có thể thay đổi; hãy xem lại trước khi đến.`,
 No account needed to browse. Optionally sign in with Apple, Google or email to sync your plan across devices.
 
 Schedules can change; please check before you go.`,
-    whatsNew: `• New offers now pop up when you open the app, with a button to turn on offer notifications
+    whatsNew: `• First launch: an invitation to turn on offer notifications (tap Not now to skip)
+• New offers now pop up when you open the app
 • Offer banner moved to the top of Home
 • Small fixes and data updates`,
   },
@@ -123,7 +125,7 @@ Language: tap EN / VI at the top of any page.
 New in 1.0.2–1.0.4:
 - Star ratings (Top list → a place → "Rate"): signed-in users give 1–5 stars; only average and count are shown. No text reviews.
 - Submit an event (Home → "Hosting an event in Da Lat?") and Partner page (Home → bottom → "Partners"): signed-in users send event or offer proposals. Nothing is published automatically; our team reviews each one in an admin page and can reject it.
-- Offer notifications (Offers page or "My plan" tab → "Offer notifications" switch): OFF by default. Only when the user turns it on does the app ask for notification permission and subscribe to a topic; turning it off unsubscribes and deletes the token. Used only for new partner offers (guideline 4.5.4). 1.0.4: on launch a dialog shows each active offer once, with "Later" and an optional button for this opt-in.
+- Offer notifications (Offers page → "Offer notifications" switch): OFF by default. Only when the user turns it on does the app ask for notification permission and subscribe to a topic; turning it off unsubscribes and deletes the token. Used only for new partner offers (guideline 4.5.4). 1.0.4: first launch shows one in-app invitation ("Yes"/"Not now"); the iOS permission prompt appears only after "Yes".
 - Share as image: asks for photo-library add permission only when saving.
 - Home banner (labelled "Ad") promotes partners' offers; no ad networks. Anonymous daily usage counts, no identifiers, no tracking.
 - The "3D game" card opens dalatevent.com/game in Safari, outside the app.

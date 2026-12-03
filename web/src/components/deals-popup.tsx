@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { useLocation, useNavigate } from "react-router";
 import { Deal, popupDeals } from "../utils/deals";
 import { fetchPublicDeals } from "../platform/deals";
-import { dealsPushOn, pushAvailable, setDealsPush } from "../platform/push";
+import { dealsPushOn, pushAvailable, pushCanAsk, setDealsPush } from "../platform/push";
 import { storage } from "../utils/device";
 import { track } from "../platform/stats";
 import { tr } from "../i18n";
@@ -19,6 +19,8 @@ const readShown = (): string[] => {
   }
 };
 const SKIP = ["/uu-dai", "/quan-tri", "/nhung", "/doi-tac"];
+/** Đã mời bật thông báo ở lần mở app đầu tiên (chỉ mời một lần) */
+const ASKED = "dalatevent.push.asked";
 
 /** Mở app hoặc web mà có ưu đãi đang áp dụng chưa báo: hiện hộp báo một lần cho mỗi ưu đãi, kèm nút bật thông báo (trong app). */
 export const DealsPopup: FC = () => {
@@ -26,8 +28,35 @@ export const DealsPopup: FC = () => {
   const navigate = useNavigate();
   const [deals, setDeals] = useState<Deal[]>([]);
   const [pushMsg, setPushMsg] = useState("");
+  const [ask, setAsk] = useState(false);
+  const [askDone, setAskDone] = useState(false);
+  // Lần đầu mở app: mời bật thông báo ưu đãi trước. Đồng ý thì iPhone/Android mới hỏi quyền (Apple 4.5.4: người dùng tự đồng ý).
   useEffect(() => {
-    if (SKIP.includes(pathname)) return;
+    if (!pushAvailable() || storage.get(ASKED) || dealsPushOn() || SKIP.includes(pathname)) {
+      setAskDone(true);
+      return;
+    }
+    let live = true;
+    pushCanAsk().then((can) => {
+      if (!live) return;
+      if (can) setAsk(true);
+      else {
+        storage.set(ASKED, "1");
+        setAskDone(true);
+      }
+    });
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const finishAsk = () => {
+    storage.set(ASKED, "1");
+    setAsk(false);
+    setAskDone(true);
+  };
+  useEffect(() => {
+    if (!askDone || SKIP.includes(pathname)) return;
     let live = true;
     const t = window.setTimeout(() => {
       fetchPublicDeals()
@@ -47,7 +76,20 @@ export const DealsPopup: FC = () => {
     };
     // Chỉ kiểm tra một lần khi mở
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [askDone]);
+  if (ask)
+    return createPortal(
+      <div className="deal-pop" role="dialog" aria-modal="true" aria-labelledby="push-ask-t">
+        <div className="deal-pop-card">
+          <span className="deal-pop-bell" aria-hidden="true">🔔</span>
+          <h2 id="push-ask-t">{tr("Nhận thông báo ưu đãi?", "Get offer notifications?")}</h2>
+          <p className="deal-pop-sum">{tr("DalatEvent sẽ báo khi có ưu đãi mới từ quán, homestay, show diễn ở Đà Lạt. Bạn tắt được bất cứ lúc nào trong trang Ưu đãi.", "DalatEvent will let you know when cafés, homestays and shows in Da Lat post new offers. You can turn this off any time on the Offers page.")}</p>
+          <button type="button" className="btn btn-ink btn-wide" onClick={async () => { const r = await setDealsPush(true); track("push_ask", r); finishAsk(); }}>{tr("Đồng ý", "Yes, notify me")}</button>
+          <button type="button" className="deal-pop-later" onClick={() => { track("push_ask", "later"); finishAsk(); }}>{tr("Để sau", "Not now")}</button>
+        </div>
+      </div>,
+      document.body,
+    );
   if (!deals.length) return null;
   const d = deals[0];
   const close = () => setDeals([]);

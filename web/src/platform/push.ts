@@ -29,6 +29,17 @@ const Native = IS_NATIVE && Capacitor.isPluginAvailable("FirebaseMessaging") ? r
 export const pushAvailable = () => !!Native;
 export const dealsPushOn = () => !!Native && storage.get(KEY) === "1";
 
+/** Máy đã được hỏi quyền thông báo lần nào chưa (null nếu không có phần nhận thông báo) */
+export async function pushCanAsk(): Promise<boolean> {
+  if (!Native) return false;
+  try {
+    const p = await Native.checkPermissions();
+    return p.receive === "prompt" || p.receive === "prompt-with-rationale";
+  } catch {
+    return false;
+  }
+}
+
 export type PushResult = "on" | "off" | "denied" | "error";
 /** Bật hoặc tắt nhận thông báo ưu đãi. "denied" = quyền thông báo của máy đang tắt cho DalatEvent. */
 export async function setDealsPush(on: boolean): Promise<PushResult> {

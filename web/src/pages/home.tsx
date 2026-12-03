@@ -101,6 +101,7 @@ const HomePage: FC = () => {
             <IconPin size={22} /><span>{tr("Mở bản đồ", "Open map")}</span>
           </button>
         </div>
+        <AdBanner />
         <DealsBanner />
         <ToplistBanner />
         <GameBanner />
@@ -162,7 +163,6 @@ const HomePage: FC = () => {
       </section>
 
       <section className="sec about">
-        <AdBanner />
         <footer className="foot">
           <div className="foot-brand">
             <img src={logoImg} alt="DalatEvent.com" width={60} height={48} />

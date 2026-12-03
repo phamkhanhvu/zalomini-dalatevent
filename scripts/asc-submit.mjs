@@ -74,14 +74,9 @@ const TEXT = {
 Không cần tài khoản để xem lịch. Đăng nhập (tùy chọn) bằng Apple, Google hoặc email để đồng bộ lịch trình giữa các máy.
 
 Lịch có thể thay đổi; hãy xem lại trước khi đến.`,
-    whatsNew: `• Icon mới
-• Thông báo ưu đãi: bật công tắc "Nhận thông báo ưu đãi" để được báo khi có ưu đãi mới (mặc định tắt); ưu đãi chưa xem có nhãn "Mới"
-• Nhắc giờ sự kiện: chọn nhắc trước 30 phút, 1 hoặc 2 tiếng
-• Chia sẻ chương trình, ưu đãi, địa điểm bằng ảnh có mã QR
-• Top list: mục "Nổi bật" với 5 địa điểm được chấm cao nhất
-• Bản đồ mùa lễ hội: điểm gửi xe, nhà vệ sinh, y tế, đường cấm
-• Festival: thêm chương trình của Hiệp hội Hoa Đà Lạt, có nút đăng ký
-• Trang dành cho đối tác: đăng ký, đề xuất ưu đãi, xem lượt xem và lượt dùng mã`,
+    whatsNew: `• Ưu đãi mới hiện ngay khi mở app, kèm nút bật thông báo ưu đãi
+• Banner ưu đãi đưa lên đầu trang chủ
+• Sửa lỗi nhỏ và cập nhật dữ liệu`,
   },
   "en-US": {
     name: "DalatEvent",
@@ -105,14 +100,9 @@ Lịch có thể thay đổi; hãy xem lại trước khi đến.`,
 No account needed to browse. Optionally sign in with Apple, Google or email to sync your plan across devices.
 
 Schedules can change; please check before you go.`,
-    whatsNew: `• New app icon
-• Offer notifications: turn on "Offer notifications" to hear about new offers (off by default); unseen offers are marked "New"
-• Event reminders: choose 30 minutes, 1 hour or 2 hours before
-• Share programmes, offers and places as an image with a QR code
-• Top lists: a "Top rated" section with the 5 best-rated places
-• Festival map: parking, toilets, first aid and road closures
-• Festival: Dalat Flower Association programmes with registration links
-• Partner page: sign up, propose offers, see views and code uses`,
+    whatsNew: `• New offers now pop up when you open the app, with a button to turn on offer notifications
+• Offer banner moved to the top of Home
+• Small fixes and data updates`,
   },
 };
 const SUPPORT_URL = "https://dalatevent.com/";
@@ -130,12 +120,12 @@ Top lists (banner on Home): 1,000+ places in 127 themes, search, optional "Sort 
 Account is optional and only syncs the saved plan and passport stamps across devices. To test: tap "Sign in" (top right) → "Sign up" tab → create an account with any email and a 6+ character password, or use Sign in with Apple / Google.
 Account deletion: "My plan" tab → tap the account strip → "Delete account" → confirm. This deletes the account and all its data.
 Language: tap EN / VI at the top of any page.
-New in 1.0.2–1.0.3:
+New in 1.0.2–1.0.4:
 - Star ratings (Top list → a place → "Rate"): signed-in users give 1–5 stars; only average and count are shown. No text reviews.
 - Submit an event (Home → "Hosting an event in Da Lat?") and Partner page (Home → bottom → "Partners"): signed-in users send event or offer proposals. Nothing is published automatically; our team reviews each one in an admin page and can reject it.
-- Offer notifications (Offers page or "My plan" tab → "Offer notifications" switch): OFF by default. Only when the user turns it on does the app ask for notification permission and subscribe to a topic; turning it off unsubscribes and deletes the token. Used only for new partner offers (guideline 4.5.4).
-- Share as image (share buttons): saves/shares a picture; asks for photo-library add permission only when saving.
-- Home banner promotes Sense Group's own services (labelled "Ad"). No ad networks. Anonymous daily usage counts, no identifiers, no tracking.
+- Offer notifications (Offers page or "My plan" tab → "Offer notifications" switch): OFF by default. Only when the user turns it on does the app ask for notification permission and subscribe to a topic; turning it off unsubscribes and deletes the token. Used only for new partner offers (guideline 4.5.4). 1.0.4: on launch a dialog shows each active offer once, with "Later" and an optional button for this opt-in.
+- Share as image: asks for photo-library add permission only when saving.
+- Home banner (labelled "Ad") promotes partners' offers; no ad networks. Anonymous daily usage counts, no identifiers, no tracking.
 - The "3D game" card opens dalatevent.com/game in Safari, outside the app.
 - Terms: Home → bottom → "Terms". No user-to-user messaging, no in-app purchases.
 

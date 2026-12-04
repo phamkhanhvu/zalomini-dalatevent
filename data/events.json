@@ -2,7 +2,7 @@
   "schema": 1,
   "about": "Nguồn dữ liệu sự kiện của DalatEvent. Sửa file này rồi chạy `npm run validate:data`. Mô tả các trường: docs/architecture.md.",
   "timezone": "Asia/Ho_Chi_Minh",
-  "updated_at": "2026-12-04T10:00:00+07:00",
+  "updated_at": "2026-12-04T10:30:00+07:00",
   "series": [
     {
       "id": "festival-hoa-da-lat-2026",
@@ -176,11 +176,13 @@
       "source_url": "https://drive.google.com/drive/folders/19WHjniuMKWG2vJEvjFzLuLMDrA-lF7o4",
       "source_note": "Bảng tổng hợp chương trình Festival Hoa 2026 chính thức của BTC (Sở VHTTDL Lâm Đồng, ngày 30.11.2026, bản họp báo 02.12.2026); đọc ngày 04.12.2026",
       "verified_at": "2026-12-04",
-      "updated_at": "2026-12-04T10:00:00+07:00",
+      "updated_at": "2026-12-04T10:30:00+07:00",
       "organizer": "Tỉnh ủy - Ủy ban nhân dân tỉnh Lâm Đồng",
       "title_en": "Opening of the 11th Da Lat Flower Festival",
       "description_en": "Opening night combining music, light and stage technology at Lam Vien Square. Broadcast live on VTV.",
-      "venue_name_en": "Lam Vien Square"
+      "venue_name_en": "Lam Vien Square",
+      "note": "Khu vực mở quanh quảng trường và hồ Xuân Hương vào tự do; khán đài theo giấy mời. Có pháo hoa tầm thấp.",
+      "note_en": "The open area around the square and Xuan Huong Lake is free; grandstand seats are by invitation. Low-altitude fireworks."
     },
     {
       "id": "khong-gian-hoa",
@@ -338,6 +340,38 @@
       "title_en": "Vietnam Jazz Festival 2026",
       "description_en": "Jazz nights on Xuan Huong Lake.",
       "venue_name_en": "Lam Vien Square, Haus Da Lat and in front of the 3/4 Cinema, Hoa Binh area"
+    },
+    {
+      "id": "khinh-khi-cau",
+      "series": "festival-hoa-da-lat-2026",
+      "title": "Khinh khí cầu đồi Cù, nghệ thuật đường phố và sân khấu ven hồ",
+      "category": "le-hoi",
+      "description": "Khinh khí cầu bay từ 6:00 sáng ở đồi Cù, kèm nghệ thuật đường phố, sân khấu ven hồ Xuân Hương và ngày hội thiếu nhi. Xem miễn phí.",
+      "venue_id": "xuan-huong",
+      "venue_name": "Đồi Cù và sân khấu ven hồ Xuân Hương",
+      "status": "published",
+      "tentative": true,
+      "sessions": [
+        {
+          "start_at": "2026-12-25T06:00:00+07:00",
+          "end_at": "2026-12-25T11:00:00+07:00"
+        },
+        {
+          "start_at": "2026-12-26T06:00:00+07:00",
+          "end_at": "2026-12-26T11:00:00+07:00"
+        },
+        {
+          "start_at": "2026-12-27T06:00:00+07:00",
+          "end_at": "2026-12-27T11:00:00+07:00"
+        }
+      ],
+      "source_url": "https://dulich.tracuu.lamdong.vn/",
+      "source_note": "Cổng du lịch Yêu Lâm Đồng (dulich.tracuu.lamdong.vn), đọc ngày 04.12.2026; chưa có trong bảng tổng hợp chính thức của BTC ngày 30.11.2026",
+      "verified_at": "2026-12-04",
+      "updated_at": "2026-12-04T10:30:00+07:00",
+      "title_en": "Hot-air balloons at Doi Cu, street art and lakeside stage",
+      "description_en": "Hot-air balloons from 6:00 at Doi Cu hill, plus street art, a lakeside stage at Xuan Huong Lake and a children's festival. Free to watch.",
+      "venue_name_en": "Doi Cu hill and lakeside stage, Xuan Huong Lake"
     },
     {
       "id": "carnival",

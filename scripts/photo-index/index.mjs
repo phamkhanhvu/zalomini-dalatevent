@@ -8,7 +8,10 @@ import { chromium } from "playwright";
 
 const arg = (k, d = "") => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : d; };
 const ROOT = path.resolve(import.meta.dirname, "../..");
-const OUT = path.join(ROOT, "data/photos");
+// --out: data/photos (DalatEvent) hoặc data/photos-hiephoi (trang Hiệp hội Hoa)
+const OUT_NAME = arg("out", "photos");
+if (!["photos", "photos-hiephoi"].includes(OUT_NAME)) throw new Error("--out phải là photos hoặc photos-hiephoi");
+const OUT = path.join(ROOT, "data", OUT_NAME);
 const id = arg("id");
 if (!/^[a-z0-9-]{3,60}$/.test(id)) throw new Error("--id phải là chữ thường không dấu, số, gạch nối");
 const folderUrl = arg("folder");

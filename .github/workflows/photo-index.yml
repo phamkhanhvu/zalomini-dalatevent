@@ -20,6 +20,11 @@ on:
       place:
         description: "Địa điểm (tuỳ chọn)"
         required: false
+      site:
+        description: "Trang hiển thị album"
+        type: choice
+        options: [dalatevent, hiephoi]
+        default: dalatevent
       dry:
         description: "Chỉ chạy thử, không ghi vào repo"
         type: boolean
@@ -54,13 +59,14 @@ jobs:
           DATE: ${{ inputs.date }}
           FOLDER: ${{ inputs.folder }}
           PLACE: ${{ inputs.place }}
-        run: node index.mjs --id "$ID" --title "$TITLE" --date "$DATE" --folder "$FOLDER" --place "$PLACE"
+          OUT: ${{ inputs.site == 'hiephoi' && 'photos-hiephoi' || 'photos' }}
+        run: node index.mjs --id "$ID" --title "$TITLE" --date "$DATE" --folder "$FOLDER" --place "$PLACE" --out "$OUT"
       - name: Ghi vào repo
         if: ${{ !inputs.dry }}
         run: |
           git config user.name "dalatevent-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/photos
+          git add data/photos data/photos-hiephoi
           git diff --cached --quiet && exit 0
           git commit -m "Ảnh sự kiện: quét album ${{ inputs.id }}"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done

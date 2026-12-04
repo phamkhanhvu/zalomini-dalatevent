@@ -2,7 +2,7 @@
   "schema": 1,
   "about": "Nguồn dữ liệu sự kiện của DalatEvent. Sửa file này rồi chạy `npm run validate:data`. Mô tả các trường: docs/architecture.md.",
   "timezone": "Asia/Ho_Chi_Minh",
-  "updated_at": "2026-11-30T05:50:00+07:00",
+  "updated_at": "2026-12-04T09:30:00+07:00",
   "series": [
     {
       "id": "festival-hoa-da-lat-2026",
@@ -208,23 +208,23 @@
       "category": "khong-gian-hoa",
       "description": "Các tiểu công viên Trần Hưng Đạo, Trần Quốc Toản, Yersin và nhiều tuyến đường có bờ kè.",
       "venue_id": "xuan-huong",
-      "venue_name": "Hồ Xuân Hương, các công viên và tuyến đường hoa tại Đà Lạt",
+      "venue_name": "Vườn hoa Đà Lạt, Trường Cao đẳng Đà Lạt, quanh hồ Xuân Hương và các tuyến phố trung tâm",
       "status": "published",
       "tentative": false,
       "sessions": [
         {
-          "start_at": "2026-12-18T00:00:00+07:00",
+          "start_at": "2026-12-17T00:00:00+07:00",
           "end_at": "2027-01-03T23:59:00+07:00",
           "all_day": true
         }
       ],
-      "source_url": "https://festivaldalat.lamdongtructuyen.vn/chuong-trinh/",
-      "source_note": "Cổng thông tin chính thức Festival Hoa Đà Lạt 2026 (Trung tâm Xúc tiến Đầu tư, Thương mại và Du lịch tỉnh Lâm Đồng), đọc ngày 23.11.2026",
-      "verified_at": "2026-11-23",
-      "updated_at": "2026-11-23T06:45:00+07:00",
+      "source_url": "https://baolamdong.vn/festival-hoa-da-lat-lan-thu-xi-42-chuong-trinh-hoat-dong-cho-don-du-khach-476046.html",
+      "source_note": "Báo Lâm Đồng 28.11.2026, theo Sở VHTTDL Lâm Đồng; đọc ngày 04.12.2026",
+      "verified_at": "2026-12-04",
+      "updated_at": "2026-12-04T09:30:00+07:00",
       "title_en": "Flower spaces around Xuan Huong Lake",
       "description_en": "The Tran Hung Dao, Tran Quoc Toan and Yersin mini-parks and many embankment streets.",
-      "venue_name_en": "Xuan Huong Lake, parks and flower streets in Da Lat"
+      "venue_name_en": "Da Lat Flower Park, Da Lat College, around Xuan Huong Lake and central streets"
     },
     {
       "id": "golf",
@@ -276,6 +276,31 @@
       "title_en": "3rd Vietnam Brocade Culture Festival",
       "description_en": "Vietnam brocade culture festival 2026.",
       "venue_name_en": "Lam Vien Square"
+    },
+    {
+      "id": "trang-phuc",
+      "series": "festival-hoa-da-lat-2026",
+      "title": "Liên hoan Trình diễn trang phục các dân tộc khu vực miền Trung – Tây Nguyên",
+      "category": "le-hoi",
+      "description": "Trình diễn trang phục truyền thống của các dân tộc miền Trung và Tây Nguyên, diễn ra cùng dịp Lễ hội Văn hóa Thổ cẩm Việt Nam. Giờ và địa điểm cụ thể sẽ cập nhật khi Ban tổ chức công bố.",
+      "venue_id": null,
+      "venue_name": "Đà Lạt (địa điểm sẽ cập nhật)",
+      "status": "published",
+      "tentative": true,
+      "sessions": [
+        {
+          "start_at": "2026-12-22T00:00:00+07:00",
+          "end_at": "2026-12-23T23:59:00+07:00",
+          "all_day": true
+        }
+      ],
+      "source_url": "https://baolamdong.vn/festival-hoa-da-lat-lan-thu-xi-42-chuong-trinh-hoat-dong-cho-don-du-khach-476046.html",
+      "source_note": "Báo Lâm Đồng 28.11.2026, theo Sở VHTTDL Lâm Đồng; đọc ngày 04.12.2026",
+      "verified_at": "2026-12-04",
+      "updated_at": "2026-12-04T09:30:00+07:00",
+      "title_en": "Festival of ethnic costume performances of the Central and Central Highlands region",
+      "description_en": "Traditional costumes of ethnic groups from Central Vietnam and the Central Highlands, held alongside the Vietnam Brocade Culture Festival. Time and venue will be updated when the organisers announce them.",
+      "venue_name_en": "Da Lat (venue to be announced)"
     },
     {
       "id": "hoi-thao",
@@ -370,16 +395,15 @@
       "tentative": false,
       "sessions": [
         {
-          "start_at": "2026-12-31T10:00:00+07:00",
-          "end_at": "2026-12-31T23:59:00+07:00",
-          "all_day": false,
-          "end_estimated": true
+          "start_at": "2026-12-12T00:00:00+07:00",
+          "end_at": "2026-12-12T23:59:00+07:00",
+          "all_day": true
         }
       ],
-      "source_url": "https://festivaldalat.lamdongtructuyen.vn/chuong-trinh/",
-      "source_note": "Cổng thông tin chính thức Festival Hoa Đà Lạt 2026 (Trung tâm Xúc tiến Đầu tư, Thương mại và Du lịch tỉnh Lâm Đồng), đọc ngày 23.11.2026",
-      "verified_at": "2026-11-23",
-      "updated_at": "2026-11-23T06:45:00+07:00",
+      "source_url": "https://baolamdong.vn/festival-hoa-da-lat-lan-thu-xi-42-chuong-trinh-hoat-dong-cho-don-du-khach-476046.html",
+      "source_note": "Báo Lâm Đồng 28.11.2026, theo Sở VHTTDL Lâm Đồng; đọc ngày 04.12.2026. Cổng Festival trước đó ghi 31.12; giờ chưa công bố",
+      "verified_at": "2026-12-04",
+      "updated_at": "2026-12-04T09:30:00+07:00",
       "title_en": "Band and modern dance carnival",
       "description_en": "Street music and dance.",
       "venue_name_en": "Around Xuan Huong Lake"

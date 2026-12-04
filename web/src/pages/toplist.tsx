@@ -4,7 +4,7 @@ import { RateStars, RatingBadge } from "../components/stars";
 import { loadRatings, mostRated, rankScore } from "../platform/ratings";
 import m_coffee from "../static/img/mascots/coffee.webp";
 import { useNavigate, useParams, useSearchParams } from "react-router";
-import { loadToplist, TopDoc, TopPlace, topImage } from "../data/toplist";
+import { loadToplist, nearest, TopDoc, TopPlace, topImage } from "../data/toplist";
 import { distanceKm, LatLng } from "../utils/geo";
 import { fold } from "../utils/search";
 import { mapsUrl, openUrl } from "../utils/device";
@@ -65,7 +65,8 @@ const PlaceCard: FC<{ p: TopPlace; km: number | null; listName?: string; focus?:
   const { openSnackbar } = useSnackbar();
   const img = topImage(p);
   const desc = (isEn() && p.desc_en) || p.desc;
-  const where = p.lat !== null && p.lng !== null ? p.lat + "," + p.lng : p.name + ", " + p.address;
+  const near = nearest(p, myPos, distanceKm).at;
+  const where = near ? near.lat + "," + near.lng : p.name + ", " + p.address;
   return (
     <li className={"tl-place" + (focus ? " tl-focus" : "")} ref={focus ? (el) => { if (el && !el.dataset.seen) { el.dataset.seen = "1"; setTimeout(() => el.scrollIntoView({ block: "center", behavior: "smooth" }), 120); } } : undefined}>
       {img && <img className="tl-img" src={img} alt="" loading="lazy" onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = "none")} />}
@@ -76,7 +77,18 @@ const PlaceCard: FC<{ p: TopPlace; km: number | null; listName?: string; focus?:
         </div>
         <RatingBadge id={p.id} />
         {listName && <span className="tl-tag">{listName}</span>}
-        {p.address && <p className="tl-addr">{p.address}</p>}
+        {p.branches?.length ? (
+          <ul className="tl-branches">
+            {p.branches.map((b) => (
+              <li key={b.name}>
+                <span><b>{isEn() && b.name_en ? b.name_en : b.name}</b><br />{b.address}</span>
+                <button type="button" className="link-inline" onClick={() => { track("place_dir", p.id); openUrl(mapsUrl(b.lat + "," + b.lng)); }}>{tr("Chỉ đường", "Directions")}</button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          p.address && <p className="tl-addr">{p.address}</p>
+        )}
         {desc && (
           <p className={"tl-desc" + (open ? " is-open" : "")} onClick={() => setOpen(!open)}>
             {desc}
@@ -191,7 +203,7 @@ export const ToplistPage: FC = () => {
     const f = fold(q.trim());
     if (!doc || f.length < 2) return null;
     const hits = doc.places.filter((p) => fold(p.name + " " + p.address + " " + (listName[p.list] || "")).includes(f));
-    const withKm = hits.map((p) => ({ p, km: loc.pos && p.lat !== null && p.lng !== null ? distanceKm(loc.pos, { lat: p.lat, lng: p.lng }) : null }));
+    const withKm = hits.map((p) => ({ p, km: nearest(p, loc.pos, distanceKm).km }));
     if (loc.pos) withKm.sort((a, b) => (a.km ?? 999) - (b.km ?? 999));
     return withKm.slice(0, 60);
   }, [doc, q, loc.pos, listName]);
@@ -258,7 +270,7 @@ export const ToplistDetailPage: FC = () => {
   const en = isEn();
   const list = doc?.lists.find((l) => l.id === id);
   const items = useMemo(() => {
-    const ps = (doc?.places || []).filter((p) => p.list === id).map((p) => ({ p, km: loc.pos && p.lat !== null && p.lng !== null ? distanceKm(loc.pos, { lat: p.lat, lng: p.lng }) : null }));
+    const ps = (doc?.places || []).filter((p) => p.list === id).map((p) => ({ p, km: nearest(p, loc.pos, distanceKm).km }));
     if (loc.pos) ps.sort((a, b) => (a.km ?? 999) - (b.km ?? 999));
     return ps;
   }, [doc, id, loc.pos]);

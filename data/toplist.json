@@ -9541,14 +9541,44 @@
    "id": "tra-sua--om-sua-tra-sua-da-lat",
    "list": "tra-sua",
    "name": "Ốm Sữa - Trà sữa Đà Lạt",
-   "address": "31 Nguyễn Công Trứ",
-   "lat": 11.95712,
-   "lng": 108.43971,
+   "address": "4 cơ sở: 160 Nguyễn Công Trứ, hẻm 31 Nguyễn Công Trứ, Trần Nhật Duật (Cam Ly), 544 QL20 Đức Trọng",
+   "lat": 11.9545218,
+   "lng": 108.4398822,
    "desc": "Một trong những tiệm trà sữa \"local\" rất được lòng giới trẻ. Tiệm nổi tiếng với hương vị trà sữa truyền thống đậm đà, trân châu dai giòn và phong cách phục vụ trẻ trung, năng động ngay trên cung đường ẩm thực sầm uất.",
    "desc_en": "A local milk tea shop popular with young people, known for rich traditional milk tea, chewy pearls and lively service on a busy food street.",
    "clip": "https://www.tiktok.com/@pumxalanh/video/7423977141282344199",
    "img_folder": "1UQwbX4ra0fd0TWWur-YdoCSuPlKDJCQ_",
-   "img": true
+   "img": true,
+   "branches": [
+    {
+     "name": "Cơ sở 160 Nguyễn Công Trứ",
+     "name_en": "160 Nguyen Cong Tru",
+     "address": "160 Nguyễn Công Trứ, Lâm Viên – Đà Lạt",
+     "lat": 11.9566539,
+     "lng": 108.4376483
+    },
+    {
+     "name": "Cơ sở 33 NCT (hẻm 31 Nguyễn Công Trứ)",
+     "name_en": "33 NCT (alley 31 Nguyen Cong Tru)",
+     "address": "Hẻm 31 Nguyễn Công Trứ, Lâm Viên – Đà Lạt",
+     "lat": 11.9545218,
+     "lng": 108.4398822
+    },
+    {
+     "name": "Cơ sở Hoàng Diệu (Tiệm bánh tráng nhà Ốm – chi nhánh 3)",
+     "name_en": "Hoang Dieu (Nha Om rice-paper shop – branch 3)",
+     "address": "Đường Trần Nhật Duật, Cam Ly – Đà Lạt",
+     "lat": 11.9429249,
+     "lng": 108.4286085
+    },
+    {
+     "name": "Cơ sở Đức Trọng",
+     "name_en": "Duc Trong",
+     "address": "544 Quốc lộ 20, Đức Trọng, Lâm Đồng",
+     "lat": 11.7283123,
+     "lng": 108.3704567
+    }
+   ]
   },
   {
    "id": "tra-sua--mot-tra-sua-dam-vi",

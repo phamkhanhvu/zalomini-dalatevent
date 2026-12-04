@@ -773,3 +773,7 @@ html, body { background: #fff6ef; }
 .deal-pop-later { margin-top: 6px; padding: 10px; color: #5b6676; font-size: 14px; }
 @keyframes dealPopIn { from { opacity: 0; } to { opacity: 1; } }
 .deal-pop-bell { display: block; font-size: 40px; line-height: 1; }
+.tl-branches { list-style: none; margin: 4px 0 6px; padding: 0; display: grid; gap: 6px; font-size: 13px; color: var(--ink2); }
+.tl-branches li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px dashed rgba(15, 30, 51, 0.12); }
+.tl-branches b { color: var(--ink); font-weight: 600; }
+.tl-branches .link-inline { flex: none; }

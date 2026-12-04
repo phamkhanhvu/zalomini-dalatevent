@@ -1,5 +1,5 @@
 {
- "_note": "Địa điểm bổ sung ngoài bảng 200 Top List (đối tác gửi trực tiếp). scripts/toplist-import.py gộp tệp này vào data/toplist.json mỗi lần nhập lại.",
+ "_note": "Địa điểm bổ sung ngoài bảng 200 Top List (đối tác gửi trực tiếp). scripts/toplist-import.py gộp tệp này vào data/toplist.json mỗi lần nhập lại. Khoá overrides: sửa thêm trường cho địa điểm có sẵn trong bảng (ví dụ nhiều cơ sở: branches).",
  "places": [
   {
    "id": "tiem-banh-ngot--tiem-banh-trong-hem",
@@ -53,5 +53,42 @@
    "img_folder": "",
    "img": true
   }
- ]
+ ],
+ "overrides": {
+  "tra-sua--om-sua-tra-sua-da-lat": {
+   "address": "4 cơ sở: 160 Nguyễn Công Trứ, hẻm 31 Nguyễn Công Trứ, Trần Nhật Duật (Cam Ly), 544 QL20 Đức Trọng",
+   "lat": 11.9545218,
+   "lng": 108.4398822,
+   "branches": [
+    {
+     "name": "Cơ sở 160 Nguyễn Công Trứ",
+     "name_en": "160 Nguyen Cong Tru",
+     "address": "160 Nguyễn Công Trứ, Lâm Viên – Đà Lạt",
+     "lat": 11.9566539,
+     "lng": 108.4376483
+    },
+    {
+     "name": "Cơ sở 33 NCT (hẻm 31 Nguyễn Công Trứ)",
+     "name_en": "33 NCT (alley 31 Nguyen Cong Tru)",
+     "address": "Hẻm 31 Nguyễn Công Trứ, Lâm Viên – Đà Lạt",
+     "lat": 11.9545218,
+     "lng": 108.4398822
+    },
+    {
+     "name": "Cơ sở Hoàng Diệu (Tiệm bánh tráng nhà Ốm – chi nhánh 3)",
+     "name_en": "Hoang Dieu (Nha Om rice-paper shop – branch 3)",
+     "address": "Đường Trần Nhật Duật, Cam Ly – Đà Lạt",
+     "lat": 11.9429249,
+     "lng": 108.4286085
+    },
+    {
+     "name": "Cơ sở Đức Trọng",
+     "name_en": "Duc Trong",
+     "address": "544 Quốc lộ 20, Đức Trọng, Lâm Đồng",
+     "lat": 11.7283123,
+     "lng": 108.3704567
+    }
+   ]
+  }
+ }
 }

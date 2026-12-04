@@ -17,6 +17,19 @@ export interface TopPlace {
   desc_en?: string;
   clip: string;
   img?: boolean;
+  /** Nhiều cơ sở: mỗi cơ sở có địa chỉ và toạ độ riêng */
+  branches?: TopBranch[];
+}
+export interface TopBranch { name: string; name_en?: string; address: string; lat: number; lng: number }
+
+/** Khoảng cách tới cơ sở gần nhất (hoặc toạ độ chính) */
+export function nearest(p: TopPlace, pos: { lat: number; lng: number } | null, dist: (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => number): { km: number | null; at: { lat: number; lng: number } | null } {
+  const pts = p.branches?.length ? p.branches : p.lat !== null && p.lng !== null ? [{ lat: p.lat, lng: p.lng }] : [];
+  if (!pts.length) return { km: null, at: null };
+  if (!pos) return { km: null, at: pts[0] };
+  let best = pts[0], km = dist(pos, pts[0]);
+  for (const b of pts.slice(1)) { const d = dist(pos, b); if (d < km) { km = d; best = b; } }
+  return { km, at: best };
 }
 export interface TopDoc { schema: number; updated_at: string; groups: TopGroup[]; lists: TopList[]; places: TopPlace[] }
 

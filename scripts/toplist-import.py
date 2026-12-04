@@ -282,6 +282,14 @@ def main(path):
         seen_ids.add(q["id"])
         places.append(q)
         next(l for l in lists if l["id"] == q["list"])["count"] += 1
+    # sửa thêm cho địa điểm có sẵn (vd nhiều cơ sở): khoá "overrides" trong toplist-extra.json
+    try:
+        overrides = json.load(open("data/toplist-extra.json", encoding="utf-8")).get("overrides", {})
+    except (OSError, ValueError):
+        overrides = {}
+    for q in places:
+        if q["id"] in overrides:
+            q.update(overrides[q["id"]])
     missing = sorted(set(TABS) - {re.sub(r"\s+", " ", ws.title).strip() for ws in wb.worksheets})
     now = datetime.now(timezone(timedelta(hours=7))).replace(microsecond=0).isoformat()
     out = {

@@ -77,7 +77,10 @@ test("chương trình Festival: nhận thay đổi hợp lệ; hoãn mà thiếu
   assert.equal(r.next.events.venues.length, cur.events.venues.length);
   assert.equal(r.next.events.events.find((e: { id: string }) => e.id === "khai-mac").sessions[0].start_at, "2026-12-12T19:30:00+07:00");
   const bad = JSON.parse(JSON.stringify(cur.events));
-  bad.events.find((e: { id: string }) => e.id === "khai-mac").status = "postponed";
+  const km = bad.events.find((e: { id: string; note?: string }) => e.id === "khai-mac");
+  km.status = "postponed";
+  delete km.note;
+  delete km.note_en;
   const r2 = applyCms(cur, { events: send(bad) }, null, NOW);
   assert.equal(r2.status.files.events.status, "rejected");
   assert.deepEqual(r2.changed, []);

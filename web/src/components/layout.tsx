@@ -16,6 +16,7 @@ import PassportPage from "../pages/passport";
 import AssistantPage from "../pages/assistant";
 import DealsPage from "../pages/deals";
 import WeatherPage from "../pages/weather";
+const PhotosPage = React.lazy(() => import("../pages/photos"));
 import { ToplistPage, ToplistDetailPage } from "../pages/toplist";
 import SubmitEventPage from "../pages/submit-event";
 import PartnerPage from "../pages/partner";
@@ -91,6 +92,8 @@ export const Layout: FC = () => {
         <Route path="/tro-ly" element={<AssistantPage />} />
         <Route path="/uu-dai" element={<DealsPage />} />
         <Route path="/thoi-tiet" element={<WeatherPage />} />
+        <Route path="/tim-anh" element={<React.Suspense fallback={null}><PhotosPage /></React.Suspense>} />
+        <Route path="/tim-anh/:id" element={<React.Suspense fallback={null}><PhotosPage /></React.Suspense>} />
         <Route path="/top-list" element={<ToplistPage />} />
         <Route path="/top-list/:id" element={<ToplistDetailPage />} />
         <Route path="/gui-su-kien" element={<SubmitEventPage />} />

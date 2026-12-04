@@ -117,6 +117,11 @@ const HomePage: FC = () => {
           <span className="pass-card-text"><b>{tr("Hộ chiếu Đà Lạt", "Da Lat Passport")}</b><i>{tr("Đến nơi, đóng dấu, sưu tập đủ bộ dấu mộc của các địa điểm và chương trình.", "Visit, get stamped and collect the full set of stamps from venues and programmes.")}</i></span>
           <IconArrow size={20} />
         </button>
+        <button type="button" className="pass-card ph-card" onClick={() => navigate("/tim-anh")}>
+          <span className="ph-card-ico" aria-hidden="true">📸</span>
+          <span className="pass-card-text"><b>{tr("Tìm ảnh có bạn", "Find photos of you")}</b><i>{tr("Sau sự kiện, chụp một tấm selfie để tìm và tải những ảnh có mặt bạn.", "After an event, take a selfie to find and download the photos you're in.")}</i></span>
+          <IconArrow size={20} />
+        </button>
       </section>
 
       <section className="sec feat" aria-labelledby="feat-h">

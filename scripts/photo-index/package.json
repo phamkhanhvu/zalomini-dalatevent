@@ -1,0 +1,10 @@
+{
+  "name": "dalatevent-photo-index",
+  "private": true,
+  "type": "module",
+  "description": "Quét thư mục ảnh Google Drive công khai, ghi dấu khuôn mặt cho trang Tìm ảnh của tôi",
+  "dependencies": {
+    "@vladmandic/face-api": "1.7.15",
+    "playwright": "^1.49.0"
+  }
+}

@@ -1,0 +1,67 @@
+# Quét thư mục ảnh sự kiện trên Google Drive (chia sẻ "Bất kỳ ai có đường liên kết") để làm trang Tìm ảnh có bạn.
+# Chỉ ghi "dấu khuôn mặt" (dãy số) vào data/photos/, không tải ảnh lên repo. Chạy lại cùng mã album để cập nhật khi thêm ảnh.
+name: Quét album ảnh sự kiện
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Mã album (chữ thường không dấu, gạch nối), vd khai-mac-festival-hoa-2026"
+        required: true
+      title:
+        description: "Tên album hiển thị"
+        required: true
+      date:
+        description: "Ngày sự kiện yyyy-mm-dd"
+        required: true
+      folder:
+        description: "Link thư mục Google Drive"
+        required: true
+      place:
+        description: "Địa điểm (tuỳ chọn)"
+        required: false
+      dry:
+        description: "Chỉ chạy thử, không ghi vào repo"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: photo-index
+  cancel-in-progress: false
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Cài bộ nhận diện
+        working-directory: scripts/photo-index
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Quét ảnh
+        working-directory: scripts/photo-index
+        env:
+          ID: ${{ inputs.id }}
+          TITLE: ${{ inputs.title }}
+          DATE: ${{ inputs.date }}
+          FOLDER: ${{ inputs.folder }}
+          PLACE: ${{ inputs.place }}
+        run: node index.mjs --id "$ID" --title "$TITLE" --date "$DATE" --folder "$FOLDER" --place "$PLACE"
+      - name: Ghi vào repo
+        if: ${{ !inputs.dry }}
+        run: |
+          git config user.name "dalatevent-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/photos
+          git diff --cached --quiet && exit 0
+          git commit -m "Ảnh sự kiện: quét album ${{ inputs.id }}"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1

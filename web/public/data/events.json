@@ -2,7 +2,7 @@
   "schema": 1,
   "about": "Nguồn dữ liệu sự kiện của DalatEvent. Sửa file này rồi chạy `npm run validate:data`. Mô tả các trường: docs/architecture.md.",
   "timezone": "Asia/Ho_Chi_Minh",
-  "updated_at": "2026-12-04T09:30:00+07:00",
+  "updated_at": "2026-12-04T10:00:00+07:00",
   "series": [
     {
       "id": "festival-hoa-da-lat-2026",
@@ -13,8 +13,8 @@
       "edition_short": "Kỳ thứ XI",
       "theme": "Bản giao hòa của sắc hoa và âm nhạc",
       "place": "Đà Lạt, Lâm Đồng",
-      "total_activities": 36,
-      "total_activities_source": "Cổng chính thức festivaldalat.lamdongtructuyen.vn, đọc ngày 23.11.2026 (11 chương trình trọng tâm trong tổng số 36 chương trình, hoạt động)",
+      "total_activities": 40,
+      "total_activities_source": "Bảng tổng hợp chính thức của BTC ngày 30.11.2026: 12 chương trình chính, 28 chương trình hưởng ứng",
       "name_en": "Da Lat Flower Festival",
       "edition_en": "11th edition",
       "edition_short_en": "11th edition",
@@ -94,6 +94,12 @@
       "lng": 108.44032,
       "geo_source": "Theo dữ liệu Top list DalatEvent (Dalat Palace Heritage Hotel, 2 Trần Phú), tra cứu ngày 30.11.2026",
       "name_en": "Dalat Palace Heritage Hotel"
+    },
+    {
+      "id": "vuon-hoa",
+      "name": "Vườn hoa Đà Lạt",
+      "map_query": "Vườn hoa thành phố Đà Lạt, Trần Nhân Tông, Đà Lạt",
+      "name_en": "Da Lat Flower Park"
     }
   ],
   "events": [
@@ -114,65 +120,40 @@
           "all_day": true
         }
       ],
-      "source_url": "https://festivaldalat.lamdongtructuyen.vn/chuong-trinh/",
-      "source_note": "Cổng thông tin chính thức Festival Hoa Đà Lạt 2026 (Trung tâm Xúc tiến Đầu tư, Thương mại và Du lịch tỉnh Lâm Đồng), đọc ngày 23.11.2026",
-      "verified_at": "2026-11-23",
-      "updated_at": "2026-11-23T06:45:00+07:00",
+      "source_url": "https://drive.google.com/drive/folders/19WHjniuMKWG2vJEvjFzLuLMDrA-lF7o4",
+      "source_note": "Bảng tổng hợp chương trình Festival Hoa 2026 chính thức của BTC (Sở VHTTDL Lâm Đồng, ngày 30.11.2026, bản họp báo 02.12.2026); đọc ngày 04.12.2026",
+      "verified_at": "2026-12-04",
+      "updated_at": "2026-12-04T10:00:00+07:00",
       "title_en": "“Everyone plants flowers and greenery” campaign",
       "description_en": "A campaign welcoming the 11th Da Lat Flower Festival.",
       "venue_name_en": "All of Lam Dong province"
     },
     {
-      "id": "hoa-lan",
-      "series": "festival-hoa-da-lat-2026",
-      "title": "Triển lãm quốc tế hoa lan Hồ Điệp Lâm Đồng và triển lãm hoa tươi nghệ thuật quốc tế",
-      "category": "trien-lam",
-      "description": "Quy tụ đơn vị trong và ngoài nước.",
-      "venue_id": "tqt",
-      "venue_name": "Công viên Trần Quốc Toản",
-      "status": "draft",
-      "tentative": true,
-      "sessions": [
-        {
-          "start_at": "2026-12-01T00:00:00+07:00",
-          "end_at": "2026-12-25T23:59:00+07:00",
-          "all_day": true
-        }
-      ],
-      "source_url": null,
-      "source_note": "Poster chính thức Festival Hoa Đà Lạt lần thứ XI (theo dalatevent.com)",
-      "verified_at": null,
-      "updated_at": "2026-11-29T18:50:00+07:00",
-      "note": "Không có trên cổng chính thức ngày 23.11.2026; đã gỡ khỏi web và app theo quyết định của chủ dự án (sửa cho khớp cổng chính thức). Ngày 29.11.2026 thay bằng hai mục hh-lan-ho-diep và hh-hoa-nghe-thuat theo chương trình của Hiệp hội Hoa Đà Lạt (Trường Cao đẳng Đà Lạt).",
-      "title_en": "Lam Dong International Phalaenopsis Orchid Exhibition and International Art Flower Exhibition",
-      "description_en": "Exhibitors from Vietnam and abroad.",
-      "venue_name_en": "Tran Quoc Toan Park"
-    },
-    {
       "id": "cay-canh",
       "series": "festival-hoa-da-lat-2026",
-      "title": "Trưng bày, triển lãm hoa, cây cảnh",
+      "title": "Trưng bày, triển lãm hoa, cây cảnh quốc tế",
       "category": "trien-lam",
       "description": "Hoa và cây cảnh từ nhiều quốc gia.",
-      "venue_id": "tqt",
-      "venue_name": "Công viên Trần Quốc Toản",
+      "venue_id": "vuon-hoa",
+      "venue_name": "Vườn hoa Đà Lạt",
       "status": "published",
       "tentative": false,
       "sessions": [
         {
-          "start_at": "2026-12-01T00:00:00+07:00",
-          "end_at": "2026-12-25T23:59:00+07:00",
+          "start_at": "2026-12-18T00:00:00+07:00",
+          "end_at": "2027-01-03T23:59:00+07:00",
           "all_day": true
         }
       ],
-      "source_url": "https://festivaldalat.lamdongtructuyen.vn/chuong-trinh/",
-      "source_note": "Cổng thông tin chính thức Festival Hoa Đà Lạt 2026 (Trung tâm Xúc tiến Đầu tư, Thương mại và Du lịch tỉnh Lâm Đồng), đọc ngày 23.11.2026",
-      "verified_at": "2026-11-23",
-      "updated_at": "2026-11-23T06:45:00+07:00",
-      "organizer": "Hiệp hội Hoa Đà Lạt",
-      "title_en": "Flower and ornamental plant exhibition",
+      "source_url": "https://drive.google.com/drive/folders/19WHjniuMKWG2vJEvjFzLuLMDrA-lF7o4",
+      "source_note": "Bảng tổng hợp chương trình Festival Hoa 2026 chính thức của BTC (Sở VHTTDL Lâm Đồng, ngày 30.11.2026, bản họp báo 02.12.2026); đọc ngày 04.12.2026",
+      "verified_at": "2026-12-04",
+      "updated_at": "2026-12-04T10:00:00+07:00",
+      "organizer": "Công ty CP Dịch vụ đô thị Đà Lạt",
+      "title_en": "International flower and ornamental plant exhibition",
       "description_en": "Flowers and ornamental plants from many countries.",
-      "venue_name_en": "Tran Quoc Toan Park"
+      "venue_name_en": "Da Lat Flower Park",
+      "organizer_en": "Da Lat Urban Services JSC"
     },
     {
       "id": "khai-mac",
@@ -192,10 +173,10 @@
           "end_estimated": true
         }
       ],
-      "source_url": "https://baolamdong.vn/lam-dong-yeu-cau-tang-toc-chuan-bi-festival-hoa-da-lat-475878.html",
-      "source_note": "Báo Lâm Đồng 26.11.2026 và Dân trí 23.11.2026: Thường trực Tỉnh ủy Lâm Đồng thống nhất khai mạc ngày 20.12.2026",
-      "verified_at": "2026-11-27",
-      "updated_at": "2026-11-27T07:40:00+07:00",
+      "source_url": "https://drive.google.com/drive/folders/19WHjniuMKWG2vJEvjFzLuLMDrA-lF7o4",
+      "source_note": "Bảng tổng hợp chương trình Festival Hoa 2026 chính thức của BTC (Sở VHTTDL Lâm Đồng, ngày 30.11.2026, bản họp báo 02.12.2026); đọc ngày 04.12.2026",
+      "verified_at": "2026-12-04",
+      "updated_at": "2026-12-04T10:00:00+07:00",
       "organizer": "Tỉnh ủy - Ủy ban nhân dân tỉnh Lâm Đồng",
       "title_en": "Opening of the 11th Da Lat Flower Festival",
       "description_en": "Opening night combining music, light and stage technology at Lam Vien Square. Broadcast live on VTV.",
@@ -208,23 +189,23 @@
       "category": "khong-gian-hoa",
       "description": "Các tiểu công viên Trần Hưng Đạo, Trần Quốc Toản, Yersin và nhiều tuyến đường có bờ kè.",
       "venue_id": "xuan-huong",
-      "venue_name": "Vườn hoa Đà Lạt, Trường Cao đẳng Đà Lạt, quanh hồ Xuân Hương và các tuyến phố trung tâm",
+      "venue_name": "Quanh hồ Xuân Hương, các tuyến đường hoa (Trần Hưng Đạo, Lê Đại Hành, Trương Công Định…) và các công viên trung tâm",
       "status": "published",
-      "tentative": false,
+      "tentative": true,
       "sessions": [
         {
-          "start_at": "2026-12-17T00:00:00+07:00",
+          "start_at": "2026-12-18T00:00:00+07:00",
           "end_at": "2027-01-03T23:59:00+07:00",
           "all_day": true
         }
       ],
-      "source_url": "https://baolamdong.vn/festival-hoa-da-lat-lan-thu-xi-42-chuong-trinh-hoat-dong-cho-don-du-khach-476046.html",
-      "source_note": "Báo Lâm Đồng 28.11.2026, theo Sở VHTTDL Lâm Đồng; đọc ngày 04.12.2026",
+      "source_url": "https://drive.google.com/drive/folders/19WHjniuMKWG2vJEvjFzLuLMDrA-lF7o4",
+      "source_note": "Bảng tổng hợp chương trình Festival Hoa 2026 chính thức của BTC (Sở VHTTDL Lâm Đồng, ngày 30.11.2026, bản họp báo 02.12.2026); đọc ngày 04.12.2026",
       "verified_at": "2026-12-04",
-      "updated_at": "2026-12-04T09:30:00+07:00",
+      "updated_at": "2026-12-04T10:00:00+07:00",
       "title_en": "Flower spaces around Xuan Huong Lake",
       "description_en": "The Tran Hung Dao, Tran Quoc Toan and Yersin mini-parks and many embankment streets.",
-      "venue_name_en": "Da Lat Flower Park, Da Lat College, around Xuan Huong Lake and central streets"
+      "venue_name_en": "Around Xuan Huong Lake, flower streets (Tran Hung Dao, Le Dai Hanh, Truong Cong Dinh…) and central parks"
     },
     {
       "id": "golf",
@@ -244,10 +225,10 @@
           "end_estimated": true
         }
       ],
-      "source_url": "https://festivaldalat.lamdongtructuyen.vn/chuong-trinh/",
-      "source_note": "Cổng thông tin chính thức Festival Hoa Đà Lạt 2026 (Trung tâm Xúc tiến Đầu tư, Thương mại và Du lịch tỉnh Lâm Đồng), đọc ngày 23.11.2026",
-      "verified_at": "2026-11-23",
-      "updated_at": "2026-11-23T06:45:00+07:00",
+      "source_url": "https://drive.google.com/drive/folders/19WHjniuMKWG2vJEvjFzLuLMDrA-lF7o4",
+      "source_note": "Bảng tổng hợp chương trình Festival Hoa 2026 chính thức của BTC (Sở VHTTDL Lâm Đồng, ngày 30.11.2026, bản họp báo 02.12.2026); đọc ngày 04.12.2026",
+      "verified_at": "2026-12-04",
+      "updated_at": "2026-12-04T10:00:00+07:00",
       "title_en": "Dalat Palace Floral Golf Invitational",
       "description_en": "A flower-themed golf tournament.",
       "venue_name_en": "Dalat Palace Golf Club"
@@ -255,52 +236,27 @@
     {
       "id": "tho-cam",
       "series": "festival-hoa-da-lat-2026",
-      "title": "Lễ hội Văn hóa Thổ cẩm Việt Nam lần thứ III",
+      "title": "Liên hoan trình diễn trang phục các dân tộc khu vực miền Trung – Tây Nguyên và Lễ hội văn hóa thổ cẩm Việt Nam 2026",
       "category": "le-hoi",
-      "description": "Lễ hội văn hóa thổ cẩm Việt Nam năm 2026.",
+      "description": "Trình diễn trang phục truyền thống của các dân tộc miền Trung – Tây Nguyên cùng lễ hội văn hóa thổ cẩm Việt Nam.",
       "venue_id": "lam-vien",
-      "venue_name": "Quảng trường Lâm Viên",
+      "venue_name": "Khu vực Quảng trường Lâm Viên (khu nụ hoa, công viên Yersin)",
       "status": "published",
       "tentative": false,
       "sessions": [
         {
-          "start_at": "2026-12-22T00:00:00+07:00",
+          "start_at": "2026-12-21T00:00:00+07:00",
           "end_at": "2026-12-23T23:59:00+07:00",
           "all_day": true
         }
       ],
-      "source_url": "https://festivaldalat.lamdongtructuyen.vn/chuong-trinh/",
-      "source_note": "Cổng thông tin chính thức Festival Hoa Đà Lạt 2026 (Trung tâm Xúc tiến Đầu tư, Thương mại và Du lịch tỉnh Lâm Đồng), đọc ngày 23.11.2026",
-      "verified_at": "2026-11-23",
-      "updated_at": "2026-11-23T06:45:00+07:00",
-      "title_en": "3rd Vietnam Brocade Culture Festival",
-      "description_en": "Vietnam brocade culture festival 2026.",
-      "venue_name_en": "Lam Vien Square"
-    },
-    {
-      "id": "trang-phuc",
-      "series": "festival-hoa-da-lat-2026",
-      "title": "Liên hoan Trình diễn trang phục các dân tộc khu vực miền Trung – Tây Nguyên",
-      "category": "le-hoi",
-      "description": "Trình diễn trang phục truyền thống của các dân tộc miền Trung và Tây Nguyên, diễn ra cùng dịp Lễ hội Văn hóa Thổ cẩm Việt Nam. Giờ và địa điểm cụ thể sẽ cập nhật khi Ban tổ chức công bố.",
-      "venue_id": null,
-      "venue_name": "Đà Lạt (địa điểm sẽ cập nhật)",
-      "status": "published",
-      "tentative": true,
-      "sessions": [
-        {
-          "start_at": "2026-12-22T00:00:00+07:00",
-          "end_at": "2026-12-23T23:59:00+07:00",
-          "all_day": true
-        }
-      ],
-      "source_url": "https://baolamdong.vn/festival-hoa-da-lat-lan-thu-xi-42-chuong-trinh-hoat-dong-cho-don-du-khach-476046.html",
-      "source_note": "Báo Lâm Đồng 28.11.2026, theo Sở VHTTDL Lâm Đồng; đọc ngày 04.12.2026",
+      "source_url": "https://drive.google.com/drive/folders/19WHjniuMKWG2vJEvjFzLuLMDrA-lF7o4",
+      "source_note": "Bảng tổng hợp chương trình Festival Hoa 2026 chính thức của BTC (Sở VHTTDL Lâm Đồng, ngày 30.11.2026, bản họp báo 02.12.2026); đọc ngày 04.12.2026",
       "verified_at": "2026-12-04",
-      "updated_at": "2026-12-04T09:30:00+07:00",
-      "title_en": "Festival of ethnic costume performances of the Central and Central Highlands region",
-      "description_en": "Traditional costumes of ethnic groups from Central Vietnam and the Central Highlands, held alongside the Vietnam Brocade Culture Festival. Time and venue will be updated when the organisers announce them.",
-      "venue_name_en": "Da Lat (venue to be announced)"
+      "updated_at": "2026-12-04T10:00:00+07:00",
+      "title_en": "Festival of ethnic costumes of the Central and Central Highlands region and Vietnam Brocade Culture Festival 2026",
+      "description_en": "Traditional costume performances by ethnic groups of Central Vietnam and the Central Highlands, together with the Vietnam brocade culture festival.",
+      "venue_name_en": "Lam Vien Square area (flower-bud area, Yersin Park)"
     },
     {
       "id": "hoi-thao",
@@ -320,10 +276,10 @@
           "end_estimated": true
         }
       ],
-      "source_url": "https://festivaldalat.lamdongtructuyen.vn/chuong-trinh/",
-      "source_note": "Cổng thông tin chính thức Festival Hoa Đà Lạt 2026 (Trung tâm Xúc tiến Đầu tư, Thương mại và Du lịch tỉnh Lâm Đồng), đọc ngày 23.11.2026; vai trò đồng chủ trì của Hiệp hội Hoa Đà Lạt theo trang của Hiệp hội (dalatevent.com/festivalhoadalat2026), đọc ngày 29.11.2026",
-      "verified_at": "2026-11-23",
-      "updated_at": "2026-11-29T18:50:00+07:00",
+      "source_url": "https://drive.google.com/drive/folders/19WHjniuMKWG2vJEvjFzLuLMDrA-lF7o4",
+      "source_note": "Bảng tổng hợp chương trình Festival Hoa 2026 chính thức của BTC (Sở VHTTDL Lâm Đồng, ngày 30.11.2026, bản họp báo 02.12.2026); đọc ngày 04.12.2026",
+      "verified_at": "2026-12-04",
+      "updated_at": "2026-12-04T10:00:00+07:00",
       "title_en": "Science, technology and innovation conference",
       "description_en": "Sustainable development of the Da Lat flower value chain. Co-chaired by the Dalat Flower Association and the Department of Science and Technology: applied science and technology, new varieties and digital transformation in floriculture.",
       "venue_name_en": "Saigon – Dalat Hotel"
@@ -345,10 +301,10 @@
           "all_day": true
         }
       ],
-      "source_url": "https://festivaldalat.lamdongtructuyen.vn/chuong-trinh/",
-      "source_note": "Cổng thông tin chính thức Festival Hoa Đà Lạt 2026 (Trung tâm Xúc tiến Đầu tư, Thương mại và Du lịch tỉnh Lâm Đồng), đọc ngày 23.11.2026; phần gian hàng của Hiệp hội Hoa Đà Lạt theo trang của Hiệp hội (dalatevent.com/festivalhoadalat2026), đọc ngày 29.11.2026",
-      "verified_at": "2026-11-23",
-      "updated_at": "2026-11-29T18:50:00+07:00",
+      "source_url": "https://drive.google.com/drive/folders/19WHjniuMKWG2vJEvjFzLuLMDrA-lF7o4",
+      "source_note": "Bảng tổng hợp chương trình Festival Hoa 2026 chính thức của BTC (Sở VHTTDL Lâm Đồng, ngày 30.11.2026, bản họp báo 02.12.2026); đọc ngày 04.12.2026",
+      "verified_at": "2026-12-04",
+      "updated_at": "2026-12-04T10:00:00+07:00",
       "organizer": "Trung tâm Xúc tiến Đầu tư, Thương mại và Du lịch tỉnh Lâm Đồng",
       "venue_ids": [
         "lam-vien",
@@ -364,24 +320,24 @@
       "title": "Lễ hội nhạc Jazz Việt Nam 2026",
       "category": "am-nhac",
       "description": "Các đêm nhạc Jazz trên mặt hồ Xuân Hương.",
-      "venue_id": "xuan-huong",
-      "venue_name": "Trên mặt hồ Xuân Hương",
+      "venue_id": "lam-vien",
+      "venue_name": "Quảng trường Lâm Viên, Haus Đà Lạt và trước Rạp 3/4 khu Hòa Bình",
       "status": "published",
       "tentative": false,
       "sessions": [
         {
-          "start_at": "2026-12-25T00:00:00+07:00",
-          "end_at": "2026-12-27T23:59:00+07:00",
+          "start_at": "2026-11-06T00:00:00+07:00",
+          "end_at": "2026-11-08T23:59:00+07:00",
           "all_day": true
         }
       ],
-      "source_url": "https://festivaldalat.lamdongtructuyen.vn/chuong-trinh/",
-      "source_note": "Cổng thông tin chính thức Festival Hoa Đà Lạt 2026 (Trung tâm Xúc tiến Đầu tư, Thương mại và Du lịch tỉnh Lâm Đồng), đọc ngày 23.11.2026",
-      "verified_at": "2026-11-23",
-      "updated_at": "2026-11-23T06:50:00+07:00",
+      "source_url": "https://drive.google.com/drive/folders/19WHjniuMKWG2vJEvjFzLuLMDrA-lF7o4",
+      "source_note": "Bảng tổng hợp chương trình Festival Hoa 2026 chính thức của BTC (Sở VHTTDL Lâm Đồng, ngày 30.11.2026, bản họp báo 02.12.2026); đọc ngày 04.12.2026. Đã tổ chức xong",
+      "verified_at": "2026-12-04",
+      "updated_at": "2026-12-04T10:00:00+07:00",
       "title_en": "Vietnam Jazz Festival 2026",
       "description_en": "Jazz nights on Xuan Huong Lake.",
-      "venue_name_en": "On Xuan Huong Lake"
+      "venue_name_en": "Lam Vien Square, Haus Da Lat and in front of the 3/4 Cinema, Hoa Binh area"
     },
     {
       "id": "carnival",
@@ -395,15 +351,15 @@
       "tentative": false,
       "sessions": [
         {
-          "start_at": "2026-12-12T00:00:00+07:00",
-          "end_at": "2026-12-12T23:59:00+07:00",
+          "start_at": "2026-12-26T00:00:00+07:00",
+          "end_at": "2026-12-26T23:59:00+07:00",
           "all_day": true
         }
       ],
-      "source_url": "https://baolamdong.vn/festival-hoa-da-lat-lan-thu-xi-42-chuong-trinh-hoat-dong-cho-don-du-khach-476046.html",
-      "source_note": "Báo Lâm Đồng 28.11.2026, theo Sở VHTTDL Lâm Đồng; đọc ngày 04.12.2026. Cổng Festival trước đó ghi 31.12; giờ chưa công bố",
+      "source_url": "https://drive.google.com/drive/folders/19WHjniuMKWG2vJEvjFzLuLMDrA-lF7o4",
+      "source_note": "Bảng tổng hợp chương trình Festival Hoa 2026 chính thức của BTC (Sở VHTTDL Lâm Đồng, ngày 30.11.2026, bản họp báo 02.12.2026); đọc ngày 04.12.2026. Giờ chưa công bố",
       "verified_at": "2026-12-04",
-      "updated_at": "2026-12-04T09:30:00+07:00",
+      "updated_at": "2026-12-04T10:00:00+07:00",
       "title_en": "Band and modern dance carnival",
       "description_en": "Street music and dance.",
       "venue_name_en": "Around Xuan Huong Lake"
@@ -425,14 +381,229 @@
           "all_day": false
         }
       ],
-      "source_url": "https://festivaldalat.lamdongtructuyen.vn/chuong-trinh/",
-      "source_note": "Cổng thông tin chính thức Festival Hoa Đà Lạt 2026 (Trung tâm Xúc tiến Đầu tư, Thương mại và Du lịch tỉnh Lâm Đồng), đọc ngày 23.11.2026",
-      "verified_at": "2026-11-23",
-      "updated_at": "2026-11-23T06:45:00+07:00",
+      "source_url": "https://drive.google.com/drive/folders/19WHjniuMKWG2vJEvjFzLuLMDrA-lF7o4",
+      "source_note": "Bảng tổng hợp chương trình Festival Hoa 2026 chính thức của BTC (Sở VHTTDL Lâm Đồng, ngày 30.11.2026, bản họp báo 02.12.2026); đọc ngày 04.12.2026",
+      "verified_at": "2026-12-04",
+      "updated_at": "2026-12-04T10:00:00+07:00",
       "organizer": "Sở Văn hóa, Thể thao và Du lịch tỉnh Lâm Đồng",
       "title_en": "New Year 2027 art programme and closing of the 11th Da Lat Flower Festival",
       "description_en": "Broadcast live by Lam Dong Newspaper, Radio and Television.",
       "venue_name_en": "Lam Vien Square"
+    },
+    {
+      "id": "tieng-hat-ptth",
+      "series": "festival-hoa-da-lat-2026",
+      "title": "Chung kết và trao giải Liên hoan tiếng hát Báo và Phát thanh, Truyền hình Lâm Đồng lần thứ I",
+      "category": "am-nhac",
+      "description": "Đêm chung kết và trao giải liên hoan tiếng hát lần đầu tiên, một trong 12 chương trình chính của Festival.",
+      "venue_id": null,
+      "venue_name": "Dự kiến Nhà hát Dalat Opera House",
+      "status": "published",
+      "tentative": true,
+      "sessions": [
+        {
+          "start_at": "2026-12-29T20:10:00+07:00",
+          "end_at": "2026-12-29T22:30:00+07:00"
+        }
+      ],
+      "source_url": "https://drive.google.com/drive/folders/19WHjniuMKWG2vJEvjFzLuLMDrA-lF7o4",
+      "source_note": "Bảng tổng hợp chương trình Festival Hoa 2026 chính thức của BTC (Sở VHTTDL Lâm Đồng, ngày 30.11.2026, bản họp báo 02.12.2026); đọc ngày 04.12.2026",
+      "verified_at": "2026-12-04",
+      "updated_at": "2026-12-04T10:00:00+07:00",
+      "title_en": "Final and awards of the 1st Lam Dong Newspaper, Radio and Television Singing Festival",
+      "description_en": "The final night and awards of the first singing festival, one of the 12 main programmes of the Festival.",
+      "venue_name_en": "Dalat Opera House (planned)",
+      "organizer": "Báo và Phát thanh, Truyền hình Lâm Đồng",
+      "organizer_en": "Lam Dong Newspaper, Radio and Television"
+    },
+    {
+      "id": "thanh-thieu-nhi",
+      "series": "festival-hoa-da-lat-2026",
+      "title": "Ngày hội Thanh thiếu nhi Đà Lạt “Sắc Hoa tuổi trẻ”",
+      "category": "le-hoi",
+      "description": "Ngày hội của thanh thiếu nhi Đà Lạt hưởng ứng Festival Hoa.",
+      "venue_id": "lam-vien",
+      "venue_name": "Quảng trường Lâm Viên",
+      "status": "published",
+      "tentative": true,
+      "sessions": [
+        {
+          "start_at": "2026-12-05T00:00:00+07:00",
+          "end_at": "2026-12-05T23:59:00+07:00",
+          "all_day": true
+        }
+      ],
+      "source_url": "https://drive.google.com/drive/folders/19WHjniuMKWG2vJEvjFzLuLMDrA-lF7o4",
+      "source_note": "Bảng tổng hợp chương trình Festival Hoa 2026 chính thức của BTC (Sở VHTTDL Lâm Đồng, ngày 30.11.2026, bản họp báo 02.12.2026); đọc ngày 04.12.2026",
+      "verified_at": "2026-12-04",
+      "updated_at": "2026-12-04T10:00:00+07:00",
+      "title_en": "Da Lat Youth Day “Colours of youth”",
+      "description_en": "A youth day in Da Lat celebrating the Flower Festival.",
+      "venue_name_en": "Lam Vien Square",
+      "organizer": "UBND phường Xuân Hương - Đà Lạt",
+      "organizer_en": "Xuan Huong - Da Lat Ward People's Committee"
+    },
+    {
+      "id": "hoa-hong-langbiang",
+      "series": "festival-hoa-da-lat-2026",
+      "title": "Ngày hội hoa hồng Langbiang, Hội thi ẩm thực và rượu cần",
+      "category": "le-hoi",
+      "description": "Ngày hội hoa hồng cùng hội thi ẩm thực và rượu cần tại Lang Biang.",
+      "venue_id": null,
+      "venue_name": "Khu du lịch Lang Biang - Đà Lạt",
+      "status": "published",
+      "tentative": true,
+      "sessions": [
+        {
+          "start_at": "2026-12-12T00:00:00+07:00",
+          "end_at": "2026-12-12T23:59:00+07:00",
+          "all_day": true
+        }
+      ],
+      "source_url": "https://drive.google.com/drive/folders/19WHjniuMKWG2vJEvjFzLuLMDrA-lF7o4",
+      "source_note": "Bảng tổng hợp chương trình Festival Hoa 2026 chính thức của BTC (Sở VHTTDL Lâm Đồng, ngày 30.11.2026, bản họp báo 02.12.2026); đọc ngày 04.12.2026",
+      "verified_at": "2026-12-04",
+      "updated_at": "2026-12-04T10:00:00+07:00",
+      "title_en": "Langbiang Rose Day, food and rice-wine contest",
+      "description_en": "A rose day with a food and rice-wine contest at Lang Biang.",
+      "venue_name_en": "Lang Biang tourist area, Da Lat",
+      "organizer": "UBND phường Lang Biang - Đà Lạt",
+      "organizer_en": "Lang Biang - Da Lat Ward People's Committee"
+    },
+    {
+      "id": "xe-hoa-hasfarm",
+      "series": "festival-hoa-da-lat-2026",
+      "title": "Diễu hành 5 mô hình xe hoa của Dalat Hasfarm",
+      "category": "le-hoi",
+      "description": "Năm xe hoa mang hình ảnh Việt Nam, Trung Quốc, Nhật Bản, Indonesia, Úc diễu hành cùng văn nghệ đường phố, sau đó trưng bày để mọi người tham quan, chụp ảnh.",
+      "venue_id": null,
+      "venue_name": "Đường phố Đà Lạt, tập kết trước Vườn hoa Bích Câu",
+      "status": "published",
+      "tentative": false,
+      "sessions": [
+        {
+          "start_at": "2026-12-13T00:00:00+07:00",
+          "end_at": "2026-12-13T23:59:00+07:00",
+          "all_day": true
+        }
+      ],
+      "source_url": "https://drive.google.com/drive/folders/19WHjniuMKWG2vJEvjFzLuLMDrA-lF7o4",
+      "source_note": "Bảng tổng hợp chương trình Festival Hoa 2026 chính thức của BTC (Sở VHTTDL Lâm Đồng, ngày 30.11.2026, bản họp báo 02.12.2026); đọc ngày 04.12.2026",
+      "verified_at": "2026-12-04",
+      "updated_at": "2026-12-04T10:00:00+07:00",
+      "title_en": "Dalat Hasfarm parade of 5 flower floats",
+      "description_en": "Five flower floats themed on Vietnam, China, Japan, Indonesia and Australia parade with street performances, then stay on display for visitors.",
+      "venue_name_en": "Da Lat streets, then on display in front of Bich Cau flower garden",
+      "organizer": "Công ty TNHH Dalat Hasfarm",
+      "organizer_en": "Dalat Hasfarm Co., Ltd."
+    },
+    {
+      "id": "ao-dai-pho-hoa",
+      "series": "festival-hoa-da-lat-2026",
+      "title": "Nghệ thuật và trình diễn áo dài “Hương sắc phố hoa”",
+      "category": "le-hoi",
+      "description": "Chương trình nghệ thuật và trình diễn áo dài hưởng ứng Festival Hoa.",
+      "venue_id": null,
+      "venue_name": "Trước Rạp 3/4, khu Hòa Bình",
+      "status": "published",
+      "tentative": false,
+      "sessions": [
+        {
+          "start_at": "2026-12-19T00:00:00+07:00",
+          "end_at": "2026-12-19T23:59:00+07:00",
+          "all_day": true
+        }
+      ],
+      "source_url": "https://drive.google.com/drive/folders/19WHjniuMKWG2vJEvjFzLuLMDrA-lF7o4",
+      "source_note": "Bảng tổng hợp chương trình Festival Hoa 2026 chính thức của BTC (Sở VHTTDL Lâm Đồng, ngày 30.11.2026, bản họp báo 02.12.2026); đọc ngày 04.12.2026",
+      "verified_at": "2026-12-04",
+      "updated_at": "2026-12-04T10:00:00+07:00",
+      "title_en": "Ao dai show “Scents and colours of the flower city”",
+      "description_en": "An arts programme and ao dai show celebrating the Flower Festival.",
+      "venue_name_en": "In front of the 3/4 Cinema, Hoa Binh area",
+      "organizer": "UBND phường Xuân Hương - Đà Lạt",
+      "organizer_en": "Xuan Huong - Da Lat Ward People's Committee"
+    },
+    {
+      "id": "am-vang-dai-ngan",
+      "series": "festival-hoa-da-lat-2026",
+      "title": "Chương trình nghệ thuật “Âm vang đại ngàn”",
+      "category": "am-nhac",
+      "description": "Chương trình nghệ thuật hưởng ứng Festival Hoa tại Cao Nguyên Hoa.",
+      "venue_id": null,
+      "venue_name": "Khu du lịch Cao Nguyên Hoa Đà Lạt",
+      "status": "published",
+      "tentative": false,
+      "sessions": [
+        {
+          "start_at": "2026-12-19T00:00:00+07:00",
+          "end_at": "2026-12-19T23:59:00+07:00",
+          "all_day": true
+        }
+      ],
+      "source_url": "https://drive.google.com/drive/folders/19WHjniuMKWG2vJEvjFzLuLMDrA-lF7o4",
+      "source_note": "Bảng tổng hợp chương trình Festival Hoa 2026 chính thức của BTC (Sở VHTTDL Lâm Đồng, ngày 30.11.2026, bản họp báo 02.12.2026); đọc ngày 04.12.2026",
+      "verified_at": "2026-12-04",
+      "updated_at": "2026-12-04T10:00:00+07:00",
+      "title_en": "Arts programme “Echoes of the great forest”",
+      "description_en": "An arts programme celebrating the Flower Festival at Cao Nguyen Hoa.",
+      "venue_name_en": "Cao Nguyen Hoa tourist area, Da Lat",
+      "organizer": "UBND phường Cam Ly - Đà Lạt",
+      "organizer_en": "Cam Ly - Da Lat Ward People's Committee"
+    },
+    {
+      "id": "xe-hoa-ttc",
+      "series": "festival-hoa-da-lat-2026",
+      "title": "Diễu hành 4 mô hình xe hoa của Thành Thành Công",
+      "category": "le-hoi",
+      "description": "Lộ trình: KDL Thung Lũng Tình Yêu – Phù Đổng Thiên Vương – Đinh Tiên Hoàng – Quảng trường Lâm Viên – Nguyên Tử Lực – KDL Thung Lũng Tình Yêu.",
+      "venue_id": null,
+      "venue_name": "Từ KDL Thung Lũng Tình Yêu qua Quảng trường Lâm Viên",
+      "status": "published",
+      "tentative": true,
+      "sessions": [
+        {
+          "start_at": "2026-12-20T00:00:00+07:00",
+          "end_at": "2026-12-20T23:59:00+07:00",
+          "all_day": true
+        }
+      ],
+      "source_url": "https://drive.google.com/drive/folders/19WHjniuMKWG2vJEvjFzLuLMDrA-lF7o4",
+      "source_note": "Bảng tổng hợp chương trình Festival Hoa 2026 chính thức của BTC (Sở VHTTDL Lâm Đồng, ngày 30.11.2026, bản họp báo 02.12.2026); đọc ngày 04.12.2026",
+      "verified_at": "2026-12-04",
+      "updated_at": "2026-12-04T10:00:00+07:00",
+      "title_en": "Thanh Thanh Cong parade of 4 flower floats",
+      "description_en": "Route: Valley of Love – Phu Dong Thien Vuong – Dinh Tien Hoang – Lam Vien Square – Nguyen Tu Luc – Valley of Love.",
+      "venue_name_en": "From the Valley of Love via Lam Vien Square",
+      "organizer": "Công ty TNHH Du lịch Thành Thành Công Lâm Đồng",
+      "organizer_en": "Thanh Thanh Cong Tourism Lam Dong"
+    },
+    {
+      "id": "men-vang",
+      "series": "festival-hoa-da-lat-2026",
+      "title": "Không gian đặc sản Đà Lạt “Sắc hoa – Men vang – Giai điệu Đà Lạt”",
+      "category": "khong-gian-hoa",
+      "description": "Không gian trải nghiệm đặc sản Đà Lạt, kéo dài qua Tết Nguyên đán Đinh Mùi 2027.",
+      "venue_id": "xuan-huong",
+      "venue_name": "Khu vực công viên Xuân Hương",
+      "status": "published",
+      "tentative": true,
+      "sessions": [
+        {
+          "start_at": "2026-12-20T00:00:00+07:00",
+          "end_at": "2027-02-14T23:59:00+07:00",
+          "all_day": true
+        }
+      ],
+      "source_url": "https://drive.google.com/drive/folders/19WHjniuMKWG2vJEvjFzLuLMDrA-lF7o4",
+      "source_note": "Bảng tổng hợp chương trình Festival Hoa 2026 chính thức của BTC (Sở VHTTDL Lâm Đồng, ngày 30.11.2026, bản họp báo 02.12.2026); đọc ngày 04.12.2026",
+      "verified_at": "2026-12-04",
+      "updated_at": "2026-12-04T10:00:00+07:00",
+      "title_en": "Da Lat specialties space “Flowers – Wine – Da Lat melodies”",
+      "description_en": "A Da Lat specialties experience space running through the 2027 Lunar New Year.",
+      "venue_name_en": "Xuan Huong Park area",
+      "organizer": "Công ty CP Thực phẩm Lâm Đồng",
+      "organizer_en": "Lam Dong Foodstuffs JSC"
     },
     {
       "id": "hh-xe-hoa",

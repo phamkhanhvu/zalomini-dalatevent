@@ -54,3 +54,6 @@ Anh Vũ xác nhận ngày 28.11.2026: khai mạc chính thức tối 20.12.2026.
 
 ## Chương trình của Hiệp hội Hoa Đà Lạt (đến 03.01.2027)
 Các mục `hh-*` trong `data/events.json` lấy từ https://dalatevent.com/festivalhoadalat2026/ (mã nguồn: repo `phamkhanhvu/hiephoi-hoa-festival`, mảng `CONFIG.events` trong `index.html`). Mỗi sáng so nhanh với repo đó: nếu Hiệp hội đổi ngày, giờ, địa điểm hoặc thêm/bớt chương trình thì sửa mục `hh-*` tương ứng, cập nhật `verified_at`/`updated_at`, chép sang `web/public/data/events.json` và `web/src/data/bundled/events.json`, rồi chạy `node scripts/validate-events.mjs`. Không ghi giá vé khi nguồn chưa công bố. Địa điểm `cddl` là cơ sở 109 Yersin của Trường Cao đẳng Đà Lạt (chủ dự án xác nhận 29.11.2026).
+
+## Nguồn chính thức lịch Festival Hoa 2026 (anh Vũ chỉ định 04.12.2026)
+Thư mục Google Drive của BTC: https://drive.google.com/drive/folders/19WHjniuMKWG2vJEvjFzLuLMDrA-lF7o4 (bảng tổng hợp chương trình, lịch tổng thể). Ưu tiên nguồn này hơn báo chí khi lệch. Mỗi sáng xem có tệp mới không; có thì đối chiếu data/events.json và báo anh trước khi sửa lớn.

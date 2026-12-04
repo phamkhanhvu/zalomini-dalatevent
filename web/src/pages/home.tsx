@@ -146,7 +146,7 @@ const HomePage: FC = () => {
           </div>
           <div className="tile tile-blue">
             <span className="tile-k">{tr("Quy mô", "Scale")}</span>
-            <b>{total} {tr("chương trình chính", "main programmes")}</b>
+            <b>{total} {tr("chương trình, hoạt động", "programmes & activities")}</b>
             <span className="tile-s">{others > 0 ? tr(`cùng ${others} hoạt động khác`, `plus ${others} other activities`) : tr("theo cổng chính thức", "per the official portal")}</span>
           </div>
           <div className="tile tile-yellow">

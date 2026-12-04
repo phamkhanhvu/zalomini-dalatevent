@@ -5,7 +5,7 @@ import { CONTACT_EMAIL } from "../utils/contact";
 import { isEn, tr } from "../i18n";
 
 const CONTACT = CONTACT_EMAIL;
-const UPDATED = "03.12.2026";
+const UPDATED = "05.12.2026";
 
 const Contact: FC<{ subject?: string }> = ({ subject }) =>
   CONTACT ? (
@@ -34,6 +34,7 @@ const PrivacyEn: FC<{ home: () => void }> = ({ home }) => (
         <li><b>Da Lat Passport</b>: your device records only the stamp name and time, not your coordinates.</li>
         <li><b>Language</b>: your choice of Vietnamese or English is stored in your browser.</li>
         <li><b>Notifications</b> (app only, off by default): when you turn on "DalatEvent notifications", your device gets a notification token from Firebase Cloud Messaging (Google) so DalatEvent can send you notifications about new events, shows, offers and festival news. The token is not linked to your name, email or account, and DalatEvent does not store it. Turning the switch off deletes the token.</li>
+        <li><b>Find photos of you</b> (optional): the selfie you choose is processed only on your device to compare with event photos; it is never uploaded or stored. For each event album, DalatEvent keeps only numeric face signatures computed from the published photos (not the photos themselves), used solely to find matching photos. To have a photo or your face signature removed, contact us.</li>
       </ul>
 
       <h2 className="h2">When you sign in (optional)</h2>
@@ -99,6 +100,7 @@ const PrivacyPage: FC = () => {
           <li><b>Hộ chiếu Đà Lạt</b>: máy chỉ ghi tên dấu và thời điểm đóng dấu, không ghi tọa độ của bạn.</li>
           <li><b>Ngôn ngữ</b>: lựa chọn tiếng Việt hoặc tiếng Anh được lưu trong trình duyệt của bạn.</li>
           <li><b>Thông báo</b> (chỉ trong app, mặc định tắt): khi bạn bật "Nhận thông báo DalatEvent", máy bạn được dịch vụ Firebase Cloud Messaging (Google) cấp một mã nhận thông báo để DalatEvent gửi thông báo về sự kiện, show diễn, ưu đãi mới và tin lễ hội. Mã này không gắn với tên, email hay tài khoản của bạn, và DalatEvent không lưu mã. Tắt công tắc thì mã bị xóa.</li>
+          <li><b>Tìm ảnh có bạn</b> (tuỳ chọn): ảnh selfie bạn chọn chỉ được xử lý trên máy bạn để so với ảnh sự kiện, không tải lên và không lưu lại. Với mỗi album sự kiện, DalatEvent chỉ lưu dãy số "dấu khuôn mặt" tính từ các ảnh đã công bố (không lưu ảnh), dùng duy nhất để tìm ảnh khớp. Muốn gỡ ảnh hoặc dấu khuôn mặt của mình, bạn liên hệ với chúng tôi.</li>
         </ul>
 
         <h2 className="h2">Khi bạn đăng nhập (tùy chọn)</h2>

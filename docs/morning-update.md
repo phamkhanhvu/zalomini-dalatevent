@@ -57,3 +57,4 @@ Các mục `hh-*` trong `data/events.json` lấy từ https://dalatevent.com/fes
 
 ## Nguồn chính thức lịch Festival Hoa 2026 (anh Vũ chỉ định 04.12.2026)
 Thư mục Google Drive của BTC: https://drive.google.com/drive/folders/19WHjniuMKWG2vJEvjFzLuLMDrA-lF7o4 (bảng tổng hợp chương trình, lịch tổng thể). Ưu tiên nguồn này hơn báo chí khi lệch. Mỗi sáng xem có tệp mới không; có thì đối chiếu data/events.json và báo anh trước khi sửa lớn.
+Nguồn bổ sung (anh Vũ chỉ định 04.12.2026): cổng du lịch Yêu Lâm Đồng https://dulich.tracuu.lamdong.vn/ (mục Festival: giờ, địa điểm, phân luồng, bãi xe). Khi lệch với bảng của BTC trên Drive thì giữ theo BTC và báo anh.

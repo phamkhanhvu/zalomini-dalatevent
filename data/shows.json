@@ -2,25 +2,18 @@
   "schema": 1,
   "about": "Lịch show của các điểm diễn tại Đà Lạt. Lịch và giá vé do từng điểm diễn công bố; mỗi mục có link về trang gốc.",
   "timezone": "Asia/Ho_Chi_Minh",
-  "updated_at": "2026-12-05T05:50:00+07:00",
+  "updated_at": "2026-12-06T05:50:00+07:00",
   "stages": [
     {
       "id": "may-lang-thang",
       "name": "Mây Lang Thang",
       "kind": "dated",
       "source_url": "https://maylangthang.com.vn/",
-      "verified_at": "2026-12-05",
+      "verified_at": "2026-12-06",
       "intro": "Đêm nhạc tại Đà Lạt. Lịch và vé do Mây Lang Thang công bố, có thể thay đổi.",
       "address": "Mây Lang Thang: 519 thôn Măng Lin, phường Lang Biang – Đà Lạt. Mây Heritage: khu Ga Đà Lạt, số 01 Quang Trung, phường Xuân Hương – Đà Lạt.",
       "cta_label": "Xem vé",
       "items": [
-        {
-          "date": "2026-12-05",
-          "time": "17:00",
-          "title": "Văn Mai Hương",
-          "url": "https://maylangthang.com.vn/shows/vmh-0412",
-          "place": "Mây Lang Thang · Lang Biang"
-        },
         {
           "date": "2026-12-12",
           "time": "17:00",
@@ -83,6 +76,13 @@
           "title": "Vicky Nhung - Chu Thuý Quỳnh",
           "url": "https://maylangthang.com.vn/shows/vkctq0201",
           "place": "Mây Lang Thang · Lang Biang"
+        },
+        {
+          "date": "2027-01-02",
+          "time": "19:00",
+          "title": "Lê Hiếu",
+          "url": "https://maylangthang.com.vn/shows/0201-lh",
+          "place": "Mây Heritage · Ga Đà Lạt"
         }
       ],
       "places": [
@@ -113,18 +113,11 @@
       "name": "Lululola Show",
       "kind": "dated",
       "source_url": "https://lululolashow.com/",
-      "verified_at": "2026-12-05",
+      "verified_at": "2026-12-06",
       "intro": "Đêm diễn ca sĩ khách mời. Lịch và giá vé do Lululola Show công bố, có thể thay đổi.",
       "address": "Lululola Show: số 32/2 đường 3/4, phường Xuân Hương – Đà Lạt. Ngoài các đêm ca sĩ khách mời, Lululola có đêm acoustic lúc 19:30 vào nhiều tối trong tuần, vé từ 150.000đ.",
       "cta_label": "Xem vé",
       "items": [
-        {
-          "date": "2026-12-05",
-          "time": "17:00",
-          "title": "Hà Nhi ft Khánh An Band và Bè The Feel",
-          "url": "https://lululolashow.com/show/2026-12-05-ns",
-          "price": "590.000₫"
-        },
         {
           "date": "2026-12-12",
           "time": "17:00",
@@ -187,6 +180,13 @@
           "title": "Vicky Nhung và Chu Thuý Quỳnh",
           "url": "https://lululolashow.com/show/2027-02-10-db85",
           "price": "390.000₫"
+        },
+        {
+          "date": "2027-02-12",
+          "time": "17:00",
+          "title": "Bạch Công Khanh - Nguyễn Kiều Oanh",
+          "url": "https://lululolashow.com/show/2027-02-12-55bc",
+          "price": "300.000₫"
         }
       ],
       "places": [

@@ -2,8 +2,8 @@
   "schema": 1,
   "about": "Các sự kiện khác đang và sắp diễn ra tại Đà Lạt (ngoài chương trình Festival Hoa trong events.json). Mỗi mục có ngày bắt đầu và kết thúc để lọc theo ngày.",
   "timezone": "Asia/Ho_Chi_Minh",
-  "updated_at": "2026-12-07T05:50:00+07:00",
-  "updated_label": "07.12.2026",
+  "updated_at": "2026-12-08T05:23:28+07:00",
+  "updated_label": "08.12.2026",
   "items": [
     {
       "title": "Mùa hội cỏ hồng Lang Biang năm 2026",
@@ -15,6 +15,16 @@
       "title_en": "Lang Biang pink grass season festival 2026",
       "venue_en": "Da Nghit pink grass hill, Lang Biang ward – Da Lat",
       "desc_en": "Opened on the morning of 21.11 in support of the 11th Da Lat Flower Festival: traditional ethnic costume shows, bareback horse racing and other cultural, sports and tourism activities."
+    },
+    {
+      "title": "Chợ Trời Trẻ Em",
+      "start_date": "2026-12-06",
+      "end_date": "2026-12-06",
+      "venue": "Cafe Lặng Art - 19 Nguyễn Khuyến, P. Cam Ly - Đà Lạt",
+      "when": "06.12.2026 · Từ 08:30",
+      "desc": "TỔNG HỢP THÔNG TIN\n\nCHỢ TRỜI TRẺ EM ĐÀ LẠT\n\nMột phiên chợ nhỏ, nơi các bạn nhỏ được tự do trải nghiệm, mua bán, giao lưu và học hỏi qua những điều giản dị nhất.\n\nHẹn cả nhà Chủ Nhật này (06/12) cùng đến chơi với Alo Weekend tại sân chơi Chợ Trời Trẻ Em Dalat Kids’ Flea Market and More – ở Cafe Lặng Art nhé! 🧸✨ \n—————-\n🌿 TIMELINE PHIÊN CHỢ TRỜI TRẺ EM ĐÀ LẠT 🌿\n\n📍 Địa điểm: Cafe Lặng Art – 19 Nguyễn Khuyến, P. Cam Ly - Đà Lạt\n📅 Chủ nhật, ngày 06/12/2026\n\n⏰ 8:30 – Bắt đầu\nLắng nghe văn hóa phiên chợ & tìm hiểu cách đổi tiền CHIDO\n\n⏰ 8:45 – 9:00 – Chuẩn bị\nTrang trí và bày gian hàng\n\n⏰ 9:00 – 11:00 – BUÔN BÁN\n💰 Thương lượng giá cả\n🤝 Giao tiếp với khách hàng\n🛍️ Tự mình trải nghiệm việc mua bán\n\n⏰ 11:00 – 11:15 – Dọn dẹp & chốt phiên chợ\n📒 Kiểm tra doanh thu\n💱 Đổi tiền\n🧾 Đóng thuế",
+      "manual": true,
+      "time": "08:30"
     },
     {
       "title": "Giải chạy địa hình Prenn Trail Summit 2026",

@@ -6,6 +6,7 @@ import { getAccount, loadAccount, onAccount } from "../platform/account";
 import { sendSubmission } from "../platform/submissions";
 import { cleanInput, Repeat, submissionErrors, SubmissionInput, WEEKDAYS } from "../utils/submissions";
 import { tr } from "../i18n";
+import { celebrate } from "../utils/motion";
 
 const todayVn = () => new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
 const blank = (): SubmissionInput => ({ title: "", start_date: todayVn(), end_date: todayVn(), venue: "", desc: "", link: "", contact: "", repeat: "once", weekdays: [], time: "" });
@@ -42,6 +43,7 @@ const SubmitEventPage: FC = () => {
     setBusy(false);
     if (r === "ok") {
       setDone(true);
+      celebrate(0.5, 0.45, true);
       setF(blank());
       window.scrollTo(0, 0);
     } else if (r === "signin") openAccount();

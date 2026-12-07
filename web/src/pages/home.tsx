@@ -1,4 +1,4 @@
-import React, { FC, useEffect, useMemo, useState } from "react";
+import React, { FC, useEffect, useMemo, useRef, useState } from "react";
 import m_tickets from "../static/img/mascots/tickets.webp";
 import m_planner from "../static/img/mascots/planner.webp";
 import m_passport from "../static/img/mascots/passport.webp";
@@ -27,6 +27,8 @@ import { GameBanner, SubmitEventCard } from "../components/game-banner";
 import { AdBanner } from "../components/ad-banner";
 import { UpdateBanner } from "../components/update-banner";
 import { tr } from "../i18n";
+import { heroIntro } from "../utils/motion";
+import { CountNum, CountText } from "../components/count-num";
 
 
 const HomePage: FC = () => {
@@ -62,13 +64,15 @@ const HomePage: FC = () => {
   const live = useMemo(() => PROGRAMS.filter((p) => statusOf(p) === "live").length, [tick, minute]);
   const done = useMemo(() => PROGRAMS.filter((p) => statusOf(p) === "ended").length, [tick, minute]);
   const others = Math.max(0, FESTIVAL.totalActivities - total);
+  const heroRef = useRef<HTMLElement>(null);
+  useEffect(() => heroIntro(heroRef.current), []);
   const toAgenda = () => document.getElementById("dang-dien-ra")?.scrollIntoView({ behavior: "smooth", block: "start" });
 
   return (
     <div className="scroll page">
       <div className="brand-stripe" aria-hidden="true" />
       <UpdateBanner />
-      <header className="hero">
+      <header className="hero" ref={heroRef}>
         <div className="brand">
           <img className="brand-logo" src={logoImg} alt="DalatEvent.com" width={90} height={72} />
         </div>
@@ -133,7 +137,7 @@ const HomePage: FC = () => {
           <img className="feat-b" src={f2} alt={tr("Đêm nhạc acoustic ngoài trời (ảnh minh họa)", "Outdoor acoustic night (illustration)")} />
           <img className="feat-c" src={f3} alt={tr("Chợ đêm với món nướng và dâu tây (ảnh minh họa)", "Night market with grilled food and strawberries (illustration)")} loading="lazy" />
           <div className="count">
-            <b>{cd.big}</b>
+            <b><CountText text={cd.big} /></b>
             <span>{cd.small}</span>
           </div>
         </div>
@@ -151,7 +155,7 @@ const HomePage: FC = () => {
           </div>
           <div className="tile tile-blue">
             <span className="tile-k">{tr("Quy mô", "Scale")}</span>
-            <b>{total} {tr("chương trình, hoạt động", "programmes & activities")}</b>
+            <b><CountNum n={total} /> {tr("chương trình, hoạt động", "programmes & activities")}</b>
             <span className="tile-s">{others > 0 ? tr(`cùng ${others} hoạt động khác`, `plus ${others} other activities`) : tr("theo cổng chính thức", "per the official portal")}</span>
           </div>
           <div className="tile tile-yellow">

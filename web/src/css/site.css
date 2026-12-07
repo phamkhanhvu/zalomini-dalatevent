@@ -797,3 +797,6 @@ html, body { background: #fff6ef; }
 .ph-thumb { display: block; padding: 0; border-radius: 14px; overflow: hidden; aspect-ratio: 1; background: #eee; }
 .ph-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .ph-dl { padding: 8px; border-radius: 999px; background: #0F1E33; color: #fff; font-size: 14px; font-weight: 600; }
+
+/* Cánh hoa rơi trên banner trang chủ (components/petals.tsx) */
+.bn-petals { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }

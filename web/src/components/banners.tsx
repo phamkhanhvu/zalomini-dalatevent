@@ -20,6 +20,7 @@ import san_anhS from "../static/img/bn-san-anh-720.jpg";
 import hoang_honL from "../static/img/bn-hoang-hon-1280.jpg";
 import hoang_honS from "../static/img/bn-hoang-hon-720.jpg";
 import { tr } from "../i18n";
+import { Petals } from "./petals";
 
 /** Banner "Đà Lạt có gì vui?" do chủ dự án cung cấp ngày 23.11.2026 (ảnh minh họa, chữ nằm sẵn trong ảnh) */
 const BANNERS = [
@@ -77,6 +78,7 @@ export const Banners: FC = () => {
           <img key={b.l} src={b.l} srcSet={b.s + " 720w, " + b.l + " 1280w"} sizes="(min-width: 900px) 960px, 100vw" alt={b.alt} width={1280} height={720} loading={i === 0 ? "eager" : "lazy"} draggable={false} />
         ))}
       </div>
+      <Petals />
       <div className="bn-dots">
         {BANNERS.map((b, i) => (
           <button key={b.l} type="button" className={i === idx ? "on" : ""} aria-label={"Banner " + (i + 1) + ": " + b.alt} aria-current={i === idx} onClick={() => go(i)} />

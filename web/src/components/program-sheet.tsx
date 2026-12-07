@@ -13,7 +13,8 @@ import { IconBookmark, IconPin, IconRoute, IconShare } from "./icons";
 import { tr } from "../i18n";
 
 /** Link mở thẳng một chương trình */
-export const programLink = (id: string) => FESTIVAL.website + "#/chuong-trinh?xem=" + encodeURIComponent(id);
+/** Link chia sẻ: trang su-kien/<mã>/ có sẵn ảnh xem trước cho Facebook, Zalo rồi tự mở chương trình (tạo lúc build, xem scripts/share-pages.mjs) */
+export const programLink = (id: string) => (/^[\w-]+$/.test(id) ? FESTIVAL.website + "su-kien/" + id + "/" : FESTIVAL.website + "#/chuong-trinh?xem=" + encodeURIComponent(id));
 
 interface Props {
   program: Program | null;

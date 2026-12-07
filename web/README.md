@@ -35,6 +35,12 @@ Chép toàn bộ nội dung `dist/` vào thư mục gốc của tên miền (ho�
 
 Mỗi lần đẩy code lên GitHub, bản `dist/` đã build cũng có sẵn ở mục Artifacts của lần chạy "Web và app iOS", tên `dalatevent-web`.
 
+## Hiệu ứng chuyển động và trang chia sẻ
+
+- `src/utils/motion.ts`: các thẻ, mục hiện dần khi cuộn tới, phần đầu trang chủ trượt vào, số đếm chạy (GSAP); pháo giấy khi lưu chương trình, gửi sự kiện, đóng dấu hộ chiếu, nhận ưu đãi (tsParticles confetti, chỉ tải khi cần). Máy bật "giảm chuyển động" thì tắt hết.
+- `src/components/petals.tsx`: cánh hoa rơi nhẹ trên banner trang chủ.
+- `scripts/share-pages.mjs`: khi build với `SHARE_PAGES=1` (bản cho dalatevent.com), tạo `su-kien/<mã>/index.html` và `og.jpg` 1200x630 (Satori + resvg) cho từng chương trình Festival. Nút Chia sẻ và mã QR dùng link này, nên gửi qua Facebook, Zalo có ảnh xem trước; người mở link được chuyển thẳng tới chương trình. Chạy riêng: `node scripts/share-pages.mjs <thư mục>`.
+
 ## Dùng cho app iOS
 
 ```

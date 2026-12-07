@@ -21,6 +21,7 @@ import { IS_NATIVE } from "./utils/device";
 import { SAVED_EVENT, SAVED_KEY } from "./utils/saved";
 import { syncReminders } from "./platform/reminders";
 import { readPlan } from "./utils/plan";
+import { startMotion } from "./utils/motion";
 
 function savedIds(): string[] {
   try {
@@ -43,7 +44,9 @@ async function start() {
     });
   }
   startStats();
-  createRoot(document.getElementById("app")!).render(<App />);
+  const appEl = document.getElementById("app")!;
+  createRoot(appEl).render(<App />);
+  startMotion(appEl);
   // Giữ khung trang để mở được khi mất mạng. Không dùng trong app cài trên máy (app đã có sẵn tệp).
   if (!IS_NATIVE && "serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost")) {
     const reg = () => navigator.serviceWorker.register("./sw.js").catch(() => undefined);

@@ -5,6 +5,7 @@ import { useSaved } from "../utils/saved";
 import { savedMsg, shareFail } from "../utils/platform";
 import { ProgramSheet } from "./program-sheet";
 import { tr } from "../i18n";
+import { celebrate } from "../utils/motion";
 
 /** Gom phần mở chi tiết + lưu chương trình để các trang dùng chung */
 export function useProgramSheet() {
@@ -14,6 +15,7 @@ export function useProgramSheet() {
 
   const toggleSave = (p: Program) => {
     const on = saved.toggle(p.id);
+    if (on) celebrate(0.5, 0.8);
     openSnackbar({
       text: on ? savedMsg() : tr("Đã bỏ lưu", "Removed"),
       type: "success",

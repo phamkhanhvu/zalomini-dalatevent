@@ -51,6 +51,8 @@ jobs:
         env:
           VITE_DATA_URL: https://raw.githubusercontent.com/${{ github.repository }}/main/data/
           VITE_CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+          # Tạo thêm trang chia sẻ su-kien/<mã>/ kèm ảnh xem trước cho Facebook, Zalo (web/scripts/share-pages.mjs)
+          SHARE_PAGES: "1"
         run: npx vite build --outDir ../site-dist --emptyOutDir
       - name: Đưa lên nhánh site
         # Thêm commit mới, KHÔNG ghi đè lịch sử: trang chủ đang trỏ tới một commit cụ thể của nhánh này,

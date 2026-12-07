@@ -14,6 +14,7 @@ import { shareFail } from "../utils/platform";
 import { addStamps, useStamps } from "../utils/stamps";
 import passportImg from "../static/img/passport-560.webp";
 import { tr } from "../i18n";
+import { celebrate } from "../utils/motion";
 
 const meters = (m: number) => (m >= 1000 ? (m / 1000).toFixed(m >= 10000 ? 0 : 1).replace(".", ",") + " km" : m + " m");
 const initials = (s: string) => s.split(/\s+/).filter((w) => /^[\p{L}\p{N}]/u.test(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
@@ -54,6 +55,7 @@ const PassportPage: FC = () => {
           addStamps(r.earned.map((d) => d.id), t);
           markGoodMoment();
           setMsg("");
+          celebrate(0.5, 0.5, true);
           openSnackbar({ text: tr("Đã đóng " + r.earned.length + " dấu: ", "Stamped " + r.earned.length + ": ") + r.earned.map((d) => d.title).join(", "), type: "success", duration: 4000 });
         } else if (!r.nearest) setMsg(tr("Bạn đã có đủ mọi dấu hiện có.", "You already have every stamp available."));
         else if (r.nearest.verdict === "inaccurate") setMsg(tr("Định vị đang quá mơ hồ. Hãy ra chỗ thoáng, bật GPS rồi thử lại.", "Location is too imprecise. Step into the open, turn on GPS and try again."));

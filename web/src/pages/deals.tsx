@@ -12,6 +12,7 @@ import { Deal, dealState, remaining, visibleDeals } from "../utils/deals";
 import { openDirections, openUrl } from "../utils/device";
 import { DealsPushToggle } from "../components/deals-push";
 import { tr } from "../i18n";
+import { celebrate } from "../utils/motion";
 
 const STATE_LABEL = (): Record<string, string> => ({ active: tr("Đang áp dụng", "Active"), upcoming: tr("Sắp mở", "Coming soon"), soldout: tr("Đã hết lượt", "All used") });
 const span = (d: Deal) => vnDayMonth(d.startAt) + " – " + vnDayMonth(d.endAt) + "." + new Date(d.endAt + 7 * 3600000).getUTCFullYear();
@@ -108,6 +109,7 @@ const DealsPage: FC = () => {
     }
     setBusy(false);
     if (r.ok) {
+      celebrate(0.5, 0.6, true);
       setMine(r.redemption);
       load(true);
     } else if (r.reason === "signin") openAccount();

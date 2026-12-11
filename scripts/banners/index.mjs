@@ -213,7 +213,7 @@ const DEAL_SIZES = [
   { key: "doc", W: 1080, H: 1350, build: dealTall },
   { key: "ngang", W: 1200, H: 630, build: dealWide },
 ];
-const DEAL_PHOTOS = ["md-cho-dem.jpg", "md-sang-ben-ho.jpg", "md-ca-phe-doi-thong.jpg", "md-hoang-hon-doi-co.jpg", "md-san-may-binh-minh.jpg"];
+const DEAL_PHOTOS = ["that-cho-dem.jpg", "that-quang-truong.jpg", "that-cafe-doi-thong.jpg", "that-hoang-hon-doi-co.jpg", "that-san-may.jpg"];
 
 async function makeDeals(index) {
   let deals = [];

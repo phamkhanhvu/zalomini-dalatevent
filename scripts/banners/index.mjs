@@ -120,6 +120,69 @@ function wide(ev, W, H) {
       h("div", { color: "rgba(255,255,255,0.8)", fontSize: 22, fontWeight: 700, marginTop: 6 }, "dalatevent.com")));
 }
 
+// ---------- Dalat Deals ----------
+const FS_REST = "https://firestore.googleapis.com/v1/projects/quay-hang-da-lat/databases/(default)/documents";
+const fsVal = (v) => ("stringValue" in v ? v.stringValue : "integerValue" in v ? Number(v.integerValue) : "doubleValue" in v ? Number(v.doubleValue) : "booleanValue" in v ? v.booleanValue : undefined);
+/** Ưu đãi đang cho khách dùng (đã công bố, đối tác đã xác nhận, còn hạn, còn lượt). Đọc REST công khai như app. */
+export async function fetchDeals(now = Date.now()) {
+  const res = await fetch(FS_REST + ":runQuery", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ structuredQuery: { from: [{ collectionId: "deals" }], where: { fieldFilter: { field: { fieldPath: "status" }, op: "EQUAL", value: { stringValue: "published" } } }, limit: 50 } }),
+  });
+  if (!res.ok) throw new Error("Firestore HTTP " + res.status);
+  const out = [];
+  for (const r of await res.json()) {
+    if (!r.document?.fields) continue;
+    const d = Object.fromEntries(Object.entries(r.document.fields).map(([k, v]) => [k, fsVal(v)]));
+    d.id = r.document.name.split("/").pop();
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id) || d.confirmed !== true || !d.title || !d.partner) continue;
+    if (!(d.endAt > now) || !(d.limit > (d.count || 0))) continue;
+    out.push(d);
+  }
+  return out;
+}
+const vnDate = (ms) => { const t = new Date(ms + 7 * 3600e3).toISOString(); return dmy(t); };
+const clip = (t, n) => (t && t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t || "");
+
+/** Bố cục ưu đãi: nền ảnh + khối kính, nhãn DALAT DEALS, tên đối tác, ưu đãi lớn, hạn dùng và số lượt */
+function dealTall(dl, W, H) {
+  const s = W / 1080;
+  const photoH = Math.round(W * 0.5625);
+  return h("div", { width: W, height: H, background: INK, position: "relative", fontFamily: "BVP", flexDirection: "column" },
+    img(dl.photo, { position: "absolute", top: 0, left: 0, width: W, height: photoH, objectFit: "cover" }),
+    h("div", { position: "absolute", top: 0, left: 0, width: W, height: H, backgroundImage: `linear-gradient(180deg, rgba(27,20,64,0.2) 0%, rgba(27,20,64,0.45) ${Math.round((photoH / H) * 55)}%, ${INK} ${Math.round((photoH / H) * 100)}%, ${INK} 100%)` }),
+    h("div", { position: "absolute", left: -220 * s, bottom: -200 * s, width: 760 * s, height: 760 * s, borderRadius: 999, backgroundImage: `radial-gradient(circle, rgba(241,90,37,0.6) 0%, rgba(241,90,37,0) 70%)` }),
+    h("div", { position: "absolute", right: -200 * s, top: photoH - 260 * s, width: 600 * s, height: 600 * s, borderRadius: 999, backgroundImage: `radial-gradient(circle, rgba(255,143,177,0.4) 0%, rgba(255,143,177,0) 70%)` }),
+    h("div", { position: "absolute", top: 44 * s, left: 44 * s, background: "#fff", borderRadius: 28 * s, padding: 12 * s }, img(LOGO, { width: 150 * s, height: 120 * s })),
+    h("div", { position: "absolute", top: 60 * s, right: 44 * s }, pill("DALAT DEALS", ORANGE, "#fff", 30 * s)),
+    h("div", { position: "absolute", left: 56 * s, right: 56 * s, bottom: 120 * s, flexDirection: "column", gap: 22 * s, padding: `${44 * s}px ${48 * s}px`, borderRadius: 44 * s, background: "rgba(255,255,255,0.10)", border: "2px solid rgba(255,255,255,0.28)", boxShadow: "0 20px 60px rgba(0,0,0,0.35)" },
+      h("div", { color: PINK, fontSize: 34 * s, fontWeight: 800, letterSpacing: 1 }, dl.partner.toUpperCase()),
+      h("div", { color: "#fff", fontSize: titleSize(dl.title, 72 * s), fontWeight: 800, lineHeight: 1.12 }, dl.title),
+      dl.summary ? h("div", { color: "rgba(255,255,255,0.85)", fontSize: 30 * s, fontWeight: 500, lineHeight: 1.35 }, dl.summary) : null,
+      h("div", { flexDirection: "column", gap: 14 * s, marginTop: 4 * s },
+        infoRow("⏳", dl.until, 32 * s),
+        dl.place ? infoRow("📍", dl.place, 32 * s) : null),
+      h("div", { marginTop: 8 * s, alignItems: "center", gap: 18 * s },
+        h("div", { background: "#fff", color: INK, fontSize: 30 * s, fontWeight: 800, padding: `${16 * s}px ${30 * s}px`, borderRadius: 999 }, "🎟 Lấy mã trên app DalatEvent"),
+        h("div", { color: "#fff", fontSize: 28 * s, fontWeight: 700 }, dl.left))),
+    h("div", { position: "absolute", left: 0, right: 0, bottom: 44 * s, justifyContent: "center", alignItems: "center", gap: 14 * s, color: "rgba(255,255,255,0.85)", fontSize: 30 * s, fontWeight: 700 },
+      h("div", { width: 12 * s, height: 12 * s, borderRadius: 999, background: PINK }), "dalatevent.com/#/uu-dai", h("div", { width: 12 * s, height: 12 * s, borderRadius: 999, background: PINK })));
+}
+
+function dealWide(dl, W, H) {
+  return h("div", { width: W, height: H, background: INK, position: "relative", fontFamily: "BVP" },
+    img(dl.photo, { position: "absolute", top: 0, right: 0, width: W * 0.6, height: H, objectFit: "cover" }),
+    h("div", { position: "absolute", top: 0, left: 0, width: W, height: H, backgroundImage: `linear-gradient(90deg, ${INK} 0%, ${INK} 40%, rgba(27,20,64,0.55) 64%, rgba(27,20,64,0.05) 100%)` }),
+    h("div", { position: "absolute", left: -160, bottom: -220, width: 560, height: 560, borderRadius: 999, backgroundImage: `radial-gradient(circle, rgba(241,90,37,0.55) 0%, rgba(241,90,37,0) 70%)` }),
+    h("div", { position: "absolute", top: 36, right: 36, background: "#fff", borderRadius: 22, padding: 10 }, img(LOGO, { width: 112, height: 90 })),
+    h("div", { position: "absolute", left: 56, top: 48, bottom: 48, width: 720, flexDirection: "column", justifyContent: "center", gap: 18 },
+      h("div", { gap: 12, alignItems: "center" }, pill("DALAT DEALS", ORANGE, "#fff", 20), h("div", { color: PINK, fontSize: 22, fontWeight: 800 }, dl.partner.toUpperCase())),
+      h("div", { color: "#fff", fontSize: titleSize(dl.title, 56), fontWeight: 800, lineHeight: 1.12 }, dl.title),
+      h("div", { flexDirection: "column", gap: 10 }, infoRow("⏳", dl.until + " · " + dl.left, 24), dl.place ? infoRow("📍", dl.place, 24) : null),
+      h("div", { color: "rgba(255,255,255,0.85)", fontSize: 22, fontWeight: 700, marginTop: 4 }, "🎟 Lấy mã trên app DalatEvent · dalatevent.com")));
+}
+
 export const SIZES = [
   { key: "vuong", W: 1080, H: 1080, build: tall },
   { key: "doc", W: 1080, H: 1350, build: tall },
@@ -145,6 +208,43 @@ async function render(node, W, H) {
   return sharp(png).jpeg({ quality: 86, mozjpeg: true }).toBuffer();
 }
 
+const DEAL_SIZES = [
+  { key: "vuong", W: 1080, H: 1080, build: dealTall },
+  { key: "doc", W: 1080, H: 1350, build: dealTall },
+  { key: "ngang", W: 1200, H: 630, build: dealWide },
+];
+const DEAL_PHOTOS = ["md-cho-dem.jpg", "md-sang-ben-ho.jpg", "md-ca-phe-doi-thong.jpg", "md-hoang-hon-doi-co.jpg", "md-san-may-binh-minh.jpg"];
+
+async function makeDeals(index) {
+  let deals = [];
+  try {
+    deals = arg("--deals-file", "") ? JSON.parse(fs.readFileSync(arg("--deals-file"), "utf8")) : await fetchDeals();
+  } catch (err) {
+    console.log("Không đọc được ưu đãi:", err.message);
+    return;
+  }
+  for (const [i, d] of deals.entries()) {
+    const left = (d.limit || 0) - (d.count || 0);
+    const dl = {
+      title: clip(d.title, 90),
+      partner: clip(d.partner, 40),
+      summary: clip(d.summary, 110),
+      place: clip(d.place, 70),
+      until: "Đến hết " + vnDate(d.endAt),
+      left: left <= 50 ? `Chỉ còn ${left} lượt` : `Còn ${left} lượt`,
+      photo: dataUri(path.join(IMG, DEAL_PHOTOS[i % DEAL_PHOTOS.length])),
+    };
+    const files = {};
+    for (const sz of DEAL_SIZES) {
+      const name = `uu-dai-${d.id}-${sz.key}.jpg`;
+      fs.writeFileSync(path.join(OUT, name), await render(sz.build(dl, sz.W, sz.H), sz.W, sz.H));
+      files[sz.key] = name;
+    }
+    index.push({ id: "uu-dai-" + d.id, type: "deal", title: d.partner + ": " + d.title, when: dl.until, files });
+    console.log("✓ ưu đãi", d.id);
+  }
+}
+
 async function main() {
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, "data/events.json"), "utf8"));
   const venues = Object.fromEntries(data.venues.map((v) => [v.id, v.name]));
@@ -167,9 +267,10 @@ async function main() {
       fs.writeFileSync(path.join(OUT, name), await render(s.build(ev, s.W, s.H), s.W, s.H));
       files[s.key] = name;
     }
-    index.push({ id: e.id, title: e.title, when: ev.when, files });
+    index.push({ id: e.id, type: "event", title: e.title, when: ev.when, files });
     console.log("✓", e.id);
   }
+  if (!args.includes("--no-deals")) await makeDeals(index);
   fs.writeFileSync(path.join(OUT, "index.json"), JSON.stringify({ generated_at: new Date().toISOString(), items: index }, null, 2) + "\n");
   console.log(`Xong ${index.length} chương trình × ${SIZES.length} cỡ → ${OUT}`);
 }

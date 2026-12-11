@@ -1,0 +1,42 @@
+# Tạo banner cho mọi chương trình Festival (3 cỡ) bằng Satori mỗi khi data/events.json đổi.
+# Ảnh đưa lên nhánh riêng "banners" (ghi đè mỗi lần, không làm nặng lịch sử nhánh main).
+# Xem: https://github.com/phamkhanhvu/zalomini-dalatevent/tree/banners
+name: Banner chương trình
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/events.json"
+      - "scripts/banners/**"
+      - ".github/workflows/banners.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: banners
+  cancel-in-progress: true
+
+jobs:
+  banners:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --prefix scripts/banners --no-audit --no-fund
+      - run: node scripts/banners/index.mjs --out /tmp/banners
+      - name: Đưa lên nhánh banners
+        run: |
+          cd /tmp/banners
+          (cd /tmp/banners && zip -q -r tat-ca-banner.zip *.jpg)
+          printf '# Banner chương trình Festival Hoa 2026\n\nTự tạo từ data/events.json bởi workflow "Banner chương trình". Tải hết: [tat-ca-banner.zip](tat-ca-banner.zip)\n\n' > README.md
+          node -e 'const d=require("/tmp/banners/index.json");for(const i of d.items)console.log(`## ${i.title}\n${i.when}\n\n<img src="${i.files.vuong}" width="300"> <img src="${i.files.doc}" width="240"> <img src="${i.files.ngang}" width="400">\n`)' >> README.md
+          git init -q -b banners
+          git config user.name "dalatevent-bot"
+          git config user.email "41898733+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Banner: tạo lại từ ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" banners

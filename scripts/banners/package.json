@@ -1,0 +1,1 @@
+{"name":"dalatevent-banners","private":true,"type":"module","dependencies":{"@resvg/resvg-js":"2.6.2","satori":"0.12.2","sharp":"^0.33.5"}}

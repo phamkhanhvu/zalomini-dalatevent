@@ -34,12 +34,12 @@ const FONTS = [
 const dataUri = (file) => "data:image/" + (file.endsWith(".png") ? "png" : "jpeg") + ";base64," + fs.readFileSync(file).toString("base64");
 const LOGO = dataUri(path.join(IMG, "dalatevent-logo.png"));
 const PHOTO = {
-  "le-hoi": "quang-truong-lam-vien-hoa.jpg",
-  "khong-gian-hoa": "md-vuon-hoa.jpg",
-  "trien-lam": "cho-da-lat-mua-hoa.jpg",
-  "am-nhac": "md-dem-nhac-acoustic.jpg",
-  "hoi-thao-the-thao": "md-dap-xe-ho.jpg",
-  khac: "ho-xuan-huong-suong-som.jpg",
+  "le-hoi": "that-quang-truong.jpg",
+  "khong-gian-hoa": "that-vuon-hoa-thai-phien.jpg",
+  "trien-lam": "that-san-may.jpg",
+  "am-nhac": "that-show-may-lang-thang.jpg",
+  "hoi-thao-the-thao": "that-tlty-thuyen.jpg",
+  khac: "that-ho-xuan-huong-dem.jpg",
 };
 const photoCache = {};
 const photoFor = (cat) => (photoCache[cat] ??= dataUri(path.join(IMG, PHOTO[cat] || PHOTO.khac)));

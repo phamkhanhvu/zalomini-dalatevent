@@ -60,9 +60,9 @@ export async function buildSharePages(outDir) {
   for (const [w, sub] of [[400, "latin"], [400, "vietnamese"], [700, "latin"], [700, "vietnamese"], [800, "latin"], [800, "vietnamese"]])
     fonts.push({ name: sub === "latin" ? "BVP" : "BVPvi", weight: w, style: "normal", data: fs.readFileSync(file(`be-vietnam-pro-${sub}-${w}-normal.woff`)) });
   const logo = dataUrl(path.join(ROOT, "brand/dalatevent-logo-chinh-thuc.png"), "image/png");
-  const PHOTOS = { "khong-gian-hoa": "md-vuon-hoa.jpg", "am-nhac": "md-dem-nhac-acoustic.jpg", "le-hoi": "ga-da-lat-vuon-hoa.jpg", "trien-lam": "cho-da-lat-mua-hoa.jpg", "hoi-thao-the-thao": "ho-xuan-huong-suong-som.jpg", khac: "ho-xuan-huong-hoang-hon.jpg" };
+  const PHOTOS = { "khong-gian-hoa": "that-vuon-hoa-thai-phien.jpg", "am-nhac": "that-show-may-lang-thang.jpg", "le-hoi": "that-quang-truong.jpg", "trien-lam": "that-san-may.jpg", "hoi-thao-the-thao": "that-tlty-thuyen.jpg", khac: "that-ho-xuan-huong-dem.jpg" };
   const photoCache = {};
-  const photo = (cat) => { const f = PHOTOS[cat] || "md-vuon-hoa.jpg"; return (photoCache[f] ||= dataUrl(path.join(WEB, "src/static/img", f), "image/jpeg")); };
+  const photo = (cat) => { const f = PHOTOS[cat] || "that-vuon-hoa-thai-phien.jpg"; return (photoCache[f] ||= dataUrl(path.join(WEB, "src/static/img", f), "image/jpeg")); };
 
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, "data/events.json"), "utf8"));
   const venues = new Map((data.venues || []).map((v) => [v.id, v.name]));

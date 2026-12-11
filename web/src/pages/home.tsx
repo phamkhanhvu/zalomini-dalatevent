@@ -15,9 +15,9 @@ import { Banners } from "../components/banners";
 import { useProgramSheet } from "../components/use-program-sheet";
 import { IconArrow, IconBookmark, IconCompass, IconGlobe, IconPin, IconShare } from "../components/icons";
 
-import f1 from "../static/img/md-vuon-hoa.jpg";
-import f2 from "../static/img/md-dem-nhac-acoustic.jpg";
-import f3 from "../static/img/md-cho-dem.jpg";
+import f1 from "../static/img/that-vuon-hoa-thai-phien.jpg";
+import f2 from "../static/img/that-show-may-lang-thang.jpg";
+import f3 from "../static/img/that-cho-dem.jpg";
 import logoImg from "../static/img/dalatevent-logo.png";
 import { DealsBanner } from "../components/deals-banner";
 import { fetchPublicDeals, newDealIds, onDealsSeen } from "../platform/deals";
@@ -133,15 +133,15 @@ const HomePage: FC = () => {
         <h2 className="h1" id="feat-h">{FESTIVAL.name} <em>{FESTIVAL.start.slice(0, 4)}</em></h2>
         {FESTIVAL.theme && <p className="lead">{FESTIVAL.theme}.</p>}
         <div className="feat-photos">
-          <img className="feat-a" src={f1} alt={tr("Du khách dạo chơi và chụp ảnh giữa vườn hoa (ảnh minh họa)", "Visitors strolling and taking photos in a flower garden (illustration)")} />
-          <img className="feat-b" src={f2} alt={tr("Đêm nhạc acoustic ngoài trời (ảnh minh họa)", "Outdoor acoustic night (illustration)")} />
-          <img className="feat-c" src={f3} alt={tr("Chợ đêm với món nướng và dâu tây (ảnh minh họa)", "Night market with grilled food and strawberries (illustration)")} loading="lazy" />
+          <img className="feat-a" src={f1} alt={tr("Du khách dạo giữa cánh đồng cúc ở làng hoa Thái Phiên", "Visitors walking through marigold fields at Thai Phien flower village")} />
+          <img className="feat-b" src={f2} alt={tr("Sân khấu Mây Lang Thang về đêm", "The May Lang Thang stage at night")} />
+          <img className="feat-c" src={f3} alt={tr("Chợ đêm Đà Lạt lúc lên đèn", "Da Lat night market at dusk")} loading="lazy" />
           <div className="count">
             <b><CountText text={cd.big} /></b>
             <span>{cd.small}</span>
           </div>
         </div>
-        <p className="muted small">{tr("Ảnh minh họa không khí mùa lễ hội, không phải ảnh chụp tại sự kiện.", "Illustrative photos of the festival season, not taken at the event.")}</p>
+        <p className="muted small">{tr("Ảnh thật về Đà Lạt, không phải ảnh chụp tại Festival năm nay.", "Real photos of Da Lat, not taken at this year's festival.")}</p>
         <div className="tiles tiles-in">
           <div className="tile tile-pink">
             <span className="tile-k">{tr("Thời gian", "Dates")}</span>

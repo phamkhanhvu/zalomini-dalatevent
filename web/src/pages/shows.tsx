@@ -4,7 +4,7 @@ import { useNavigate } from "react-router";
 import { getData, onDataChange, ShowItem, Stage } from "../data/store";
 import { callPhone, openUrl } from "../utils/device";
 import { IconArrow, IconPhone } from "../components/icons";
-import heroImg from "../static/img/md-dem-nhac-acoustic.jpg";
+import heroImg from "../static/img/that-show-may-lang-thang.jpg";
 import { loc, tr, wdLong } from "../i18n";
 
 const TINTS: Record<string, string> = { "may-lang-thang": "#DCEEFF", lululola: "#C9F2DA", "sense-acoustic": "#FFE0CC" };
@@ -55,8 +55,8 @@ const ShowsPage: FC = () => {
         <h1 className="h1">{tr("Lịch ", "Show ")}<em>{tr("show diễn", "schedule")}</em></h1>
         <p className="muted">{tr("Lịch và giá vé do từng điểm diễn công bố, có thể thay đổi. Bấm vào từng đêm diễn để mở trang gốc.", "Dates and prices are published by each venue and may change. Tap a show to open the venue's page.")}</p>
         <figure className="top-photo">
-          <img src={heroImg} alt={tr("Đêm nhạc acoustic ngoài trời (ảnh minh họa)", "Outdoor acoustic night (illustration)")} />
-          <figcaption>{tr("Ảnh minh họa", "Illustration")}</figcaption>
+          <img src={heroImg} alt={tr("Sân khấu Mây Lang Thang về đêm", "The May Lang Thang stage at night")} />
+          <figcaption>Mây Lang Thang</figcaption>
         </figure>
       </header>
       {stages.map((stage) => {

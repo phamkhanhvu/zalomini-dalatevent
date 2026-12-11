@@ -2,32 +2,32 @@ import React, { FC, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
 import { onDataChange } from "../data/store";
 import { CATEGORIES, CatId, FESTIVAL, PROGRAMS, STATS_2024 } from "../data/festival";
-import m0 from "../static/img/md-san-may-binh-minh.jpg";
-import m1 from "../static/img/md-vuon-hoa.jpg";
-import m2 from "../static/img/md-cho-dem.jpg";
-import m3 from "../static/img/md-dem-nhac-acoustic.jpg";
-import m4 from "../static/img/md-dap-xe-ho.jpg";
-import m5 from "../static/img/md-ca-phe-doi-thong.jpg";
-import m6 from "../static/img/md-hai-dau.jpg";
-import m7 from "../static/img/md-cam-trai.jpg";
-import m8 from "../static/img/md-hoang-hon-doi-co.jpg";
-import m9 from "../static/img/md-sang-ben-ho.jpg";
+import m0 from "../static/img/that-san-may.jpg";
+import m1 from "../static/img/that-vuon-hoa-thai-phien.jpg";
+import m2 from "../static/img/that-cho-dem.jpg";
+import m3 from "../static/img/that-show-lululola.jpg";
+import m4 from "../static/img/that-tlty-thuyen.jpg";
+import m5 from "../static/img/that-cafe-doi-thong.jpg";
+import m6 from "../static/img/that-hai-dau.jpg";
+import m7 from "../static/img/that-cam-trai.jpg";
+import m8 from "../static/img/that-hoang-hon-doi-co.jpg";
+import m9 from "../static/img/that-quang-truong.jpg";
 import { ProgramCard } from "../components/program-card";
 import { useProgramSheet } from "../components/use-program-sheet";
 import { tr } from "../i18n";
 
-/** Ảnh minh họa do chủ dự án cung cấp ngày 23.11.2026 (ảnh tạo bằng AI, không phải ảnh chụp tại sự kiện) */
+/** Ảnh thật về Đà Lạt: ảnh anh Vũ gửi ngày 11.12.2026, ảnh show Mây Lang Thang, Lululola và ảnh trong Top list (data/toplist-img) */
 const GALLERY = [
   { src: m0, alt: "Đón bình minh trên biển mây|Sunrise over a sea of clouds" },
-  { src: m1, alt: "Dạo vườn hoa giữa mùa cẩm tú cầu|Hydrangea garden walk" },
-  { src: m2, alt: "Chợ đêm: bắp nướng, sữa đậu nành, dâu tây|Night market: grilled corn, soy milk, strawberries" },
-  { src: m3, alt: "Đêm nhạc acoustic bên đồi|Acoustic night on the hill" },
-  { src: m4, alt: "Đạp xe quanh hồ|Cycling around the lake" },
-  { src: m5, alt: "Cà phê sáng giữa rừng thông|Morning coffee in the pine forest" },
-  { src: m6, alt: "Hái dâu tại vườn|Strawberry picking" },
-  { src: m7, alt: "Cắm trại trên đồi thông|Camping on a pine hill" },
-  { src: m8, alt: "Ngắm hoàng hôn trên đồi cỏ|Sunset on the grass hill" },
-  { src: m9, alt: "Săn ảnh buổi sớm|Early morning photography" },
+  { src: m1, alt: "Cánh đồng cúc ở làng hoa Thái Phiên|Marigold fields at Thai Phien flower village" },
+  { src: m2, alt: "Dạo chợ đêm Đà Lạt|A walk through Da Lat night market" },
+  { src: m3, alt: "Đêm nhạc Lululola giữa đồi|A Lululola night show on the hill" },
+  { src: m4, alt: "Đạp thuyền ở Thung Lũng Tình Yêu|Pedal boats at the Valley of Love" },
+  { src: m5, alt: "Cà phê giữa rừng thông|Coffee in the pine forest" },
+  { src: m6, alt: "Vườn dâu tây ở Đà Lạt|A strawberry farm in Da Lat" },
+  { src: m7, alt: "Khu cắm trại Dalat Camp|Dalat Camp campsite" },
+  { src: m8, alt: "Hoàng hôn trên đồi Thiên Phúc Đức|Sunset at Thien Phuc Duc hill" },
+  { src: m9, alt: "Quảng trường Lâm Viên bên hồ Xuân Hương|Lam Vien Square by Xuan Huong Lake" },
 ];
 
 /** Chương trình do Hiệp hội Hoa Đà Lạt tổ chức (mã bắt đầu bằng "hh-" trong data/events.json) */
@@ -87,7 +87,7 @@ const ProgramPage: FC = () => {
         <section className="sec sec-flush">
           <div className="sec-head pad">
             <h2 className="h2">{tr("Đà Lạt mùa hoa", "Da Lat in bloom")}</h2>
-            <p className="muted small">{tr("Ảnh minh họa trải nghiệm tại Đà Lạt.", "Illustrative photos of things to do in Da Lat.")}</p>
+            <p className="muted small">{tr("Ảnh thật các trải nghiệm tại Đà Lạt.", "Real photos of things to do in Da Lat.")}</p>
           </div>
           <div className="gallery">
             {GALLERY.map((g) => (

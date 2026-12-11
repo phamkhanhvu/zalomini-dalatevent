@@ -34,16 +34,21 @@ export const ProgramSheet: FC<Props> = ({ program, saved, onClose, onToggleSave,
   const [qr, setQr] = useState("");
   const [showQr, setShowQr] = useState(false);
   const [banner, setBanner] = useState("");
+  const [bannerWide, setBannerWide] = useState("");
   useEffect(() => {
     setShowQr(false);
     setQr("");
     setBanner("");
+    setBannerWide("");
     if (!p) return;
     let on = true;
     fetchBanners()
       .then((l) => {
         const b = findBanner(l, p.id);
-        if (on && b) setBanner(bannerUrl(b.files.doc));
+        if (on && b) {
+          setBanner(bannerUrl(b.files.doc));
+          setBannerWide(bannerUrl(b.files.ngang));
+        }
       })
       .catch(() => {});
     return () => {
@@ -65,6 +70,7 @@ export const ProgramSheet: FC<Props> = ({ program, saved, onClose, onToggleSave,
     <Sheet visible={!!p} onClose={onClose} autoHeight mask handler swipeToClose>
       {p && cat && (
         <div className="ps">
+          {bannerWide && <img className="ps-banner" src={bannerWide} alt="" width={1200} height={630} />}
           <div className="ps-head" style={{ background: cat.tint }}>
             <span className="ps-day" style={{ color: cat.color }}>{p.day}</span>
             <span className="ps-sub">{p.sub}{p.tentative ? tr(" · dự kiến", " · tentative") : ""}</span>

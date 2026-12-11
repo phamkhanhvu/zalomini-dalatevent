@@ -147,6 +147,10 @@ const DealsPage: FC = () => {
               return (
                 <li key={d.id}>
                   <button type="button" className={"deal is-" + s} onClick={() => show(d)}>
+                    {(() => {
+                      const b = banners ? findBanner(banners, d.id, "deal") : null;
+                      return b ? <img className="deal-banner" src={bannerUrl(b.files.ngang)} alt="" loading="lazy" width={1200} height={630} /> : null;
+                    })()}
                     <span className="pc-tags">{fresh?.has(d.id) && <span className="chip chip-new">{tr("Mới", "New")}</span>}<span className="chip">{tr("Ưu đãi đối tác", "Partner offer")}</span><span className={"chip " + (s === "active" ? "chip-live" : "chip-muted")}>{STATE_LABEL()[s]}</span></span>
                     <b className="deal-title">{d.title}</b>
                     <span className="deal-partner">{d.partner}{d.place ? " · " + d.place : ""}</span>
@@ -172,6 +176,10 @@ const DealsPage: FC = () => {
       <Sheet visible={!!open} onClose={() => setOpen(null)}>
         {open && (
           <div className="ps acc">
+            {(() => {
+              const b = banners ? findBanner(banners, open.id, "deal") : null;
+              return b ? <img className="ps-banner" src={bannerUrl(b.files.ngang)} alt="" width={1200} height={630} /> : null;
+            })()}
             <span className="pc-tags">{fresh?.has(open.id) && <span className="chip chip-new">{tr("Mới", "New")}</span>}<span className="chip">{tr("Ưu đãi đối tác", "Partner offer")}</span>{STATE_LABEL()[st] && <span className={"chip " + (st === "active" ? "chip-live" : "chip-muted")}>{STATE_LABEL()[st]}</span>}</span>
             <h2 className="ps-title">{open.title}</h2>
             <p className="ps-desc"><b>{open.partner}</b>{open.place ? " · " + open.place : ""}</p>

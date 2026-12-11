@@ -20,6 +20,7 @@ import f2 from "../static/img/that-show-may-lang-thang.jpg";
 import f3 from "../static/img/that-cho-dem.jpg";
 import logoImg from "../static/img/dalatevent-logo.png";
 import { DealsBanner } from "../components/deals-banner";
+import { BannerReel } from "../components/banner-reel";
 import { fetchPublicDeals, newDealIds, onDealsSeen } from "../platform/deals";
 import { WeatherCard } from "../components/weather-card";
 import { ToplistBanner } from "../components/toplist-banner";
@@ -105,6 +106,7 @@ const HomePage: FC = () => {
             <IconPin size={22} /><span>{tr("Mở bản đồ", "Open map")}</span>
           </button>
         </div>
+        <BannerReel onOpenProgram={openProgram} />
         <AdBanner />
         <DealsBanner />
         <ToplistBanner />

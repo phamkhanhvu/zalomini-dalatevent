@@ -9,6 +9,7 @@ import { FESTIVAL, Program } from "../data/festival";
 import { openDirections, openUrl, shareText } from "../utils/device";
 import { statusOf } from "../utils/time";
 import { catOf } from "./program-card";
+import { bannerUrl, fetchBanners, findBanner } from "../utils/banners";
 import { IconBookmark, IconPin, IconRoute, IconShare } from "./icons";
 import { tr } from "../i18n";
 
@@ -32,9 +33,22 @@ export const ProgramSheet: FC<Props> = ({ program, saved, onClose, onToggleSave,
   const venueId = p ? getData().events.events.find((e) => e.id === p.id)?.venue_id : null;
   const [qr, setQr] = useState("");
   const [showQr, setShowQr] = useState(false);
+  const [banner, setBanner] = useState("");
   useEffect(() => {
     setShowQr(false);
     setQr("");
+    setBanner("");
+    if (!p) return;
+    let on = true;
+    fetchBanners()
+      .then((l) => {
+        const b = findBanner(l, p.id);
+        if (on && b) setBanner(bannerUrl(b.files.doc));
+      })
+      .catch(() => {});
+    return () => {
+      on = false;
+    };
   }, [p?.id]);
   const toggleQr = async () => {
     if (!p) return;
@@ -101,6 +115,11 @@ export const ProgramSheet: FC<Props> = ({ program, saved, onClose, onToggleSave,
             >
               <IconShare size={20} />{tr("Chia sẻ", "Share")}
             </button>
+            {banner && (
+              <button type="button" className="btn btn-line" onClick={() => openUrl(banner)}>
+                {tr("Tải banner", "Banner")}
+              </button>
+            )}
             <button type="button" className="btn btn-line" aria-expanded={showQr} onClick={toggleQr}>
               {showQr ? tr("Ẩn mã QR", "Hide QR") : tr("Mã QR", "QR code")}
             </button>

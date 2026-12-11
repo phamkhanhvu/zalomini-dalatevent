@@ -126,6 +126,11 @@ const HomePage: FC = () => {
           <span className="pass-card-text"><b>{tr("Tìm ảnh có bạn", "Find photos of you")}</b><i>{tr("Sau sự kiện, chụp một tấm selfie để tìm và tải những ảnh có mặt bạn.", "After an event, take a selfie to find and download the photos you're in.")}</i></span>
           <IconArrow size={20} />
         </button>
+        <button type="button" className="pass-card ph-card bn-card" onClick={() => navigate("/banner")}>
+          <span className="ph-card-ico" aria-hidden="true">🖼️</span>
+          <span className="pass-card-text"><b>{tr("Banner Festival & ưu đãi", "Festival & deal banners")}</b><i>{tr("Tải banner từng chương trình và ưu đãi, tự cập nhật theo lịch, dùng để đăng bài hay chạy quảng cáo.", "Download a banner for each programme and deal, kept up to date, ready to post or advertise.")}</i></span>
+          <IconArrow size={20} />
+        </button>
       </section>
 
       <section className="sec feat" aria-labelledby="feat-h">

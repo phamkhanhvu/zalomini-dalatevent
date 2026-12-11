@@ -4,6 +4,7 @@ import { markGoodMoment } from "../platform/review";
 import { useSearchParams } from "react-router";
 import { Sheet, useSnackbar } from "../ui";
 import { shareCard, shareCardMessage } from "../utils/share-card";
+import { BannerItem, bannerUrl, fetchBanners, findBanner } from "../utils/banners";
 import { openAccount } from "../components/account-panel";
 import { getAccount, onAccount } from "../platform/account";
 import { fetchPublicDeals, markDealsSeen, myRedemption, newDealIds, redeem, Redemption } from "../platform/deals";
@@ -54,6 +55,10 @@ const Voucher: FC<{ deal: Deal; r: Redemption }> = ({ deal, r }) => {
 const DealsPage: FC = () => {
   const { openSnackbar } = useSnackbar();
   const [, force] = useState(0);
+  const [banners, setBanners] = useState<BannerItem[] | null>(null);
+  useEffect(() => {
+    fetchBanners().then(setBanners).catch(() => {});
+  }, []);
   useEffect(() => onAccount(() => force((n) => n + 1)), []);
   const [deals, setDeals] = useState<Deal[] | null>(null);
   const [err, setErr] = useState(false);
@@ -201,6 +206,10 @@ const DealsPage: FC = () => {
             >
               {tr("Chia sẻ ảnh", "Share image")}
             </button>
+            {(() => {
+              const b = banners ? findBanner(banners, open.id, "deal") : null;
+              return b ? <button type="button" className="btn btn-line" onClick={() => openUrl(bannerUrl(b.files.doc))}>{tr("Tải banner", "Banner")}</button> : null;
+            })()}
           </div>
         )}
       </Sheet>

@@ -808,3 +808,15 @@ html, body { background: #fff6ef; }
 
 /* Cánh hoa rơi trên banner trang chủ (components/petals.tsx) */
 .bn-petals { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+
+/* Banner tải về */
+.bn-tabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+.bn-zip { min-height: 0; padding: 8px 14px; font-size: 14px; }
+.bn-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 18px; }
+.bn-item { display: flex; flex-direction: column; gap: 6px; }
+.bn-img { padding: 0; border: 0; background: none; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 28px rgba(27, 20, 64, 0.18); }
+.bn-img img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.bn-title { font-size: 15px; line-height: 1.3; margin-top: 4px; }
+.bn-when { font-size: 13px; }
+.bn-sizes { display: flex; flex-wrap: wrap; gap: 6px; }
+.bn-card { margin-top: 10px; }

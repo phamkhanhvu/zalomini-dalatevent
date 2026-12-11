@@ -2,8 +2,8 @@
   "schema": 1,
   "about": "Các sự kiện khác đang và sắp diễn ra tại Đà Lạt (ngoài chương trình Festival Hoa trong events.json). Mỗi mục có ngày bắt đầu và kết thúc để lọc theo ngày.",
   "timezone": "Asia/Ho_Chi_Minh",
-  "updated_at": "2026-12-03T05:50:00+07:00",
-  "updated_label": "03.12.2026",
+  "updated_at": "2026-12-11T05:50:00+07:00",
+  "updated_label": "11.12.2026",
   "items": [
     {
       "title": "Mùa hội cỏ hồng Lang Biang năm 2026",
@@ -17,16 +17,14 @@
       "desc_en": "Opened on the morning of 21.11 in support of the 11th Da Lat Flower Festival: traditional ethnic costume shows, bareback horse racing and other cultural, sports and tourism activities."
     },
     {
-      "title": "Chuỗi Workshop “Cùng em kết nối an toàn” – Chiến dịch Không Một Mình 2026",
-      "start_date": "2026-11-28",
-      "end_date": "2026-12-05",
-      "venue": "Trường Cao đẳng Đà Lạt, 109 Yersin (buổi 05.12)",
-      "when": "28.11 — 05.12.2026",
-      "desc": "Lực lượng An ninh mạng Lâm Đồng tổ chức workshop kỹ năng an toàn trên không gian mạng cho học sinh, sinh viên. Lịch còn lại: 28.11 ĐH Phan Thiết; 29.11 Trường Lê Quý Đôn (Hàm Thắng); 05.12 Cao đẳng Đà Lạt, dành cho sinh viên CĐ Đà Lạt, ĐH Đà Lạt, ĐH Yersin và CĐ Y tế Lâm Đồng. Chương trình trong trường, dành cho học sinh, sinh viên.",
-      "title_en": "“Connecting safely together” workshops – Not Alone 2026 campaign",
-      "venue_en": "Da Lat College, 109 Yersin (05.12 session)",
-      "desc_en": "Lam Dong cybersecurity police run online-safety workshops for students. Remaining dates: 28.11 Phan Thiet University; 29.11 Le Quy Don School (Ham Thang); 05.12 Da Lat College, for students of Da Lat College, Da Lat University, Yersin University and Lam Dong Medical College. School programme, for students only.",
-      "manual": true
+      "title": "Chợ Trời Trẻ Em",
+      "start_date": "2026-12-06",
+      "end_date": "2026-12-06",
+      "venue": "Cafe Lặng Art - 19 Nguyễn Khuyến, P. Cam Ly - Đà Lạt",
+      "when": "06.12.2026 · Từ 08:30",
+      "desc": "TỔNG HỢP THÔNG TIN\n\nCHỢ TRỜI TRẺ EM ĐÀ LẠT\n\nMột phiên chợ nhỏ, nơi các bạn nhỏ được tự do trải nghiệm, mua bán, giao lưu và học hỏi qua những điều giản dị nhất.\n\nHẹn cả nhà Chủ Nhật này (06/12) cùng đến chơi với Alo Weekend tại sân chơi Chợ Trời Trẻ Em Dalat Kids’ Flea Market and More – ở Cafe Lặng Art nhé! 🧸✨ \n—————-\n🌿 TIMELINE PHIÊN CHỢ TRỜI TRẺ EM ĐÀ LẠT 🌿\n\n📍 Địa điểm: Cafe Lặng Art – 19 Nguyễn Khuyến, P. Cam Ly - Đà Lạt\n📅 Chủ nhật, ngày 06/12/2026\n\n⏰ 8:30 – Bắt đầu\nLắng nghe văn hóa phiên chợ & tìm hiểu cách đổi tiền CHIDO\n\n⏰ 8:45 – 9:00 – Chuẩn bị\nTrang trí và bày gian hàng\n\n⏰ 9:00 – 11:00 – BUÔN BÁN\n💰 Thương lượng giá cả\n🤝 Giao tiếp với khách hàng\n🛍️ Tự mình trải nghiệm việc mua bán\n\n⏰ 11:00 – 11:15 – Dọn dẹp & chốt phiên chợ\n📒 Kiểm tra doanh thu\n💱 Đổi tiền\n🧾 Đóng thuế",
+      "manual": true,
+      "time": "08:30"
     },
     {
       "title": "Giải chạy địa hình Prenn Trail Summit 2026",

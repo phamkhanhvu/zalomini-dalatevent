@@ -1,39 +1,24 @@
 import React, { FC, useEffect, useRef, useState } from "react";
-import san_mayL from "../static/img/bn-san-may-1280.jpg";
-import san_mayS from "../static/img/bn-san-may-720.jpg";
-import vuon_hoaL from "../static/img/bn-vuon-hoa-1280.jpg";
-import vuon_hoaS from "../static/img/bn-vuon-hoa-720.jpg";
-import cho_demL from "../static/img/bn-cho-dem-1280.jpg";
-import cho_demS from "../static/img/bn-cho-dem-720.jpg";
-import acousticL from "../static/img/bn-acoustic-1280.jpg";
-import acousticS from "../static/img/bn-acoustic-720.jpg";
-import ca_pheL from "../static/img/bn-ca-phe-1280.jpg";
-import ca_pheS from "../static/img/bn-ca-phe-720.jpg";
-import dap_xeL from "../static/img/bn-dap-xe-1280.jpg";
-import dap_xeS from "../static/img/bn-dap-xe-720.jpg";
-import cam_traiL from "../static/img/bn-cam-trai-1280.jpg";
-import cam_traiS from "../static/img/bn-cam-trai-720.jpg";
-import hai_dauL from "../static/img/bn-hai-dau-1280.jpg";
-import hai_dauS from "../static/img/bn-hai-dau-720.jpg";
-import san_anhL from "../static/img/bn-san-anh-1280.jpg";
-import san_anhS from "../static/img/bn-san-anh-720.jpg";
-import hoang_honL from "../static/img/bn-hoang-hon-1280.jpg";
-import hoang_honS from "../static/img/bn-hoang-hon-720.jpg";
+import sanMayL from "../static/img/bn-that-san-may-l.webp";
+import sanMayS from "../static/img/bn-that-san-may-s.webp";
+import quangTruong from "../static/img/bn-that-quang-truong-l.webp";
+import tltyBang from "../static/img/bn-that-tlty-bang-l.webp";
+import hoXuanHuong from "../static/img/bn-that-ho-xuan-huong-l.webp";
+import tltyThuyen from "../static/img/bn-that-tlty-thuyen-l.webp";
 import { tr } from "../i18n";
 import { Petals } from "./petals";
 
-/** Banner "Đà Lạt có gì vui?" do chủ dự án cung cấp ngày 23.11.2026 (ảnh minh họa, chữ nằm sẵn trong ảnh) */
-const BANNERS = [
-  { l: san_mayL, s: san_mayS, alt: "Đà Lạt có gì vui? Săn mây, đón bình minh" },
-  { l: vuon_hoaL, s: vuon_hoaS, alt: "Đà Lạt có gì vui? Check-in vườn hoa rực rỡ" },
-  { l: cho_demL, s: cho_demS, alt: "Đà Lạt có gì vui? Dạo chợ đêm, food tour" },
-  { l: acousticL, s: acousticS, alt: "Đà Lạt có gì vui? Nghe acoustic giữa trời se lạnh" },
-  { l: ca_pheL, s: ca_pheS, alt: "Đà Lạt có gì vui? Ngồi cà phê ngắm đồi" },
-  { l: dap_xeL, s: dap_xeS, alt: "Đà Lạt có gì vui? Dạo hồ, đạp xe thư thả" },
-  { l: cam_traiL, s: cam_traiS, alt: "Đà Lạt có gì vui? Cắm trại, picnic giữa đồi thông" },
-  { l: hai_dauL, s: hai_dauS, alt: "Đà Lạt có gì vui? Tham quan nông trại, hái dâu" },
-  { l: san_anhL, s: san_anhS, alt: "Đà Lạt có gì vui? Săn ảnh đẹp, khám phá góc xinh" },
-  { l: hoang_honL, s: hoang_honS, alt: "Đà Lạt có gì vui? Ngắm hoàng hôn thật chill" },
+/**
+ * Banner đầu trang chủ: ảnh chụp thật Đà Lạt do chủ dự án gửi ngày 11.12.2026 (thay bộ banner ảnh AI cũ).
+ * Đã cắt 16:9 và bỏ logo, chữ đóng dấu của bên khác ở góc ảnh. Chữ chú thích vẽ bằng HTML nên đổi được ngôn ngữ.
+ * w: chiều rộng ảnh lớn; s: bản nhỏ cho điện thoại (nếu có).
+ */
+const BANNERS: { l: string; w: number; s?: string; vi: string; en: string; altVi: string; altEn: string }[] = [
+  { l: sanMayL, w: 1200, s: sanMayS, vi: "Săn mây, đón bình minh", en: "Chase the clouds at sunrise", altVi: "Biển mây và bình minh trên đồi Đà Lạt", altEn: "Sea of clouds at sunrise over the Da Lat hills" },
+  { l: quangTruong, w: 566, vi: "Quảng trường Lâm Viên bên hồ Xuân Hương", en: "Lam Vien Square by Xuan Huong Lake", altVi: "Quảng trường Lâm Viên và hồ Xuân Hương nhìn từ trên cao", altEn: "Aerial view of Lam Vien Square and Xuan Huong Lake" },
+  { l: tltyBang, w: 678, vi: "Thung Lũng Tình Yêu", en: "Valley of Love", altVi: "Hồ và bảng tên Thung Lũng Tình Yêu giữa đồi thông", altEn: "The lake and sign at the Valley of Love among pine hills" },
+  { l: hoXuanHuong, w: 649, vi: "Hồ Xuân Hương lúc lên đèn", en: "Xuan Huong Lake at dusk", altVi: "Hồ Xuân Hương và vòng xoay lúc chiều tối, đèn xe sáng thành vệt", altEn: "Xuan Huong Lake and the roundabout at dusk with light trails" },
+  { l: tltyThuyen, w: 588, vi: "Đạp thuyền ở Thung Lũng Tình Yêu", en: "Pedal boats at the Valley of Love", altVi: "Thuyền đạp trên hồ ở Thung Lũng Tình Yêu", altEn: "Pedal boats on the lake at the Valley of Love" },
 ];
 
 /** Dải banner đầu trang chủ: vuốt ngang, tự chuyển sau 5 giây, dừng khi người dùng đang chạm */
@@ -75,13 +60,19 @@ export const Banners: FC = () => {
         onMouseLeave={() => (hold.current = false)}
       >
         {BANNERS.map((b, i) => (
-          <img key={b.l} src={b.l} srcSet={b.s + " 720w, " + b.l + " 1280w"} sizes="(min-width: 900px) 960px, 100vw" alt={b.alt} width={1280} height={720} loading={i === 0 ? "eager" : "lazy"} draggable={false} />
+          <figure className="bn-slide" key={b.l}>
+            <img src={b.l} srcSet={b.s ? b.s + " 720w, " + b.l + " " + b.w + "w" : undefined} sizes={b.s ? "(min-width: 900px) 960px, 100vw" : undefined} alt={tr(b.altVi, b.altEn)} width={1280} height={720} loading={i === 0 ? "eager" : "lazy"} draggable={false} />
+            <figcaption>
+              <i>{tr("Đà Lạt có gì vui?", "What's on in Da Lat?")}</i>
+              <b>{tr(b.vi, b.en)}</b>
+            </figcaption>
+          </figure>
         ))}
       </div>
       <Petals />
       <div className="bn-dots">
         {BANNERS.map((b, i) => (
-          <button key={b.l} type="button" className={i === idx ? "on" : ""} aria-label={"Banner " + (i + 1) + ": " + b.alt} aria-current={i === idx} onClick={() => go(i)} />
+          <button key={b.l} type="button" className={i === idx ? "on" : ""} aria-label={"Banner " + (i + 1) + ": " + tr(b.vi, b.en)} aria-current={i === idx} onClick={() => go(i)} />
         ))}
       </div>
     </div>

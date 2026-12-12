@@ -29,12 +29,16 @@ const Native = IS_NATIVE && Capacitor.isPluginAvailable("FirebaseMessaging") ? r
 export const pushAvailable = () => !!Native;
 export const dealsPushOn = () => !!Native && storage.get(KEY) === "1";
 
-/** Máy đã được hỏi quyền thông báo lần nào chưa (null nếu không có phần nhận thông báo) */
+/**
+ * Có nên mời người dùng bật thông báo không: chưa bật, chưa tự tắt trong app, và máy chưa chặn thông báo của DalatEvent.
+ * Quyền "granted" vẫn mời: Android 12 trở về trước cho sẵn quyền, và iPhone có thể đã cho quyền khi đặt nhắc lịch,
+ * nhưng máy đó vẫn chưa đăng ký nhận thông báo chung.
+ */
 export async function pushCanAsk(): Promise<boolean> {
-  if (!Native) return false;
+  if (!Native || storage.get(KEY) === "0") return false;
   try {
     const p = await Native.checkPermissions();
-    return p.receive === "prompt" || p.receive === "prompt-with-rationale";
+    return p.receive !== "denied";
   } catch {
     return false;
   }

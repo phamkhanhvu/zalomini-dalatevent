@@ -19,8 +19,30 @@ const readShown = (): string[] => {
   }
 };
 const SKIP = ["/uu-dai", "/quan-tri", "/nhung", "/doi-tac"];
-/** Đã mời bật thông báo ở lần mở app đầu tiên (chỉ mời một lần) */
+/** "done": không mời nữa (đã đồng ý, hoặc máy không cho hỏi). Bản cũ ghi "1" sau lần mời đầu. */
 const ASKED = "dalatevent.push.asked";
+/** Số lần bấm "Để sau" và lúc bấm lần cuối: mời lại sau REASK_DAYS ngày, tối đa MAX_ASKS lần mời */
+const LATER = "dalatevent.push.later";
+const REASK_DAYS = 3;
+const MAX_ASKS = 3;
+const DAY = 24 * 60 * 60 * 1000;
+const readLater = (): { n: number; t: number } => {
+  try {
+    const v = JSON.parse(storage.get(LATER) || "null");
+    if (v && typeof v.n === "number" && typeof v.t === "number") return v;
+  } catch {
+    /* bỏ qua */
+  }
+  // Máy đã được mời ở bản cũ (chỉ mời một lần) mà chưa bật: coi như đã bấm "Để sau" từ lâu, mời lại ngay
+  return storage.get(ASKED) === "1" ? { n: 1, t: 0 } : { n: 0, t: 0 };
+};
+/** Lần mở app này có nên mời bật thông báo không */
+const dueToAsk = (now: number): boolean => {
+  if (storage.get(ASKED) === "done") return false;
+  const l = readLater();
+  if (l.n >= MAX_ASKS) return false;
+  return l.n === 0 || now - l.t >= REASK_DAYS * DAY;
+};
 
 /** Mở app hoặc web mà có ưu đãi đang áp dụng chưa báo: hiện hộp báo một lần cho mỗi ưu đãi, kèm nút bật thông báo (trong app). */
 export const DealsPopup: FC = () => {
@@ -30,9 +52,9 @@ export const DealsPopup: FC = () => {
   const [pushMsg, setPushMsg] = useState("");
   const [ask, setAsk] = useState(false);
   const [askDone, setAskDone] = useState(false);
-  // Lần đầu mở app: mời bật thông báo ưu đãi trước. Đồng ý thì iPhone/Android mới hỏi quyền (Apple 4.5.4: người dùng tự đồng ý).
+  // Mở app: mời bật thông báo (lần đầu, rồi mời lại sau vài ngày nếu bấm "Để sau"). Đồng ý thì iPhone/Android mới hỏi quyền (Apple 4.5.4: người dùng tự đồng ý).
   useEffect(() => {
-    if (!pushAvailable() || storage.get(ASKED) || dealsPushOn() || SKIP.includes(pathname)) {
+    if (!pushAvailable() || dealsPushOn() || !dueToAsk(Date.now()) || SKIP.includes(pathname)) {
       setAskDone(true);
       return;
     }
@@ -41,7 +63,7 @@ export const DealsPopup: FC = () => {
       if (!live) return;
       if (can) setAsk(true);
       else {
-        storage.set(ASKED, "1");
+        storage.set(ASKED, "done");
         setAskDone(true);
       }
     });
@@ -50,8 +72,10 @@ export const DealsPopup: FC = () => {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const finishAsk = () => {
-    storage.set(ASKED, "1");
+  /** agreed: đã bấm Đồng ý (không mời nữa); không thì ghi một lần "Để sau" để mời lại sau vài ngày */
+  const finishAsk = (agreed: boolean) => {
+    if (agreed) storage.set(ASKED, "done");
+    else storage.set(LATER, JSON.stringify({ n: readLater().n + 1, t: Date.now() }));
     setAsk(false);
     setAskDone(true);
   };
@@ -84,8 +108,8 @@ export const DealsPopup: FC = () => {
           <span className="deal-pop-bell" aria-hidden="true">🔔</span>
           <h2 id="push-ask-t">{tr("Nhận thông báo từ DalatEvent?", "Get DalatEvent notifications?")}</h2>
           <p className="deal-pop-sum">{tr("Báo cho bạn khi có sự kiện, show diễn, ưu đãi mới và thông tin lễ hội như phân luồng giao thông, đổi lịch. Tắt được bất cứ lúc nào trong trang Ưu đãi hoặc Lịch trình.", "We\u2019ll tell you about new events, shows, offers and festival news such as road closures and schedule changes. Turn it off any time on the Offers or My plan page.")}</p>
-          <button type="button" className="btn btn-ink btn-wide" onClick={async () => { const r = await setDealsPush(true); track("push_ask", r); finishAsk(); }}>{tr("Đồng ý", "Yes, notify me")}</button>
-          <button type="button" className="deal-pop-later" onClick={() => { track("push_ask", "later"); finishAsk(); }}>{tr("Để sau", "Not now")}</button>
+          <button type="button" className="btn btn-ink btn-wide" onClick={async () => { const r = await setDealsPush(true); track("push_ask", r); finishAsk(true); }}>{tr("Đồng ý", "Yes, notify me")}</button>
+          <button type="button" className="deal-pop-later" onClick={() => { track("push_ask", "later"); finishAsk(false); }}>{tr("Để sau", "Not now")}</button>
         </div>
       </div>,
       document.body,

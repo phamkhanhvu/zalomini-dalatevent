@@ -1,0 +1,368 @@
+{
+  "generated_at": "2026-12-12T11:14:38.147Z",
+  "items": [
+    {
+      "id": "trong-hoa",
+      "type": "event",
+      "title": "Chiến dịch “Người người trồng hoa, nhà nhà trồng hoa, cây xanh”",
+      "when": "01.06.2026 – 03.01.2027",
+      "files": {
+        "vuong": "trong-hoa-vuong.jpg",
+        "doc": "trong-hoa-doc.jpg",
+        "ngang": "trong-hoa-ngang.jpg"
+      }
+    },
+    {
+      "id": "cay-canh",
+      "type": "event",
+      "title": "Trưng bày, triển lãm hoa, cây cảnh quốc tế",
+      "when": "18.12.2026 – 03.01.2027",
+      "files": {
+        "vuong": "cay-canh-vuong.jpg",
+        "doc": "cay-canh-doc.jpg",
+        "ngang": "cay-canh-ngang.jpg"
+      }
+    },
+    {
+      "id": "khai-mac",
+      "type": "event",
+      "title": "Khai mạc Festival Hoa Đà Lạt lần thứ XI",
+      "when": "Chủ nhật, 20.12.2026 · 20:00",
+      "files": {
+        "vuong": "khai-mac-vuong.jpg",
+        "doc": "khai-mac-doc.jpg",
+        "ngang": "khai-mac-ngang.jpg"
+      }
+    },
+    {
+      "id": "khong-gian-hoa",
+      "type": "event",
+      "title": "Không gian hoa quanh hồ Xuân Hương",
+      "when": "18.12.2026 – 03.01.2027",
+      "files": {
+        "vuong": "khong-gian-hoa-vuong.jpg",
+        "doc": "khong-gian-hoa-doc.jpg",
+        "ngang": "khong-gian-hoa-ngang.jpg"
+      }
+    },
+    {
+      "id": "golf",
+      "type": "event",
+      "title": "Dalat Palace Floral Golf Invitational",
+      "when": "Thứ bảy, 19.12.2026 · 10:00",
+      "files": {
+        "vuong": "golf-vuong.jpg",
+        "doc": "golf-doc.jpg",
+        "ngang": "golf-ngang.jpg"
+      }
+    },
+    {
+      "id": "tho-cam",
+      "type": "event",
+      "title": "Liên hoan trình diễn trang phục các dân tộc khu vực miền Trung – Tây Nguyên và Lễ hội văn hóa thổ cẩm Việt Nam 2026",
+      "when": "21.12 – 23.12.2026",
+      "files": {
+        "vuong": "tho-cam-vuong.jpg",
+        "doc": "tho-cam-doc.jpg",
+        "ngang": "tho-cam-ngang.jpg"
+      }
+    },
+    {
+      "id": "hoi-thao",
+      "type": "event",
+      "title": "Hội thảo khoa học, công nghệ và đổi mới sáng tạo",
+      "when": "Thứ ba, 22.12.2026 · 10:00",
+      "files": {
+        "vuong": "hoi-thao-vuong.jpg",
+        "doc": "hoi-thao-doc.jpg",
+        "ngang": "hoi-thao-ngang.jpg"
+      }
+    },
+    {
+      "id": "pho-tra",
+      "type": "event",
+      "title": "Phố trà, cà phê, rượu vang, OCOP và Phiên chợ rau – hoa",
+      "when": "24.12.2026 – 03.01.2027",
+      "files": {
+        "vuong": "pho-tra-vuong.jpg",
+        "doc": "pho-tra-doc.jpg",
+        "ngang": "pho-tra-ngang.jpg"
+      }
+    },
+    {
+      "id": "khinh-khi-cau",
+      "type": "event",
+      "title": "Khinh khí cầu đồi Cù, nghệ thuật đường phố và sân khấu ven hồ",
+      "when": "25.12 – 27.12.2026",
+      "files": {
+        "vuong": "khinh-khi-cau-vuong.jpg",
+        "doc": "khinh-khi-cau-doc.jpg",
+        "ngang": "khinh-khi-cau-ngang.jpg"
+      }
+    },
+    {
+      "id": "carnival",
+      "type": "event",
+      "title": "Carnival ban nhạc và nhóm nhảy hiện đại",
+      "when": "Thứ bảy, 26.12.2026",
+      "files": {
+        "vuong": "carnival-vuong.jpg",
+        "doc": "carnival-doc.jpg",
+        "ngang": "carnival-ngang.jpg"
+      }
+    },
+    {
+      "id": "be-mac",
+      "type": "event",
+      "title": "Chương trình nghệ thuật chào năm mới 2027 kết hợp Bế mạc Festival Hoa Đà Lạt lần thứ XI",
+      "when": "Thứ năm, 31.12.2026 · 20:00",
+      "files": {
+        "vuong": "be-mac-vuong.jpg",
+        "doc": "be-mac-doc.jpg",
+        "ngang": "be-mac-ngang.jpg"
+      }
+    },
+    {
+      "id": "tieng-hat-ptth",
+      "type": "event",
+      "title": "Chung kết và trao giải Liên hoan tiếng hát Báo và Phát thanh, Truyền hình Lâm Đồng lần thứ I",
+      "when": "Thứ ba, 29.12.2026 · 20:10",
+      "files": {
+        "vuong": "tieng-hat-ptth-vuong.jpg",
+        "doc": "tieng-hat-ptth-doc.jpg",
+        "ngang": "tieng-hat-ptth-ngang.jpg"
+      }
+    },
+    {
+      "id": "hoa-hong-langbiang",
+      "type": "event",
+      "title": "Ngày hội hoa hồng Langbiang, Hội thi ẩm thực và rượu cần",
+      "when": "Thứ bảy, 12.12.2026",
+      "files": {
+        "vuong": "hoa-hong-langbiang-vuong.jpg",
+        "doc": "hoa-hong-langbiang-doc.jpg",
+        "ngang": "hoa-hong-langbiang-ngang.jpg"
+      }
+    },
+    {
+      "id": "xe-hoa-hasfarm",
+      "type": "event",
+      "title": "Diễu hành 5 mô hình xe hoa của Dalat Hasfarm",
+      "when": "Chủ nhật, 13.12.2026",
+      "files": {
+        "vuong": "xe-hoa-hasfarm-vuong.jpg",
+        "doc": "xe-hoa-hasfarm-doc.jpg",
+        "ngang": "xe-hoa-hasfarm-ngang.jpg"
+      }
+    },
+    {
+      "id": "ao-dai-pho-hoa",
+      "type": "event",
+      "title": "Nghệ thuật và trình diễn áo dài “Hương sắc phố hoa”",
+      "when": "Thứ bảy, 19.12.2026",
+      "files": {
+        "vuong": "ao-dai-pho-hoa-vuong.jpg",
+        "doc": "ao-dai-pho-hoa-doc.jpg",
+        "ngang": "ao-dai-pho-hoa-ngang.jpg"
+      }
+    },
+    {
+      "id": "am-vang-dai-ngan",
+      "type": "event",
+      "title": "Chương trình nghệ thuật “Âm vang đại ngàn”",
+      "when": "Thứ bảy, 19.12.2026",
+      "files": {
+        "vuong": "am-vang-dai-ngan-vuong.jpg",
+        "doc": "am-vang-dai-ngan-doc.jpg",
+        "ngang": "am-vang-dai-ngan-ngang.jpg"
+      }
+    },
+    {
+      "id": "xe-hoa-ttc",
+      "type": "event",
+      "title": "Diễu hành 4 mô hình xe hoa của Thành Thành Công",
+      "when": "Chủ nhật, 20.12.2026",
+      "files": {
+        "vuong": "xe-hoa-ttc-vuong.jpg",
+        "doc": "xe-hoa-ttc-doc.jpg",
+        "ngang": "xe-hoa-ttc-ngang.jpg"
+      }
+    },
+    {
+      "id": "men-vang",
+      "type": "event",
+      "title": "Không gian đặc sản Đà Lạt “Sắc hoa – Men vang – Giai điệu Đà Lạt”",
+      "when": "20.12.2026 – 14.02.2027",
+      "files": {
+        "vuong": "men-vang-vuong.jpg",
+        "doc": "men-vang-doc.jpg",
+        "ngang": "men-vang-ngang.jpg"
+      }
+    },
+    {
+      "id": "hh-xe-hoa",
+      "type": "event",
+      "title": "Xe hoa tươi Đà Lạt diễu hành đêm khai mạc",
+      "when": "Chủ nhật, 20.12.2026 · 20:00",
+      "files": {
+        "vuong": "hh-xe-hoa-vuong.jpg",
+        "doc": "hh-xe-hoa-doc.jpg",
+        "ngang": "hh-xe-hoa-ngang.jpg"
+      }
+    },
+    {
+      "id": "hh-khong-gian-hoa-khu-c",
+      "type": "event",
+      "title": "Không gian hoa đối diện chùa Quan Thế Âm",
+      "when": "12.12.2026 – 03.01.2027",
+      "files": {
+        "vuong": "hh-khong-gian-hoa-khu-c-vuong.jpg",
+        "doc": "hh-khong-gian-hoa-khu-c-doc.jpg",
+        "ngang": "hh-khong-gian-hoa-khu-c-ngang.jpg"
+      }
+    },
+    {
+      "id": "hh-hoa-nghe-thuat",
+      "type": "event",
+      "title": "Triển lãm hoa tươi nghệ thuật quốc tế",
+      "when": "16.12 – 23.12.2026",
+      "files": {
+        "vuong": "hh-hoa-nghe-thuat-vuong.jpg",
+        "doc": "hh-hoa-nghe-thuat-doc.jpg",
+        "ngang": "hh-hoa-nghe-thuat-ngang.jpg"
+      }
+    },
+    {
+      "id": "hh-lan-ho-diep",
+      "type": "event",
+      "title": "Triển lãm quốc tế hoa lan Hồ Điệp Lâm Đồng",
+      "when": "17.12 – 23.12.2026",
+      "files": {
+        "vuong": "hh-lan-ho-diep-vuong.jpg",
+        "doc": "hh-lan-ho-diep-doc.jpg",
+        "ngang": "hh-lan-ho-diep-ngang.jpg"
+      }
+    },
+    {
+      "id": "hh-xe-dap-hoa",
+      "type": "event",
+      "title": "Xe đạp hoa tri ân hơn 1.000 shop hoa, vựa hoa",
+      "when": "17.12 – 23.12.2026",
+      "files": {
+        "vuong": "hh-xe-dap-hoa-vuong.jpg",
+        "doc": "hh-xe-dap-hoa-doc.jpg",
+        "ngang": "hh-xe-dap-hoa-ngang.jpg"
+      }
+    },
+    {
+      "id": "hh-tour-sac-hoa",
+      "type": "event",
+      "title": "Tour “Đà Lạt muôn màu sắc hoa”",
+      "when": "10.12 – 31.12.2026",
+      "files": {
+        "vuong": "hh-tour-sac-hoa-vuong.jpg",
+        "doc": "hh-tour-sac-hoa-doc.jpg",
+        "ngang": "hh-tour-sac-hoa-ngang.jpg"
+      }
+    },
+    {
+      "id": "hh-tour-vietravel",
+      "type": "event",
+      "title": "Tour trải nghiệm Festival và vùng sản xuất hoa (Vietravel)",
+      "when": "17.12 – 20.12.2026",
+      "files": {
+        "vuong": "hh-tour-vietravel-vuong.jpg",
+        "doc": "hh-tour-vietravel-doc.jpg",
+        "ngang": "hh-tour-vietravel-ngang.jpg"
+      }
+    },
+    {
+      "id": "hh-open-apollo",
+      "type": "event",
+      "title": "Apollo Open Day Orchid 2026",
+      "when": "17.12 – 19.12.2026",
+      "files": {
+        "vuong": "hh-open-apollo-vuong.jpg",
+        "doc": "hh-open-apollo-doc.jpg",
+        "ngang": "hh-open-apollo-ngang.jpg"
+      }
+    },
+    {
+      "id": "hh-open-chi-an",
+      "type": "event",
+      "title": "Hoa Chi An Open Day 2026",
+      "when": "17.12 – 20.12.2026",
+      "files": {
+        "vuong": "hh-open-chi-an-vuong.jpg",
+        "doc": "hh-open-chi-an-doc.jpg",
+        "ngang": "hh-open-chi-an-ngang.jpg"
+      }
+    },
+    {
+      "id": "hh-open-tht",
+      "type": "event",
+      "title": "THT Open Day 2026",
+      "when": "Thứ sáu, 18.12.2026",
+      "files": {
+        "vuong": "hh-open-tht-vuong.jpg",
+        "doc": "hh-open-tht-doc.jpg",
+        "ngang": "hh-open-tht-ngang.jpg"
+      }
+    },
+    {
+      "id": "hh-gala",
+      "type": "event",
+      "title": "Đêm gala “Vũ Điệu Sắc Hoa”",
+      "when": "Thứ sáu, 18.12.2026 · 18:00",
+      "files": {
+        "vuong": "hh-gala-vuong.jpg",
+        "doc": "hh-gala-doc.jpg",
+        "ngang": "hh-gala-ngang.jpg"
+      }
+    },
+    {
+      "id": "hh-mai-anh-dao",
+      "type": "event",
+      "title": "Trồng 34 cây mai anh đào chào mừng Festival",
+      "when": "Thứ bảy, 19.12.2026",
+      "files": {
+        "vuong": "hh-mai-anh-dao-vuong.jpg",
+        "doc": "hh-mai-anh-dao-doc.jpg",
+        "ngang": "hh-mai-anh-dao-ngang.jpg"
+      }
+    },
+    {
+      "id": "hh-20-nam",
+      "type": "event",
+      "title": "Lễ kỷ niệm 20 năm thành lập Hiệp hội Hoa Đà Lạt",
+      "when": "Thứ sáu, 18.12.2026 · 14:00",
+      "files": {
+        "vuong": "hh-20-nam-vuong.jpg",
+        "doc": "hh-20-nam-doc.jpg",
+        "ngang": "hh-20-nam-ngang.jpg"
+      }
+    },
+    {
+      "id": "uu-dai-may-lang-thang-giam-10",
+      "type": "deal",
+      "title": "Mây Lang Thang: Giảm 10% vé Mây Lang Thang khi đặt qua DalatEvent",
+      "when": "Đến hết 31.12.2026",
+      "files": {
+        "vuong": "uu-dai-may-lang-thang-giam-10-vuong.jpg",
+        "doc": "uu-dai-may-lang-thang-giam-10-doc.jpg",
+        "ngang": "uu-dai-may-lang-thang-giam-10-ngang.jpg"
+      }
+    },
+    {
+      "id": "uu-dai-sense-cafe-acoustic-giam-gia-mung-giang-sinh",
+      "type": "deal",
+      "title": "Sense Cafe Acoustic: Giảm giá mừng giáng sinh",
+      "when": "Đến hết 30.12.2026",
+      "files": {
+        "vuong": "uu-dai-sense-cafe-acoustic-giam-gia-mung-giang-sinh-vuong.jpg",
+        "doc": "uu-dai-sense-cafe-acoustic-giam-gia-mung-giang-sinh-doc.jpg",
+        "ngang": "uu-dai-sense-cafe-acoustic-giam-gia-mung-giang-sinh-ngang.jpg"
+      }
+    }
+  ]
+}

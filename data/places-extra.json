@@ -1,0 +1,71 @@
+{
+ "_note": "Địa điểm bổ sung ngoài cẩm nang Đà Lạt Đi Đâu. scripts/sync-places.mjs gộp tệp này vào data/places.json mỗi lần đồng bộ lại. Các mục từ dt.gov.vn là dữ liệu demo chưa xác nhận: không có trường duration nên trợ lý không tự xếp vào lịch trình.",
+ "source": "Kho dữ liệu Văn hóa (dt.gov.vn, bản demo, chưa xác nhận); nội dung gốc Wikipedia tiếng Việt (CC BY-SA 4.0) và Wikidata (CC0)",
+ "places": [
+  {
+   "id": "khach-san-dalat-palace",
+   "name": "Khách sạn Dalat Palace",
+   "cat": "Văn hóa",
+   "address": "2 Trần Phú",
+   "mapQuery": "Khách sạn Dalat Palace, 2 Trần Phú, Đà Lạt, Lâm Đồng",
+   "intro": "Khách sạn người Pháp xây năm 1916–1922, tên ban đầu là Langbian Palace, nhìn ra hồ Xuân Hương.",
+   "related": [
+    "xuan-huong"
+   ],
+   "src": "https://dt.gov.vn/data/khach-san-dalat-palace",
+   "lat": 11.938,
+   "lng": 108.44,
+   "verified": false
+  },
+  {
+   "id": "lang-nguyen-huu-hao",
+   "name": "Lăng Nguyễn Hữu Hào",
+   "cat": "Văn hóa",
+   "address": "Đường Vạn Thành – Tà Nùng, gần thác Cam Ly",
+   "mapQuery": "Lăng Nguyễn Hữu Hào, Đà Lạt, Lâm Đồng",
+   "intro": "Lăng của ông bà Nguyễn Hữu Hào, cha mẹ Nam Phương Hoàng hậu, xây năm 1939–1941 trên đồi gần thác Cam Ly.",
+   "related": [],
+   "src": "https://dt.gov.vn/data/lang-nguyen-huu-hao",
+   "lat": 11.943,
+   "lng": 108.415,
+   "verified": false
+  },
+  {
+   "id": "vien-hat-nhan-da-lat",
+   "name": "Viện Nghiên cứu Hạt nhân Đà Lạt",
+   "cat": "Văn hóa",
+   "address": "Đường Nguyên Tử Lực",
+   "mapQuery": "Viện Nghiên cứu Hạt nhân Đà Lạt, Nguyên Tử Lực, Đà Lạt, Lâm Đồng",
+   "intro": "Công trình do KTS Ngô Viết Thụ thiết kế, xây năm 1961–1962, đặt lò phản ứng nghiên cứu TRIGA. Đây là cơ quan khoa học đang hoạt động.",
+   "related": [],
+   "src": "https://dt.gov.vn/data/vien-nghien-cuu-hat-nhan-da-lat",
+   "lat": 11.956,
+   "lng": 108.452,
+   "verified": false
+  },
+  {
+   "id": "dai-hoc-da-lat",
+   "name": "Trường Đại học Đà Lạt",
+   "cat": "Văn hóa",
+   "address": "Đà Lạt",
+   "mapQuery": "Trường Đại học Đà Lạt, Đà Lạt, Lâm Đồng",
+   "intro": "Tiền thân là Viện Đại học Đà Lạt lập năm 1957; khuôn viên trên đồi rộng khoảng 38 ha, nhiều tòa nhà giữa rừng thông.",
+   "related": [],
+   "src": "https://dt.gov.vn/data/truong-dai-hoc-da-lat",
+   "verified": false
+  },
+  {
+   "id": "thanh-that-da-phuoc",
+   "name": "Thánh thất Đa Phước",
+   "cat": "Văn hóa",
+   "address": "Phường Xuân Trường",
+   "mapQuery": "Thánh thất Đa Phước, Đà Lạt, Lâm Đồng",
+   "intro": "Thánh thất Cao Đài thuộc Tòa Thánh Tây Ninh, hình thành từ năm 1938 và được xây lại trong giai đoạn 2005–2010.",
+   "related": [],
+   "src": "https://dt.gov.vn/data/thanh-that-da-phuoc",
+   "lat": 11.944,
+   "lng": 108.503,
+   "verified": false
+  }
+ ]
+}

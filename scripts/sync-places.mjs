@@ -2,6 +2,7 @@
 /**
  * Lấy danh mục địa điểm từ cẩm nang "Đà Lạt Đi Đâu" của Sense Group (https://sensegroup.vn/di-da-lat/)
  * về data/places.json để trợ lý "Hôm nay đi đâu?" gợi ý lịch trình. Chỉ giữ các trường cần dùng, bỏ nhóm Lưu trú.
+ * Địa điểm ngoài cẩm nang để trong data/places-extra.json, được gộp vào mỗi lần chạy.
  * Chạy tay khi cẩm nang đổi nhiều: node scripts/sync-places.mjs
  */
 import fs from "node:fs";
@@ -40,8 +41,12 @@ const out = places
     for (const k of Object.keys(o)) if (o[k] === undefined) delete o[k];
     return o;
   });
+// Gộp địa điểm bổ sung (data/places-extra.json), bỏ mục trùng mã với cẩm nang
+const extra = fs.existsSync("data/places-extra.json") ? JSON.parse(fs.readFileSync("data/places-extra.json", "utf8")) : { places: [] };
+const outIds = new Set(out.map((p) => p.id));
+for (const p of extra.places || []) if (!outIds.has(p.id)) out.push(p);
 const d = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
-fs.writeFileSync("data/places.json", JSON.stringify({ schema: 1, source: ROOT, source_note: "Cẩm nang Đà Lạt Đi Đâu của Sense Group. Một phần vị trí lấy từ OpenStreetMap.", attribution: "© OpenStreetMap contributors (ODbL 1.0)", synced_at: d, places: out }) + "\n");
+fs.writeFileSync("data/places.json", JSON.stringify({ schema: 1, source: ROOT, source_note: "Cẩm nang Đà Lạt Đi Đâu của Sense Group. Một phần vị trí lấy từ OpenStreetMap.", attribution: "© OpenStreetMap contributors (ODbL 1.0)", synced_at: d, ...(extra.source ? { extra_source: extra.source } : {}), places: out }) + "\n");
 const by = {};
 for (const p of out) by[p.cat + (p.sub ? "/" + p.sub : "")] = (by[p.cat + (p.sub ? "/" + p.sub : "")] || 0) + 1;
 console.log(`Đã ghi data/places.json: ${out.length} địa điểm`, by);

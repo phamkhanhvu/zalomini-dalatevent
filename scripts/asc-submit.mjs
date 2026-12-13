@@ -74,10 +74,12 @@ const TEXT = {
 Không cần tài khoản để xem lịch. Đăng nhập (tùy chọn) bằng Apple, Google hoặc email để đồng bộ lịch trình giữa các máy.
 
 Lịch có thể thay đổi; hãy xem lại trước khi đến.`,
-    whatsNew: `• Thông báo DalatEvent: sự kiện, show, ưu đãi mới và tin lễ hội (giao thông, đổi lịch); lần đầu mở app sẽ hỏi, bấm Để sau nếu chưa muốn
-• Ưu đãi mới hiện ngay khi mở app
-• Banner ưu đãi đưa lên đầu trang chủ
-• Sửa lỗi nhỏ và cập nhật dữ liệu`,
+    whatsNew: `• Nền tối: nút chuyển ngày – đêm ở góc màn hình
+• Giao diện mới: font chữ gọn hơn, thanh menu dưới mượt hơn, tìm kiếm, ưu đãi và Top list dễ dùng hơn
+• Tìm ảnh có bạn: sau sự kiện, chụp một tấm selfie để tìm ảnh có mặt bạn (ảnh chỉ xử lý trên máy)
+• Lưu và tham gia sự kiện, xem ảnh phóng to, lưới hoặc danh sách
+• Banner và ảnh thật Đà Lạt thay cho ảnh minh hoạ
+• Lịch Festival Hoa cập nhật theo Ban tổ chức, sửa lỗi nhỏ`,
   },
   "en-US": {
     name: "DalatEvent",
@@ -101,10 +103,12 @@ Lịch có thể thay đổi; hãy xem lại trước khi đến.`,
 No account needed to browse. Optionally sign in with Apple, Google or email to sync your plan across devices.
 
 Schedules can change; please check before you go.`,
-    whatsNew: `• DalatEvent notifications: new events, shows, offers and festival news (traffic, schedule changes); first launch asks, tap Not now to skip
-• New offers now pop up when you open the app
-• Offer banner moved to the top of Home
-• Small fixes and data updates`,
+    whatsNew: `• Dark mode: day–night switch at the top of the screen
+• Refreshed design: cleaner font, smoother bottom bar, easier search, offers and Top lists
+• Find photos of you: after an event, take a selfie to find the photos you're in (processed on your device only)
+• Save and join events, full-screen photos, grid or list view
+• Real Da Lat photos and banners in place of illustrations
+• Flower Festival schedule updated from the organisers, small fixes`,
   },
 };
 const SUPPORT_URL = "https://dalatevent.com/";
@@ -130,6 +134,11 @@ New in 1.0.2–1.0.4:
 - Home banner (labelled "Ad") promotes partners' offers; no ad networks. Anonymous daily usage counts, no identifiers, no tracking.
 - The "3D game" card opens dalatevent.com/game in Safari, outside the app.
 - Terms: Home → bottom → "Terms". No user-to-user messaging, no in-app purchases.
+New in 1.0.5:
+- Find photos of you (Home → "Find photos of you"): after an event the user takes a selfie with the camera or picks one from Photos. Face matching runs entirely on the device (bundled open-source model); the selfie is never uploaded or stored. Only numeric face signatures of the published event photos are kept, to find matches. The camera is used only when the user taps that button.
+- Dark mode (day–night switch), refreshed layout and font; no new data collection.
+- "Content admin" in the account panel is for Sense Group staff to review submissions; other accounts see that they have no access.
+- Anonymous usage counting is now off by default on the website; inside the app nothing is counted.
 
 4) EXTERNAL SERVICES
 - Firebase Authentication and Cloud Firestore (Google): optional accounts, plan sync, offers, ratings, submissions.

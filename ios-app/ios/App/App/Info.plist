@@ -6,6 +6,8 @@
 	<false/>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>DalatEvent lưu ảnh chia sẻ sự kiện, ưu đãi và địa điểm vào Ảnh khi bạn chọn Lưu ảnh.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>DalatEvent dùng camera khi bạn chọn chụp selfie ở mục Tìm ảnh có bạn. Ảnh chỉ được xử lý trên máy để tìm ảnh sự kiện có bạn, không tải lên hay lưu lại.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>DalatEvent dùng vị trí của bạn để tính khoảng cách tới các điểm diễn ra sự kiện. Vị trí không được lưu hay gửi đi.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>

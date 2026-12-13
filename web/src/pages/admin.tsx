@@ -1,4 +1,13 @@
 import React, { FC, useEffect, useMemo, useRef, useState } from "react";
+// Trang quản trị giữ font Be Vietnam Pro như trước
+import "@fontsource/be-vietnam-pro/vietnamese-400.css";
+import "@fontsource/be-vietnam-pro/vietnamese-500.css";
+import "@fontsource/be-vietnam-pro/vietnamese-600.css";
+import "@fontsource/be-vietnam-pro/vietnamese-700.css";
+import "@fontsource/be-vietnam-pro/latin-400.css";
+import "@fontsource/be-vietnam-pro/latin-500.css";
+import "@fontsource/be-vietnam-pro/latin-600.css";
+import "@fontsource/be-vietnam-pro/latin-700.css";
 // @ts-ignore — luật kiểm tra dùng chung với tác vụ trên GitHub
 import { validate } from "../../../scripts/validate-core.mjs";
 import { useSnackbar } from "../ui";

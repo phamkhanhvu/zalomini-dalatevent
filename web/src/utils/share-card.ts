@@ -85,7 +85,7 @@ export async function drawShareCard(c: ShareCard): Promise<HTMLCanvasElement> {
   cv.width = W;
   cv.height = H;
   const ctx = cv.getContext("2d")!;
-  const font = (wgt: number, px: number) => `${wgt} ${px}px "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif`;
+  const font = (wgt: number, px: number) => `${wgt} ${px}px "Inter Variable", "Segoe UI", system-ui, -apple-system, sans-serif`;
 
   // Nền: các mảng màu nhận diện
   ctx.fillStyle = "#fff6ee";

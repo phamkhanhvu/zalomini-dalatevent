@@ -17,8 +17,8 @@
   --brand-green: #1dae79;
   --brand-blue: #29bce7;
   --brand-yellow: #fcb11b;
-  --serif: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
-  --sans: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
+  --serif: "Inter Variable", "Inter", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --sans: "Inter Variable", "Inter", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --zmp-primary-color: #0f1e33;
   --zmp-background-color: #f4f6f8;
   --top: var(--zaui-safe-area-inset-top, 0px);
@@ -56,9 +56,9 @@ em { font-style: normal; color: var(--magenta); }
 #footer .zaui-bottom-navigation-item-active { color: var(--magenta); }
 
 .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink2); }
-.display { font-family: var(--serif); font-weight: 700; font-size: 40px; line-height: 1.08; letter-spacing: -0.025em; }
-.h1 { font-family: var(--serif); font-weight: 700; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; }
-.h2 { font-family: var(--serif); font-weight: 700; font-size: 22px; line-height: 1.2; letter-spacing: -0.015em; }
+.display { font-family: var(--serif); font-weight: 600; font-size: 40px; line-height: 1.08; letter-spacing: -0.025em; }
+.h1 { font-family: var(--serif); font-weight: 600; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; }
+.h2 { font-family: var(--serif); font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -0.015em; }
 .lead { font-size: 16px; color: var(--ink2); }
 .muted { color: var(--ink2); }
 .small { font-size: 13px; }

@@ -12,7 +12,7 @@ import m6 from "../static/img/that-hai-dau.jpg";
 import m7 from "../static/img/that-cam-trai.jpg";
 import m8 from "../static/img/that-hoang-hon-doi-co.jpg";
 import m9 from "../static/img/that-quang-truong.jpg";
-import { ProgramCard } from "../components/program-card";
+import { ProgramViews, useProgView } from "../components/program-views";
 import { Pager } from "../components/pager";
 import { useProgramSheet } from "../components/use-program-sheet";
 import { tr } from "../i18n";
@@ -62,6 +62,8 @@ const ProgramPage: FC = () => {
   const pages = Math.max(1, Math.ceil(list.length / PER));
   const cur = Math.min(page, pages);
   const listTop = useRef<HTMLDivElement>(null);
+  // Kiểu xem Lưới (thẻ) hoặc Danh sách (hàng gọn), nhớ trong máy; phân trang giữ nguyên ở cả hai kiểu
+  const [view, setView] = useProgView();
   const toPage = (n: number) => {
     setPage(n);
     listTop.current?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
@@ -89,11 +91,16 @@ const ProgramPage: FC = () => {
         </div>
       </header>
       <div className="scroll grow">
-        <div className="list pad" ref={listTop}>
-          {list.slice((cur - 1) * PER, cur * PER).map((p) => (
-            <ProgramCard key={p.id} program={p} saved={saved.has(p.id)} onOpen={openProgram} onToggleSave={toggleSave} />
-          ))}
-        </div>
+        <ProgramViews
+          ref={listTop}
+          items={list.slice((cur - 1) * PER, cur * PER)}
+          total={list.length}
+          view={view}
+          onView={setView}
+          saved={saved}
+          onOpen={openProgram}
+          onToggleSave={toggleSave}
+        />
         <Pager page={cur} total={pages} onPage={toPage} />
         <p className="muted small pad foot">
           {tr("Theo cổng thông tin chính thức festivaldalat.lamdongtructuyen.vn và chương trình của Hiệp hội Hoa Đà Lạt. Lịch có thể thay đổi.", "Per the official portal festivaldalat.lamdongtructuyen.vn and the Dalat Flower Association's programme. Schedule may change.")}

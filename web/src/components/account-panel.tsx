@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import { Sheet, useSnackbar } from "../ui";
 import { deleteAccount, deleteNeeds, getAccount, loadAccount, onAccount, signOutAccount, wasLinked, wipeCloud } from "../platform/account";
 import { SignInCard } from "./sign-in-card";
+import { LangSelect } from "./lang-select";
 import { tr } from "../i18n";
 
 /** Trạng thái mở bảng tài khoản, dùng chung cho nút trên thanh đầu trang và dải ở trang Lịch trình */
@@ -113,6 +114,8 @@ export const AccountSheet: FC = () => {
     <React.Fragment>
       <Sheet visible={open} onClose={() => setOpen(false)}>
         <div className="ps acc">
+          {/* Chọn ngôn ngữ hiển thị (thay nút VI/EN cũ ở thanh đầu trang); không cần đăng nhập */}
+          {!(signedIn && deleting) && <LangSelect className="acc-lang" />}
           {acc.status === "loading" || acc.status === "off" ? (
             <p className="acc-note">{acc.error || tr("Đang tải…", "Loading…")}</p>
           ) : signedIn && deleting ? (

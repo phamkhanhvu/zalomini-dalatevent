@@ -13,9 +13,9 @@ export function useProgramSheet() {
   const saved = useSaved();
   const { openSnackbar } = useSnackbar();
 
-  const toggleSave = (p: Program) => {
+  const toggleSave = (p: Program, quiet?: boolean) => {
     const on = saved.toggle(p.id);
-    if (on) celebrate(0.5, 0.8);
+    if (on && !quiet) celebrate(0.5, 0.8);
     openSnackbar({
       text: on ? savedMsg() : tr("Đã bỏ lưu", "Removed"),
       type: "success",

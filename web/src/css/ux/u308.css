@@ -1,0 +1,28 @@
+/* Lucian UX/UI Prompt #308 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#308 */
+/* Nút đổi kiểu xem Lưới / Danh sách ở trang Chương trình. Giữ hình nút, ô ảnh 38px bo 10px và chuyển động của mẫu gốc;
+   khung thẻ của mẫu bỏ đi vì nằm ngay trong trang. Ô "ảnh" là ô ngày màu theo loại chương trình (dữ liệu không có ảnh riêng cho từng chương trình). */
+.u308{display:flex;flex-direction:column}
+.top + .scroll > .u308{padding-top:14px}
+.u308-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.u308-hd b{font-size:15px;font-weight:850;color:var(--ux-ink)}
+.u308-vs{flex:none;display:flex;gap:2px;padding:3px;border-radius:11px;background:var(--ux-surface-2);box-shadow:inset 0 0 0 1px var(--ux-line)}
+.u308-v{width:34px;height:28px;border:0;border-radius:8px;display:grid;place-items:center;background:none;color:var(--ux-ink-3);padding:0}
+.u308-v[aria-pressed="true"]{background:var(--ux-surface);color:var(--ux-ink);box-shadow:0 0 0 1px var(--ux-line)}
+.u308-v svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.u308-v:focus-visible{outline:2px solid var(--ux-accent);outline-offset:1px}
+/* Danh sách: mỗi hàng một chương trình */
+.u308-g{display:grid;grid-template-columns:1fr;gap:6px;list-style:none;margin:0;padding:0}
+.u308-it{display:flex;align-items:center;min-width:0;border-radius:14px;background:var(--ux-surface);box-shadow:inset 0 0 0 1px var(--ux-line)}
+.u308-it.is-ended{opacity:.6}
+.u308-main{flex:1;min-width:0;display:flex;flex-direction:row;align-items:center;gap:12px;padding:8px 0 8px 8px;border:0;background:none;text-align:left;color:var(--ux-ink);min-height:54px}
+.u308-ph{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;transform-origin:0 0}
+.u308-ph b{font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.u308-tx{display:block;min-width:0;flex:1}
+.u308-tx b{display:block;font-size:14px;font-weight:780;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u308-tx > span{display:block;font-size:12px;font-weight:650;color:var(--ux-ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u308-tx > span i{font-style:normal;color:var(--ux-accent)}
+.u308-sv{flex:0 0 44px;align-self:stretch;display:grid;place-items:center;border:0;background:none;color:var(--ux-ink-3);padding:0}
+.u308-sv.on{color:var(--ux-accent)}
+.u308-sv:focus-visible,.u308-main:focus-visible{outline:2px solid var(--ux-accent);outline-offset:-2px;border-radius:14px}
+/* Lưới: giữ thẻ chương trình hiện có; ô ngày là điểm neo cho chuyển động */
+.u308 .pc-date{transform-origin:0 0}

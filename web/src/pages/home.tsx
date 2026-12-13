@@ -29,6 +29,9 @@ import { tr } from "../i18n";
 import { heroIntro } from "../utils/motion";
 import { CountNum, CountText } from "../components/count-num";
 import { ClosingCta } from "../components/closing-cta";
+import { LightboxPhoto, useLightbox } from "../components/lightbox";
+
+const FEAT_CLS = ["feat-a", "feat-b", "feat-c"];
 
 
 const HomePage: FC = () => {
@@ -66,6 +69,14 @@ const HomePage: FC = () => {
   const others = Math.max(0, FESTIVAL.totalActivities - total);
   const heroRef = useRef<HTMLElement>(null);
   useEffect(() => heroIntro(heroRef.current), []);
+  // Ba ảnh thật ở mục Sự kiện nổi bật: bấm để xem lớn, chú thích lấy từ mô tả ảnh, giữ dòng ghi chú về nguồn ảnh
+  const featNote = tr("Ảnh thật về Đà Lạt, không phải ảnh chụp tại Festival năm nay.", "Real photos of Da Lat, not taken at this year's festival.");
+  const featPhotos: LightboxPhoto[] = [
+    { src: f1, alt: tr("Du khách dạo giữa cánh đồng cúc ở làng hoa Thái Phiên", "Visitors walking through marigold fields at Thai Phien flower village") },
+    { src: f2, alt: tr("Sân khấu Mây Lang Thang về đêm", "The May Lang Thang stage at night") },
+    { src: f3, alt: tr("Chợ đêm Đà Lạt lúc lên đèn", "Da Lat night market at dusk") },
+  ].map((x) => ({ ...x, title: x.alt, sub: featNote }));
+  const featLb = useLightbox(featPhotos);
   const toAgenda = () => document.getElementById("dang-dien-ra")?.scrollIntoView({ behavior: "smooth", block: "start" });
 
   return (
@@ -136,10 +147,12 @@ const HomePage: FC = () => {
         <p className="eyebrow">{tr("Sự kiện nổi bật", "Featured")}{FESTIVAL.editionShort ? " · " + FESTIVAL.editionShort : ""}</p>
         <h2 className="h1" id="feat-h">{FESTIVAL.name} <em>{FESTIVAL.start.slice(0, 4)}</em></h2>
         {FESTIVAL.theme && <p className="lead">{FESTIVAL.theme}.</p>}
-        <div className="feat-photos">
-          <img className="feat-a" src={f1} alt={tr("Du khách dạo giữa cánh đồng cúc ở làng hoa Thái Phiên", "Visitors walking through marigold fields at Thai Phien flower village")} />
-          <img className="feat-b" src={f2} alt={tr("Sân khấu Mây Lang Thang về đêm", "The May Lang Thang stage at night")} />
-          <img className="feat-c" src={f3} alt={tr("Chợ đêm Đà Lạt lúc lên đèn", "Da Lat night market at dusk")} loading="lazy" />
+        <div className="feat-photos u061">
+          {featPhotos.map((ph, i) => (
+            <button key={ph.src} className={"u061-th " + FEAT_CLS[i]} {...featLb.thumb(i)}>
+              <img src={ph.src} alt={ph.alt} loading={i === 2 ? "lazy" : undefined} />
+            </button>
+          ))}
           <div className="count">
             <b><CountText text={cd.big} /></b>
             <span>{cd.small}</span>
@@ -223,6 +236,7 @@ const HomePage: FC = () => {
         </footer>
       </section>
       {sheet}
+      {featLb.lightbox}
     </div>
   );
 };

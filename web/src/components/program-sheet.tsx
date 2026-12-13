@@ -10,7 +10,9 @@ import { openDirections, openUrl, shareText } from "../utils/device";
 import { statusOf } from "../utils/time";
 import { catOf } from "./program-card";
 import { bannerUrl, fetchBanners, findBanner } from "../utils/banners";
-import { IconBookmark, IconPin, IconRoute, IconShare } from "./icons";
+import { IconPin, IconRoute, IconShare } from "./icons";
+import { SaveRibbon } from "./save-ribbon";
+import { RsvpCard } from "./rsvp-card";
 import { tr } from "../i18n";
 
 /** Link mở thẳng một chương trình */
@@ -21,7 +23,8 @@ interface Props {
   program: Program | null;
   saved: boolean;
   onClose: () => void;
-  onToggleSave: (p: Program) => void;
+  /** quiet: nút tự có hiệu ứng riêng, không bắn pháo giấy chung */
+  onToggleSave: (p: Program, quiet?: boolean) => void;
   onShared?: (ok: boolean) => void;
 }
 
@@ -92,11 +95,8 @@ export const ProgramSheet: FC<Props> = ({ program, saved, onClose, onToggleSave,
           {p.tentative && !p.note && (
             <p className="ps-note">{tr("Lịch dự kiến, có thể thay đổi. Vui lòng kiểm tra lại trước khi đến.", "Tentative schedule, subject to change. Please check before you go.")}</p>
           )}
+          <SaveRibbon saved={saved} title={p.title} onToggle={() => onToggleSave(p, true)} />
           <div className="ps-actions">
-            <button type="button" className={"btn " + (saved ? "btn-soft" : "btn-ink")} onClick={() => onToggleSave(p)}>
-              <IconBookmark size={20} filled={saved} />
-              {saved ? tr("Đã lưu", "Saved") : tr("Lưu chương trình", "Save")}
-            </button>
             {p.mapQuery && (
               <button type="button" className="btn btn-line" onClick={() => openDirections(p.mapQuery!)}>
                 <IconRoute size={20} />{tr("Chỉ đường", "Directions")}
@@ -130,6 +130,7 @@ export const ProgramSheet: FC<Props> = ({ program, saved, onClose, onToggleSave,
               {showQr ? tr("Ẩn mã QR", "Hide QR") : tr("Mã QR", "QR code")}
             </button>
           </div>
+          <RsvpCard program={p} link={programLink(p.id)} tag={status === "live" ? tr("Đang diễn ra", "Live now") : cat.label} />
           {CONTACT_EMAIL && (
             <a className="ps-report" href={mailto("Báo sai thông tin: " + p.title, "Chương trình: " + p.title + "\nLink: " + programLink(p.id) + "\n\nThông tin sai hoặc thiếu:\n\nNguồn đúng (nếu có):\n")}>{tr("Thông tin chưa đúng? Báo cho DalatEvent", "Something wrong? Tell DalatEvent")}</a>
           )}

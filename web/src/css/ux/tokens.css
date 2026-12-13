@@ -1,5 +1,5 @@
-/* Bảng màu cho các mẫu Lucian UX/UI (.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031): gắn vào màu DalatEvent, chỉ có hiệu lực trong từng mẫu */
-.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031 {
+/* Bảng màu cho các mẫu Lucian UX/UI (.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031, .u012, .u074, .u041, .u336, .u215, .u061, .u308, .u059): gắn vào màu DalatEvent, chỉ có hiệu lực trong từng mẫu */
+.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031, .u012, .u074, .u041, .u336, .u215, .u061, .u308, .u059 {
   --ux-surface: var(--paper);
   --ux-surface-2: var(--cream);
   --ux-surface-3: #e9edf1;
@@ -20,7 +20,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 /* Bản tối của mẫu gốc, chỉ dùng nếu trang có nền tối (html[data-theme="dark"]); bật bằng nút ngày–đêm */
-:root[data-theme="dark"] :is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031) {
+:root[data-theme="dark"] :is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031, .u012, .u074, .u041, .u336, .u215, .u061, .u308, .u059) {
   --ux-surface: #13141c;
   --ux-surface-2: #1a1b25;
   --ux-surface-3: #252632;
@@ -36,13 +36,13 @@
   --ux-shadow: rgba(0, 0, 0, 0.45);
   --ux-shadow-strong: rgba(0, 0, 0, 0.72);
 }
-:is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031), :is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031) *, :is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031) *::before, :is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031) *::after { box-sizing: border-box; }
-:where(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031) :is(button, input, textarea, select) { font: inherit; color: inherit; }
-:where(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031) button { cursor: pointer; }
-:is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031) :focus-visible { outline: 2px solid var(--ux-accent); outline-offset: 3px; }
-:is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031) [hidden] { display: none !important; }
+:is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031, .u012, .u074, .u041, .u336, .u215, .u061, .u308, .u059), :is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031, .u012, .u074, .u041, .u336, .u215, .u061, .u308, .u059) *, :is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031, .u012, .u074, .u041, .u336, .u215, .u061, .u308, .u059) *::before, :is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031, .u012, .u074, .u041, .u336, .u215, .u061, .u308, .u059) *::after { box-sizing: border-box; }
+:where(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031, .u012, .u074, .u041, .u336, .u215, .u061, .u308, .u059) :is(button, input, textarea, select) { font: inherit; color: inherit; }
+:where(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031, .u012, .u074, .u041, .u336, .u215, .u061, .u308, .u059) button { cursor: pointer; }
+:is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031, .u012, .u074, .u041, .u336, .u215, .u061, .u308, .u059) :focus-visible { outline: 2px solid var(--ux-accent); outline-offset: 3px; }
+:is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031, .u012, .u074, .u041, .u336, .u215, .u061, .u308, .u059) [hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
-  :is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031), :is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031) *, :is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031) *::before, :is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031) *::after {
+  :is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031, .u012, .u074, .u041, .u336, .u215, .u061, .u308, .u059), :is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031, .u012, .u074, .u041, .u336, .u215, .u061, .u308, .u059) *, :is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031, .u012, .u074, .u041, .u336, .u215, .u061, .u308, .u059) *::before, :is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031, .u012, .u074, .u041, .u336, .u215, .u061, .u308, .u059) *::after {
     animation-duration: .001ms !important; animation-iteration-count: 1 !important;
     transition-duration: .001ms !important; scroll-behavior: auto !important;
   }

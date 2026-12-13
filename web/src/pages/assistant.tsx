@@ -1,4 +1,5 @@
 import React, { FC, useEffect, useMemo, useState } from "react";
+import { useLocation } from "react-router";
 import { getData, onDataChange } from "../data/store";
 import { AgendaRow, agendaFor } from "../components/agenda";
 import { useProgramSheet } from "../components/use-program-sheet";
@@ -61,6 +62,12 @@ const AssistantPage: FC = () => {
     setAsked(q);
     setSeed(0);
   };
+  // Mở từ nút Trợ lý AI (#/tro-ly?q=...): hỏi luôn câu đó
+  const { search } = useLocation();
+  useEffect(() => {
+    const q = (new URLSearchParams(search).get("q") || "").trim().slice(0, 300);
+    if (q) submit(q);
+  }, [search]);
   const ask = result?.ask;
   const understood = ask
     ? [ask.dateLabel + (ask.dateGiven ? "" : tr(" (bạn chưa nói ngày)", " (no date given)")), ask.people ? ask.people + tr(" người", ask.people === 1 ? " person" : " people") : "", ask.budget !== null ? (ask.budget === 0 ? tr("miễn phí", "free") : tr("ngân sách khoảng ", "budget about ") + ask.budget.toLocaleString("vi-VN") + "đ") : "", ...ask.interests.filter((k) => k !== "free").map((k) => INTEREST_LABEL()[k])].filter(Boolean)

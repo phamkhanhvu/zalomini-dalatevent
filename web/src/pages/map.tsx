@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router";
 import { track } from "../platform/stats";
-import React, { FC, useEffect, useMemo, useState } from "react";
+import React, { FC, useEffect, useMemo, useRef, useState } from "react";
 import { PROGRAMS, Program, VENUES } from "../data/festival";
 import { getData, onDataChange } from "../data/store";
 import { callPhone, openDirections, openUrl } from "../utils/device";
@@ -13,6 +13,7 @@ import { isEn, loc, tr } from "../i18n";
 import { loadSeason, SeasonDoc, SeasonKind } from "../data/season";
 import { distanceKm } from "../utils/geo";
 import { Select } from "../components/lang-select";
+import { MapSheet, SheetItem, useNarrow } from "../components/map-sheet";
 const ME = () => tr("vị trí của bạn", "your location");
 
 type Kind = "festival" | "show";
@@ -191,6 +192,33 @@ const MapPage: FC = () => {
     : "";
   const mapName = spot ? spot.name : current?.name || "";
 
+  // Màn hình hẹp: bảng kéo ba nấc nổi trên bản đồ, liệt kê đúng các địa điểm đang lọc (cùng thứ tự, cùng số với thẻ bên dưới)
+  const narrow = useNarrow();
+  const kindLabel = (p: Place) => (p.kind === "festival" ? tr("Địa điểm Festival", "Festival venue") : tr("Điểm diễn show", "Show venue"));
+  const toItem = (p: Place, km: number | null, n: number): SheetItem => ({
+    id: p.id,
+    n,
+    name: p.name,
+    color: p.color,
+    sub: kindLabel(p) + (p.lines[0] ? " · " + p.lines[0].when : ""),
+    dist: km !== null ? (km < 0.03 ? tr("Tại đây", "Here") : formatKm(km)) : undefined,
+    find: [p.name, ...p.lines.map((l) => l.title)].join(" "),
+  });
+  const sheetItems = narrow ? [...ranked.near.map((r, i) => toItem(r.place, r.km, i + 1)), ...ranked.unknown.map((p, i) => toItem(p, null, ranked.near.length + i + 1))] : [];
+  const pageRef = useRef<HTMLDivElement>(null);
+  /** Chạm một mục trong bảng: làm như nút "Xem trên bản đồ", cuộn khung bản đồ lên đầu vùng cuộn */
+  const pickOnMap = (id: string, halfTop: number) => {
+    setSpot(null);
+    setSelected(id);
+    const frame = pageRef.current?.querySelector<HTMLElement>(".mapframe");
+    const sc = frame?.closest<HTMLElement>(".scroll");
+    if (!frame || !sc || !pageRef.current) return;
+    frame.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    // Khung bản đồ sẽ nằm ngay dưới mép trên vùng cuộn: còn thấy trọn nếu ở trên nấc giữa của bảng
+    const top = sc.getBoundingClientRect().top - pageRef.current.getBoundingClientRect().top;
+    return top + frame.offsetHeight <= halfTop;
+  };
+
   const Card: FC<{ p: Place; km: number | null; n: number }> = ({ p, km, n }) => (
     <article className={"venue" + (current && current.id === p.id ? " is-current" : "")}>
       <div className="venue-head">
@@ -230,7 +258,7 @@ const MapPage: FC = () => {
   );
 
   return (
-    <div className="page page-col">
+    <div className="page page-col" ref={pageRef} style={narrow ? { position: "relative" } : undefined}>
       <header className="top">
         <p className="eyebrow">{places.length}{tr(" điểm đến", " places")}</p>
         <h1 className="h1">{tr("Bản đồ ", "Map ")}<em>{tr("gần tôi", "near me")}</em></h1>
@@ -313,7 +341,16 @@ const MapPage: FC = () => {
         <p className="muted small pad foot">
           {tr("Vị trí của bạn chỉ dùng để tính khoảng cách ngay trên máy, không được lưu hay gửi đi. Tọa độ địa điểm: © OpenStreetMap contributors. Các mục dự kiến có thể thay đổi.", "Your location is only used on this device to measure distance; it is never stored or sent. Venue coordinates: © OpenStreetMap contributors. Tentative items may change.")}
         </p>
+        {narrow && <div className="u336-sp" aria-hidden="true" />}
       </div>
+      {narrow && (
+        <MapSheet
+          title={origin ? tr("Gần ", "Near ") + originLabel : tr("Các điểm đến", "All places")}
+          items={sheetItems}
+          currentId={spot ? "" : current?.id || ""}
+          onPick={pickOnMap}
+        />
+      )}
       {sheet}
     </div>
   );

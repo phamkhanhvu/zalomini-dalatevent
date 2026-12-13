@@ -2,7 +2,7 @@ import React, { FC, useEffect, useState } from "react";
 import { initPush } from "../platform/push";
 import { track } from "../platform/stats";
 import { Route, Routes, useLocation } from "react-router";
-import { Navigation } from "./navigation";
+import { Navigation, useWebTabBar } from "./navigation";
 import HomePage from "../pages/home";
 import ProgramPage from "../pages/program";
 import MapPage from "../pages/map";
@@ -31,16 +31,21 @@ import { AssistantFab } from "./assistant-fab";
 import { DealsPopup } from "./deals-popup";
 import { ThemeToggle } from "./theme-toggle";
 import { TopSearch } from "./top-search";
+import { NotifBell } from "./notif-bell";
 import { Consent } from "./consent";
 import { EventPopup } from "./event-popup";
 import { isEn, setLang, tr } from "../i18n";
 
-/** Nút đổi ngôn ngữ cạnh nút tài khoản: đang tiếng Việt thì ghi EN, đang tiếng Anh thì ghi VI */
-const LangButton: FC = () => (
-  <button type="button" className="lang-top" onClick={() => setLang(isEn() ? "vi" : "en")} aria-label={tr("Switch to English", "Chuyển sang tiếng Việt")} lang={isEn() ? "vi" : "en"}>
+/** Nút đổi ngôn ngữ nhanh: đang tiếng Việt thì ghi EN, đang tiếng Anh thì ghi VI.
+    Trang chủ để góc trái; các trang khác để cạnh chuông, ẩn trên màn hình hẹp (khi đó dùng ô chọn trong bảng tài khoản). */
+const LangButton: FC<{ narrowHide?: boolean }> = ({ narrowHide }) => (
+  <button type="button" className={"lang-top" + (narrowHide ? " lang-top-wide" : "")} onClick={() => setLang(isEn() ? "vi" : "en")} aria-label={tr("Switch to English", "Chuyển sang tiếng Việt")} lang={isEn() ? "vi" : "en"}>
     {isEn() ? "VI" : "EN"}
   </button>
 );
+
+/* Chọn ngôn ngữ: ô chọn Tiếng Việt / English (#031, components/lang-select.tsx) nằm đầu bảng tài khoản (nút góc trên bên phải),
+   thay cho nút VI/EN trước đây ở thanh đầu trang, để thanh đầu trang có chỗ cho chuông thông báo trên màn hình điện thoại. */
 
 const ScrollTop: FC = () => {
   const { pathname } = useLocation();
@@ -76,6 +81,8 @@ export const Layout: FC = () => {
   // Bấm vào thông báo ưu đãi thì mở đúng trang; chỉ có tác dụng trong app cài trên máy
   useEffect(() => initPush(), []);
   const { pathname } = useLocation();
+  // Website trên điện thoại dùng thanh dưới có khía (#041); app iOS và màn hình rộng giữ thanh cũ
+  const webBar = useWebTabBar();
   // Khung nhúng trên website của đối tác: chỉ có danh sách, không có thanh điều hướng
   if (pathname === "/nhung") return <EmbedPage />;
   // Trang quản trị dùng khung riêng (kiểu Soft UI), không có thanh điều hướng của trang khách
@@ -86,7 +93,7 @@ export const Layout: FC = () => {
     </>
   );
   return (
-  <div className="shell">
+  <div className={"shell" + (webBar ? " u041-shell" : "")}>
     <OfflineBar />
     <ScrollTop />
     <div className="shell-main">
@@ -117,13 +124,13 @@ export const Layout: FC = () => {
       </Routes>
       <AssistantFab />
     </div>
-    <Navigation />
-    {/* Trang chủ: logo ở giữa nên nút ngôn ngữ nằm góc trái; các trang khác nằm cạnh nút tài khoản */}
+    <Navigation web={webBar} />
     {pathname === "/" && <div className="top-left"><LangButton /></div>}
     <div className="top-actions">
       <TopSearch />
       <ThemeToggle />
-      {pathname !== "/" && <LangButton />}
+      <NotifBell />
+      {pathname !== "/" && <LangButton narrowHide />}
       <AccountButton />
     </div>
     <AccountSheet />

@@ -1,0 +1,30 @@
+/* Lucian UX/UI element #061 — MIT License, (c) 2026 Seokwoooo */
+/* Xem ảnh lớn từ ảnh nhỏ. Giữ hình, chuyển động và thời lượng của mẫu gốc; khung xem phủ cả màn hình
+   (mẫu gốc nằm trong một thẻ 340×480), ảnh thật giữ đúng tỉ lệ. Ảnh nhỏ do từng trang tự vẽ, chỉ cần là nút có lớp u061-th. */
+.u061 .u061-th{position:relative;display:block;width:100%;overflow:hidden;border:0;padding:0;margin:0;background:none;color:inherit;cursor:zoom-in;transition:transform .35s var(--ux-spring),opacity .2s}
+.u061 .u061-th:hover{transform:scale(.97)}
+.u061 .u061-th.is-flat:hover{transform:none}
+.u061 .u061-th:focus-visible{outline:2px solid var(--ux-accent);outline-offset:2px}
+.u061-lb{position:fixed;inset:0;z-index:10000;isolation:isolate;color:#fff;font-family:inherit}
+.u061-lb .u061-scrim{position:absolute;inset:0;z-index:0;background:#07070C;opacity:0;pointer-events:none;transition:opacity .45s}
+.u061-lb.is-open .u061-scrim{opacity:var(--so,1);pointer-events:auto}
+.u061-lb .u061-view{position:absolute;z-index:1;left:0;top:0;width:100%;height:100%;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.u061-lb .u061-img{position:absolute;inset:0;transform-origin:0 0;transition:transform .45s var(--ux-ease)}
+.u061-lb .u061-img.now{transition:none}
+.u061-lb .u061-frame{position:absolute;overflow:hidden;background:#111}
+.u061-lb .u061-frame img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+.u061-lb .u061-frame.is-contain{background:none}
+.u061-lb .u061-frame.is-contain img{object-fit:contain}
+.u061-lb .u061-ui{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s}
+.u061-lb.is-open.is-ready .u061-ui{opacity:1}
+.u061-lb .u061-x{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));top:calc(14px + env(safe-area-inset-top,0px));width:42px;height:42px;border:0;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.4);color:#fff;pointer-events:auto;transition:transform .3s var(--ux-spring)}
+.u061-lb .u061-x:active{transform:scale(.88)}
+.u061-lb .u061-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.u061-lb .u061-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.u061-lb .u061-cap{position:absolute;left:18px;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;align-items:flex-end;justify-content:space-between;gap:12px;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.u061-lb .u061-cap span{min-width:0}
+.u061-lb .u061-cap b{display:block;font-size:19px;font-weight:800;letter-spacing:-.035em;line-height:1.25}
+.u061-lb .u061-cap small{display:block;font-size:12.5px;font-weight:650;opacity:.85;line-height:1.4;margin-bottom:2px}
+.u061-lb .u061-cap em{flex:none;font-style:normal;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.35)}
+.u061-lb .u061-zoom{position:absolute;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-50%);height:28px;padding:0 10px;border-radius:999px;display:inline-flex;align-items:center;background:rgba(0,0,0,.4);color:#fff;font-size:12px;font-weight:800;opacity:0;transition:opacity .3s}
+.u061-lb.is-zoom .u061-zoom{opacity:1}

@@ -1,0 +1,34 @@
+/* Lucian UX/UI Prompt #041 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#041 */
+/* Thanh điều hướng dưới của website trên điện thoại. Bỏ khung trình diễn 350×170: thanh nằm cuối khung trang, cách mép 10px,
+   chừa vùng an toàn dưới của máy. Màu nút tròn theo màu cam DalatEvent; trạng thái chọn dùng aria-current="page". */
+.u041{--x:34px;--ux-grad:linear-gradient(120deg,#FFB27F,#E8521F 55%,#C2410C);--ux-accent-ink:#fff;--u041-glow:rgba(232,82,31,.55);
+  position:relative;z-index:20;flex:none;padding:0 10px calc(8px + env(safe-area-inset-bottom, 0px));background:transparent}
+:root[data-theme="dark"] .u041{--ux-grad:linear-gradient(120deg,#FFD2B3,#FF9A6B 55%,#F06A35);--ux-accent-ink:#0b0c12;--u041-glow:rgba(255,154,107,.45)}
+.u041-in{position:relative;height:84px}
+.u041-bar{position:relative;width:100%;height:84px;border-radius:28px;background:var(--ux-surface);
+  -webkit-mask:radial-gradient(circle 42px at var(--x) -4px,transparent 96%,#000 100%);mask:radial-gradient(circle 42px at var(--x) -4px,transparent 96%,#000 100%);
+  box-shadow:0 0 0 1px var(--ux-line)}
+.u041-shadow{position:absolute;left:0;right:0;bottom:0;height:84px;border-radius:28px;box-shadow:0 24px 40px -24px var(--ux-shadow-strong);pointer-events:none}
+.u041-bub{position:absolute;left:var(--x);top:calc(100% - 84px - 35px);width:62px;height:62px;margin-left:-31px;border-radius:50%;background:var(--ux-grad);box-shadow:0 14px 26px -12px var(--u041-glow);transition:transform .45s var(--ux-spring),opacity .3s}
+/* Trang không nằm trong thanh (ví dụ Ưu đãi, Địa điểm): không khía, không nút tròn */
+.u041.is-none .u041-bar{-webkit-mask:none;mask:none}
+.u041.is-none .u041-bub{transform:scale(0);opacity:0}
+.u041-tabs{position:absolute;left:0;right:0;bottom:0;height:84px;display:flex;margin:0;padding:0 14px;list-style:none}
+.u041-tabs>li{flex:1;display:flex;min-width:0}
+.u041-tab{position:relative;flex:1;height:100%;border:0;padding:0;background:none;color:var(--ux-ink-3)}
+.u041-tab:hover .u041-ic{color:var(--ux-ink)}
+.u041-tab:focus-visible{outline:2px solid var(--ux-accent);outline-offset:-6px;border-radius:18px}
+.u041-ic{position:absolute;left:50%;top:22px;width:26px;height:26px;margin-left:-13px;transition:transform .55s var(--ux-spring),color .3s}
+.u041-ic svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.u041-lab{position:absolute;left:0;right:0;bottom:12px;font-size:11.5px;font-weight:700;line-height:1.2;color:var(--ux-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .45s var(--ux-spring)}
+.u041-tab[aria-current="page"] .u041-ic{transform:translateY(-39px);color:var(--ux-accent-ink)}
+.u041-tab[aria-current="page"]:hover .u041-ic{color:var(--ux-accent-ink)}
+.u041-tab[aria-current="page"] .u041-ic svg{stroke-width:2.2}
+.u041-tab[aria-current="page"] .u041-lab{opacity:1;transform:none}
+.u041-bd{position:absolute;left:calc(50% + 6px);top:16px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#FF5A6E;color:#fff;font-size:10.5px;font-weight:800;line-height:18px;font-style:normal;box-shadow:0 0 0 2.5px var(--ux-surface);transition:transform .45s var(--ux-spring),opacity .3s}
+.u041-tab[aria-current="page"] .u041-bd{transform:scale(0);opacity:0}
+.u041-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* Nút tròn nhô lên 35px trên thanh: chừa thêm chỗ cuộn cuối trang để nội dung cuối không nằm dưới nút */
+.u041-shell .shell-main > .page.scroll::after{content:"";display:block;flex:none;height:36px}
+/* Nút Trợ lý nổi (assistant-fab / .u215-dock) đọc --tabbar-h để đứng cao hơn nút tròn nhô lên */
+.u041-shell{--tabbar-h:36px}

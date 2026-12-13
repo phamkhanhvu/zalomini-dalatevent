@@ -7,6 +7,7 @@ import hoXuanHuong from "../static/img/bn-that-ho-xuan-huong-l.webp";
 import tltyThuyen from "../static/img/bn-that-tlty-thuyen-l.webp";
 import { tr } from "../i18n";
 import { Petals } from "./petals";
+import { LightboxPhoto, useLightbox } from "./lightbox";
 
 /**
  * Banner đầu trang chủ: ảnh chụp thật Đà Lạt do chủ dự án gửi ngày 11.12.2026 (thay bộ banner ảnh AI cũ).
@@ -26,6 +27,18 @@ export const Banners: FC = () => {
   const box = useRef<HTMLDivElement>(null);
   const [idx, setIdx] = useState(0);
   const hold = useRef(false);
+  // Bấm ảnh để xem lớn; trong lúc xem thì băng chuyền dừng và đi theo ảnh đang xem để khi đóng ảnh thu về đúng chỗ
+  const photos: LightboxPhoto[] = BANNERS.map((b) => ({ src: b.l, srcSet: b.s ? b.s + " 720w, " + b.l + " " + b.w + "w" : undefined, alt: tr(b.altVi, b.altEn), title: tr(b.vi, b.en), sub: tr("Đà Lạt có gì vui?", "What's on in Da Lat?") }));
+  const viewing = useRef(false);
+  const lb = useLightbox(photos, {
+    onOpenChange: (on) => {
+      viewing.current = on;
+    },
+    onIndex: (i) => {
+      const el = box.current;
+      if (el) el.scrollTo({ left: i * el.clientWidth, behavior: "auto" });
+    },
+  });
   const go = (i: number) => {
     const el = box.current;
     if (!el) return;
@@ -40,7 +53,7 @@ export const Banners: FC = () => {
     const t = still
       ? 0
       : window.setInterval(() => {
-          if (hold.current || document.hidden) return;
+          if (hold.current || viewing.current || document.hidden) return;
           const next = (Math.round(el.scrollLeft / Math.max(1, el.clientWidth)) + 1) % BANNERS.length;
           el.scrollTo({ left: next * el.clientWidth, behavior: "smooth" });
         }, 5000);
@@ -52,7 +65,7 @@ export const Banners: FC = () => {
   return (
     <div className="bn" role="region" aria-roledescription={tr("băng chuyền", "carousel")} aria-label={tr("Đà Lạt có gì vui?", "What's on in Da Lat?")}>
       <div
-        className="bn-track"
+        className="bn-track u061"
         ref={box}
         onTouchStart={() => (hold.current = true)}
         onTouchEnd={() => window.setTimeout(() => (hold.current = false), 4000)}
@@ -61,8 +74,10 @@ export const Banners: FC = () => {
       >
         {BANNERS.map((b, i) => (
           <figure className="bn-slide" key={b.l}>
-            <img src={b.l} srcSet={b.s ? b.s + " 720w, " + b.l + " " + b.w + "w" : undefined} sizes={b.s ? "(min-width: 900px) 960px, 100vw" : undefined} alt={tr(b.altVi, b.altEn)} width={1280} height={720} loading={i === 0 ? "eager" : "lazy"} draggable={false} />
-            <figcaption>
+            <button className="u061-th is-flat" {...lb.thumb(i)}>
+              <img src={b.l} srcSet={b.s ? b.s + " 720w, " + b.l + " " + b.w + "w" : undefined} sizes={b.s ? "(min-width: 900px) 960px, 100vw" : undefined} alt={tr(b.altVi, b.altEn)} width={1280} height={720} loading={i === 0 ? "eager" : "lazy"} draggable={false} />
+            </button>
+            <figcaption style={{ pointerEvents: "none" }}>
               <i>{tr("Đà Lạt có gì vui?", "What's on in Da Lat?")}</i>
               <b>{tr(b.vi, b.en)}</b>
             </figcaption>
@@ -75,6 +90,7 @@ export const Banners: FC = () => {
           <button key={b.l} type="button" className={i === idx ? "on" : ""} aria-label={"Banner " + (i + 1) + ": " + tr(b.vi, b.en)} aria-current={i === idx} onClick={() => go(i)} />
         ))}
       </div>
+      {lb.lightbox}
     </div>
   );
 };

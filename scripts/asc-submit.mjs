@@ -118,7 +118,7 @@ const REVIEW_NOTES = `1) SCREEN RECORDING (physical iPhone, latest iOS): ${VIDEO
 It starts at app launch and shows browsing events, the assistant, map, passport, weather, language switch, and account registration, sign-in, sign-out and account deletion. Recorded on 1.0; new features are described in 3).
 
 2) PURPOSE AND AUDIENCE
-DalatEvent is a free events guide for Da Lat, Vietnam, run by Sense Group (a local Da Lat company). Audience: visitors and residents. Event information in Da Lat (Flower Festival 2026, exhibitions, live music) is scattered; DalatEvent gathers it in one daily-updated, source-checked calendar.
+Free events guide for Da Lat, Vietnam, by Sense Group (a local company), for visitors and residents: one daily-updated, source-checked calendar of the Flower Festival, exhibitions and live music.
 
 3) HOW TO USE / ACCESS
 No login is required for any core feature: Home (Today / Tonight / Weekend filters, search), Festival tab, Shows tab, Map tab ("Use my location" is optional), assistant (pink "Assistant" button: type e.g. "Saturday, two people, live music"), Weather & cloud forecast (strip on Home), Da Lat Passport (stamps only work within 300 m of a venue), Dalat Deals (offers from partner venues; browsing is open, using an offer needs sign-in).
@@ -131,31 +131,26 @@ New in 1.0.2–1.0.4:
 - Submit an event (Home → "Hosting an event in Da Lat?") and Partner page (Home → bottom → "Partners"): signed-in users send event or offer proposals. Nothing is published automatically; our team reviews each one in an admin page and can reject it.
 - Notifications (Offers or My plan page → "DalatEvent notifications" switch): OFF by default. First launch shows one in-app invitation ("Yes"/"Not now"); the iOS prompt appears only after "Yes". Topics: new events, shows, partner offers, festival news (traffic, schedule changes). Turning it off unsubscribes and deletes the token (guideline 4.5.4).
 - Share as image: asks for photo-library add permission only when saving.
-- Home banner (labelled "Ad") promotes partners' offers; no ad networks. Anonymous daily usage counts, no identifiers, no tracking.
+- Home banner (labelled "Ad") promotes partners' offers; no ad networks, no tracking.
 - The "3D game" card opens dalatevent.com/game in Safari, outside the app.
 - Terms: Home → bottom → "Terms". No user-to-user messaging, no in-app purchases.
 New in 1.0.5:
-- Find photos of you (Home → "Find photos of you"): after an event the user takes a selfie with the camera or picks one from Photos. Face matching runs entirely on the device (bundled open-source model); the selfie is never uploaded or stored. Only numeric face signatures of the published event photos are kept, to find matches. The camera is used only when the user taps that button.
-- Dark mode (day–night switch), refreshed layout and font; no new data collection.
-- "Content admin" in the account panel is for Sense Group staff to review submissions; other accounts see that they have no access.
-- Anonymous usage counting is now off by default on the website; inside the app nothing is counted.
+- Find photos of you (Home card): the user takes or picks a selfie; face matching runs only on the device, the selfie is never uploaded or stored. Camera is used only on that tap.
+- Dark mode, refreshed layout; no new data collection. No usage counting inside the app.
+- "Content admin" (account panel) is for our staff; other accounts see "no access".
 
 4) EXTERNAL SERVICES
-- Firebase Authentication and Cloud Firestore (Google): optional accounts, plan sync, offers, ratings, submissions.
-- Firebase Cloud Messaging (Google): opt-in offer notifications.
-- Firebase Realtime Database (Google): anonymous daily usage counts.
+- Firebase Auth, Firestore, Cloud Messaging (Google): optional accounts, sync, offers, ratings, submissions, opt-in notifications.
 - Sign in with Apple, Google Sign-In.
-- GitHub (raw.githubusercontent.com): hosts the public event data files (updated daily by our team) and the Top list data and place photos.
-- Open-Meteo (api.open-meteo.com): weather forecast for central Da Lat (no user location sent).
-- Google Maps: embedded maps and directions links.
-- OpenStreetMap: venue coordinates.
+- GitHub (raw.githubusercontent.com): public event and Top list data, place photos.
+- Open-Meteo: weather for central Da Lat (no user location sent). Google Maps, OpenStreetMap: maps, directions, coordinates.
 No AI services, no payment processors.
 
 5) REGIONS
 Same in all regions; content about Da Lat, Vietnam, in Vietnamese and English.
 
 6) REGULATED INDUSTRY / THIRD-PARTY MATERIAL
-Not a regulated industry. Event information is factual schedule data checked against public official sources, linked back. Top list entries are compiled by Sense Group's local content team; the place photos come from the media library that team gathered. Other artwork in the app is Sense Group's own illustration.`;
+Not a regulated industry. Event data is factual, checked against public official sources and linked back. Top list entries and photos come from Sense Group's own content team.`;
 
 /* ---------- Các bước ---------- */
 async function main() {

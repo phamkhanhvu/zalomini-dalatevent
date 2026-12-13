@@ -216,6 +216,8 @@ div.ag-row { text-align: left; }
 /* Hàng nút trên cùng giờ rộng (tìm, sáng/tối, chuông, VI, đăng nhập): trên màn hẹp đẩy dòng nhỏ xuống dưới hàng nút để không bị che */
 .top > .eyebrow:first-child { padding-right: 0; padding-top: 42px; }
 @media (min-width: 900px) { .top > .eyebrow:first-child { padding-right: 0; padding-top: 0; min-height: 0; } }
+/* Trang chủ trên điện thoại: logo nằm dưới hàng nút cố định ở trên cùng, không bị nút tìm và nút sáng/tối che */
+@media (max-width: 899px) { .hero > .brand { padding-top: calc(env(safe-area-inset-top, 0px) + 54px); } }
 @media (min-width: 900px) { .top-actions { top: 16px; right: 24px; } .top-left { top: 16px; left: auto; right: 160px; } }
 
 /* Ngoại tuyến, báo đổi lịch, báo sai thông tin */

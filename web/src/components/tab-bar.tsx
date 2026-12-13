@@ -67,6 +67,11 @@ export const TabBar: FC<{ items: TabBarItem[]; active: string | null; onChange: 
     }
     s.target = center(idx);
     if (!s.raf) s.raf = requestAnimationFrame(step);
+    // Trình duyệt có thể dừng khung hình (tab ẩn, chế độ tiết kiệm pin): sau 1 giây vẫn chưa tới chỗ thì đặt thẳng vào
+    const t = window.setTimeout(() => {
+      if (Math.abs(sim.current.x - sim.current.target) > 0.5) jump();
+    }, 1000);
+    return () => window.clearTimeout(t);
   }, [idx]);
 
   useEffect(() => {

@@ -101,7 +101,7 @@ export const MapSheet: FC<Props> = ({ title, items, currentId, onPick }) => {
     run();
   };
 
-  // Nấc tính theo chiều cao vùng chứa: thu gọn chừa 116px (tiêu đề + ô tìm), một nửa, toàn màn hình cách mép trên 56px
+  // Nấc tính theo chiều cao vùng chứa: thu gọn chừa 116px (+ phần nút tròn nhô lên) (tiêu đề + ô tìm), một nửa, toàn màn hình cách mép trên 56px
   useLayoutEffect(() => {
     const el = root.current;
     if (!el) return;
@@ -110,7 +110,9 @@ export const MapSheet: FC<Props> = ({ title, items, currentId, onPick }) => {
       const H = el.clientHeight;
       if (!H || H === o.H) return;
       o.H = H;
-      o.DET = [Math.max(56, H - 116), Math.round(H * 0.5), 56];
+      // Bảng phủ tới đáy vùng trang; nấc thu gọn chừa thêm phần nút tròn của thanh dưới nhô lên (--tabbar-h) để tiêu đề và ô tìm không bị che
+      const pad = parseFloat(getComputedStyle(el).getPropertyValue("--tabbar-h")) || 0;
+      o.DET = [Math.max(56, H - 116 - pad), Math.round(H * 0.5), 56];
       if (sh.current) sh.current.style.height = H - 56 + "px";
       if (o.raf) cancelAnimationFrame(o.raf);
       o.raf = 0;

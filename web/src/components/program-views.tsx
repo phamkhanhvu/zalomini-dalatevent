@@ -40,7 +40,7 @@ const ProgramRow: FC<{ program: Program; saved: boolean; onOpen: (p: Program) =>
   return (
     <li className={"u308-it" + (status === "ended" ? " is-ended" : "")}>
       <button type="button" className="u308-main" onClick={() => onOpen(program)}>
-        <span className="u308-ph" style={{ background: cat.tint, color: cat.color }} aria-hidden="true"><b>{program.day}</b></span>
+        <span className="u308-ph" style={{ background: cat.tint, color: cat.color }} aria-hidden="true"><b className={/^\d/.test(program.day) ? undefined : "is-word"}>{program.day}</b></span>
         <span className="u308-tx">
           <b>{program.title}</b>
           <span>

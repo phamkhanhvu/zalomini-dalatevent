@@ -20,7 +20,7 @@
 .u041-tab:focus-visible{outline:2px solid var(--ux-accent);outline-offset:-6px;border-radius:18px}
 .u041-ic{position:absolute;left:50%;top:22px;width:26px;height:26px;margin-left:-13px;transition:transform .55s var(--ux-spring),color .3s}
 .u041-ic svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.u041-lab{position:absolute;left:0;right:0;bottom:12px;font-size:11.5px;font-weight:700;line-height:1.2;color:var(--ux-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .45s var(--ux-spring)}
+.u041-lab{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:11.5px;font-weight:700;line-height:1.2;color:var(--ux-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .45s var(--ux-spring)}
 .u041-tab[aria-current="page"] .u041-ic{transform:translateY(-39px);color:var(--ux-accent-ink)}
 .u041-tab[aria-current="page"]:hover .u041-ic{color:var(--ux-accent-ink)}
 .u041-tab[aria-current="page"] .u041-ic svg{stroke-width:2.2}

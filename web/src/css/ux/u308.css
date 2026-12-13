@@ -17,6 +17,7 @@
 .u308-main{flex:1;min-width:0;display:flex;flex-direction:row;align-items:center;gap:12px;padding:8px 0 8px 8px;border:0;background:none;text-align:left;color:var(--ux-ink);min-height:54px}
 .u308-ph{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;transform-origin:0 0}
 .u308-ph b{font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.u308-ph b.is-word{font-size:9px;line-height:1.05;text-align:center;padding:0 2px}
 .u308-tx{display:block;min-width:0;flex:1}
 .u308-tx b{display:block;font-size:14px;font-weight:780;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .u308-tx > span{display:block;font-size:12px;font-weight:650;color:var(--ux-ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

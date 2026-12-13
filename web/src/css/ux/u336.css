@@ -1,7 +1,7 @@
 /* Lucian UX/UI Prompt #336 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#336 */
 /* Bảng kéo ba nấc trên trang Bản đồ (chỉ màn hình hẹp). Giữ hình, lò xo và nấc của mẫu gốc; khung điện thoại và bản đồ giả của mẫu bỏ đi, bản đồ thật nằm phía sau.
-   Nấc thấp nhất luôn nằm trên thanh tab dưới cùng (--tabbar-h). */
-.u336{position:absolute;left:0;right:0;top:0;bottom:var(--tabbar-h,0px);z-index:20;overflow:hidden;overflow:clip;pointer-events:none;--p:0}
+   Bảng phủ tới sát thanh tab dưới; nấc thấp nhất chừa thêm phần nút tròn nhô lên (--tabbar-h) và danh sách có đệm dưới tương ứng. */
+.u336{position:absolute;left:0;right:0;top:0;bottom:0;z-index:20;overflow:hidden;overflow:clip;pointer-events:none;--p:0}
 .u336-dim{position:absolute;inset:0;background:#000;opacity:calc(.4 * var(--p));pointer-events:none}
 .u336-sh{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;border-radius:26px 26px 0 0;background:var(--ux-surface);box-shadow:0 -8px 30px -10px rgba(0,0,0,.35);will-change:transform;pointer-events:auto;transform:translateY(100%)}
 :root[data-theme="dark"] .u336-sh{box-shadow:0 0 0 1px var(--ux-line),0 -8px 30px -10px rgba(0,0,0,.6)}
@@ -17,7 +17,7 @@
 .u336-sr input{flex:1;min-width:0;height:100%;border:0;padding:0;background:none;outline:none;font-size:16px;font-weight:600;color:var(--ux-ink)}
 .u336-sr input::placeholder{color:var(--ux-ink-3);opacity:1}
 .u336-sr:focus-within{box-shadow:0 0 0 2px var(--ux-accent)}
-.u336-ls{flex:1;min-height:0;list-style:none;margin:10px 0 0;padding:0 8px 16px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.u336-ls{flex:1;min-height:0;list-style:none;margin:10px 0 0;padding:0 8px calc(16px + var(--tabbar-h,0px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .u336-it{width:100%;display:flex;align-items:center;gap:12px;padding:9px 10px;border:0;border-radius:14px;background:none;text-align:left;color:var(--ux-ink)}
 .u336-it:hover{background:var(--ux-surface-2)}
 .u336-it[aria-current="true"]{background:var(--ux-accent-soft)}

@@ -4,7 +4,10 @@
  * - Thống kê: đếm số lần ẩn danh (platform/stats.ts). Mặc định tắt; chỉ gửi khi khách bật.
  * - Tiếp thị: Meta Pixel, chỉ có trên trang dalatevent.com/app. Mặc định tắt; chỉ nạp khi khách bật.
  * Chỉ ghi trên máy khách (localStorage "de-consent"), không gửi đi đâu.
+ * Trong app cài trên máy (iOS, Android) không có hộp cookie: đếm ẩn danh luôn bật, như đã ghi ở trang Quyền riêng tư.
  */
+import { IS_NATIVE } from "../utils/device";
+
 export const CONSENT_KEY = "de-consent";
 export const CONSENT_EVENT = "de-consent";
 /** Phát sự kiện này để mở lại hộp cookie (nút ở trang Quyền riêng tư) */
@@ -35,9 +38,11 @@ export function consentChoice(): Consent | null {
 /** Khách đã chọn trong hộp cookie chưa (các hộp khác chờ tới lúc này mới hiện) */
 export const hasConsentChoice = (): boolean => consentChoice() !== null;
 
-/** Có được đếm thống kê ẩn danh không: chỉ khi khách đã bật Thống kê */
+/** Có được đếm thống kê ẩn danh không: trên website chỉ khi khách đã bật Thống kê; trong app luôn đếm */
 export function analyticsAllowed(): boolean {
   if (typeof window === "undefined") return false;
+  // App cài trên máy: chỉ đếm số lần theo ngày và nền tảng, không mã người dùng hay thiết bị, không theo dõi
+  if (IS_NATIVE) return true;
   const c = consentChoice();
   return c ? c.a : false;
 }

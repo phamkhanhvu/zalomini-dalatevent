@@ -136,7 +136,7 @@ New in 1.0.2–1.0.4:
 - Terms: Home → bottom → "Terms". No user-to-user messaging, no in-app purchases.
 New in 1.0.5:
 - Find photos of you (Home card): the user takes or picks a selfie; face matching runs only on the device, the selfie is never uploaded or stored. Camera is used only on that tap.
-- Dark mode, refreshed layout; no new data collection. No usage counting inside the app.
+- Dark mode, refreshed layout; no new data collection. Inside the app only anonymous daily counts per platform (no identifiers, no tracking).
 - "Content admin" (account panel) is for our staff; other accounts see "no access".
 
 4) EXTERNAL SERVICES

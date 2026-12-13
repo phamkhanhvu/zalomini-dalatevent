@@ -2,20 +2,9 @@
   "schema": 1,
   "about": "Các sự kiện khác đang và sắp diễn ra tại Đà Lạt (ngoài chương trình Festival Hoa trong events.json). Mỗi mục có ngày bắt đầu và kết thúc để lọc theo ngày.",
   "timezone": "Asia/Ho_Chi_Minh",
-  "updated_at": "2026-12-13T05:50:00+07:00",
-  "updated_label": "13.12.2026",
+  "updated_at": "2026-12-14T05:50:00+07:00",
+  "updated_label": "14.12.2026",
   "items": [
-    {
-      "title": "Giải chạy địa hình Prenn Trail Summit 2026",
-      "start_date": "2026-12-09",
-      "end_date": "2026-12-13",
-      "venue": "Thác Prenn (Tea Resort Prenn), chân đèo Prenn – Đà Lạt",
-      "when": "09 — 13.12.2026",
-      "desc": "Mùa thứ 4 của giải chạy địa hình do Unique Events & Media tổ chức. Đường chạy đi từ cao nguyên Di Linh lên cao nguyên Lâm Viên và về đích tại thác Prenn.",
-      "title_en": "Prenn Trail Summit 2026 trail race",
-      "venue_en": "Prenn Waterfall (Tea Resort Prenn), foot of Prenn Pass – Da Lat",
-      "desc_en": "Season 4 of the trail running race organised by Unique Events & Media. The course runs from the Di Linh plateau up to the Lam Vien plateau and finishes at Prenn Waterfall."
-    },
     {
       "title": "Giải chạy Cầu Đất Hybrid Run 2026",
       "start_date": "2026-12-26",

@@ -74,6 +74,13 @@ export const Layout: FC = () => {
   const { pathname } = useLocation();
   // Khung nhúng trên website của đối tác: chỉ có danh sách, không có thanh điều hướng
   if (pathname === "/nhung") return <EmbedPage />;
+  // Trang quản trị dùng khung riêng (kiểu Soft UI), không có thanh điều hướng của trang khách
+  if (pathname === "/quan-tri") return (
+    <>
+      <React.Suspense fallback={<p className="muted pad" style={{ paddingTop: 40, textAlign: "center" }}>{tr("Đang tải…", "Loading…")}</p>}><AdminPage /></React.Suspense>
+      <AccountSheet />
+    </>
+  );
   return (
   <div className="shell">
     <OfflineBar />

@@ -1,4 +1,4 @@
-import React, { FC, useEffect, useMemo, useState } from "react";
+import React, { FC, useEffect, useMemo, useRef, useState } from "react";
 // @ts-ignore — luật kiểm tra dùng chung với tác vụ trên GitHub
 import { validate } from "../../../scripts/validate-core.mjs";
 import { useSnackbar } from "../ui";
@@ -8,7 +8,10 @@ import { SubmissionsEditor } from "../components/admin-submissions";
 import { StatsPanel } from "../components/admin-stats";
 import { PartnersEditor } from "../components/admin-partners";
 import { repeatLabel, Submission } from "../utils/submissions";
-import { currentUid, getAccount, isAdmin, loadAccount, onAccount, readCms, writeCms } from "../platform/account";
+import { currentUid, getAccount, isAdmin, loadAccount, onAccount, readCms, signOutAccount, writeCms } from "../platform/account";
+import { AccountChip, ADMIN_TABS, Dock, Icon, Overview, useAdminCounts, useAdminTheme } from "../components/admin-shell";
+import logoImg from "../static/img/dalatevent-logo.png";
+import "../css/admin.css";
 import type { EventRecord, EventsDoc, HappeningDoc, HappeningItem, ShowsDoc } from "../data/store";
 
 const RAW = "https://raw.githubusercontent.com/phamkhanhvu/zalomini-dalatevent/main/data/";
@@ -257,17 +260,7 @@ const FestivalEditor: FC<{ data: Loaded; onSave: (file: FileId, doc: unknown, ch
   );
 };
 
-type TabId = FileId | "deals" | "push" | "inbox" | "stats" | "partners";
-const TABS: { id: TabId; label: string }[] = [
-  { id: "happening", label: "Sự kiện khác" },
-  { id: "shows", label: "Lịch nhạc Sense" },
-  { id: "events", label: "Festival" },
-  { id: "deals", label: "Ưu đãi" },
-  { id: "push", label: "Thông báo" },
-  { id: "inbox", label: "Chờ duyệt" },
-  { id: "partners", label: "Đối tác" },
-  { id: "stats", label: "Thống kê" },
-];
+type TabId = "overview" | FileId | "deals" | "push" | "inbox" | "stats" | "partners";
 
 /** Trang quản trị nội dung: chỉ tài khoản có trong danh sách quản trị dùng được */
 const AdminPage: FC = () => {
@@ -281,7 +274,10 @@ const AdminPage: FC = () => {
   const [admin, setAdmin] = useState<boolean | null>(null);
   const [data, setData] = useState<Loaded | null>(null);
   const [loadErr, setLoadErr] = useState("");
-  const [tab, setTab] = useState<TabId>("happening");
+  const [tab, setTab] = useState<TabId>("overview");
+  const [dark, toggleDark] = useAdminTheme();
+  const contentRef = useRef<HTMLDivElement>(null);
+  const toTop = () => contentRef.current?.scrollTo({ top: 0 });
   const [errors, setErrors] = useState<string[]>([]);
   const [sent, setSent] = useState<Partial<Record<FileId, number>>>({});
   const [busy, setBusy] = useState(false);
@@ -303,6 +299,7 @@ const AdminPage: FC = () => {
     if (r.errors.length) {
       openSnackbar({ text: "Chưa lưu được: còn " + r.errors.length + " lỗi cần sửa", duration: 3000 });
       window.scrollTo(0, 0);
+      toTop();
       return;
     }
     setBusy(true);
@@ -341,32 +338,36 @@ const AdminPage: FC = () => {
     }
   };
 
+  const counts = useAdminCounts(!!admin, round);
+  const goTab = (t: TabId) => { setTab(t); setErrors([]); toTop(); };
+  const root = "sx" + (dark ? " sx-dark" : "");
+
+  /* Chưa vào được: thẻ đăng nhập ở giữa màn hình */
+  const gate = (title: string, text: React.ReactNode, extra?: React.ReactNode) => (
+    <div className={root}>
+      <main className="sx-gate">
+        <div className="sx-gate-card">
+          <span className="sx-gate-logo"><img src={logoImg} alt="DalatEvent" width={104} height={83} /></span>
+          <span className="sx-gate-stripe" aria-hidden="true" />
+          <h2>{title}</h2>
+          {text}
+          {extra}
+          <a className="sx-gate-back" href="#/">Về trang DalatEvent</a>
+        </div>
+      </main>
+    </div>
+  );
+  if (acc.status === "loading" || acc.status === "off") return gate("Quản trị nội dung", <p className="sx-loading">Đang tải…</p>);
+  if (acc.status === "out") return gate("Cần đăng nhập", <p>Trang này dành cho người quản trị nội dung của DalatEvent.</p>, <button type="button" className="btn btn-ink" onClick={openAccount}>Đăng nhập</button>);
+  if (admin === null) return gate("Quản trị nội dung", <p className="sx-loading">Đang kiểm tra quyền…</p>);
+  if (!admin) return gate("Tài khoản chưa có quyền quản trị", <p>Gửi mã dưới đây cho chủ dự án để được cấp quyền:</p>, <p className="adm-uid">{currentUid()}</p>);
+
   let body: React.ReactNode;
-  if (acc.status === "loading" || acc.status === "off") body = <p className="muted pad">Đang tải…</p>;
-  else if (acc.status === "out") body = (
-    <div className="empty">
-      <h2>Cần đăng nhập</h2>
-      <p>Trang này dành cho người quản trị nội dung của DalatEvent.</p>
-      <button type="button" className="btn btn-ink" onClick={openAccount}>Đăng nhập</button>
-    </div>
-  );
-  else if (admin === null) body = <p className="muted pad">Đang kiểm tra quyền…</p>;
-  else if (!admin) body = (
-    <div className="empty">
-      <h2>Tài khoản chưa có quyền quản trị</h2>
-      <p>Gửi mã dưới đây cho chủ dự án để được cấp quyền:</p>
-      <p className="adm-uid">{currentUid()}</p>
-    </div>
-  );
-  else if (loadErr) body = <div className="empty"><p>{loadErr}</p><button type="button" className="btn btn-ink" onClick={() => setRound((n) => n + 1)}>Thử lại</button></div>;
-  else if (!data) body = <p className="muted pad">Đang tải dữ liệu mới nhất…</p>;
+  if (loadErr) body = <div className="empty"><p>{loadErr}</p><button type="button" className="btn btn-ink" onClick={() => setRound((n) => n + 1)}>Thử lại</button></div>;
+  else if (!data) body = <p className="sx-loading">Đang tải dữ liệu mới nhất…</p>;
+  else if (tab === "overview") body = <Overview events={data.events} shows={data.shows} happening={data.happening} counts={counts} onTab={goTab} />;
   else body = (
-    <div className={"pad adm" + (busy ? " is-busy" : "")}>
-      <div className="filters" role="tablist" aria-label="Phần nội dung">
-        {TABS.map((t) => (
-          <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} className={"fb" + (tab === t.id ? " on" : "")} onClick={() => { setTab(t.id); setErrors([]); }}>{t.label}</button>
-        ))}
-      </div>
+    <div className={"adm" + (busy ? " is-busy" : "")}>
       {tab !== "deals" && tab !== "push" && tab !== "inbox" && tab !== "stats" && tab !== "partners" && <StatusLine file={tab} data={data} sentAt={sent[tab]} />}
       {errors.length > 0 && <div className="adm-status is-bad" role="alert"><b>Cần sửa trước khi lưu:</b><ul>{errors.map((e) => <li key={e}>{e}</li>)}</ul></div>}
       {tab === "happening" && <HappeningEditor key={"h" + round} data={data} onSave={onSave} />}
@@ -380,14 +381,29 @@ const AdminPage: FC = () => {
       <button type="button" className="acc-switch" onClick={() => setRound((n) => n + 1)}>Tải lại dữ liệu mới nhất (bỏ thay đổi chưa lưu)</button>
     </div>
   );
+  const cur = ADMIN_TABS.find((t) => t.id === tab) || ADMIN_TABS[0];
 
   return (
-    <div className="scroll page">
-      <header className="top">
-        <p className="eyebrow">Dành cho quản trị viên</p>
-        <h1 className="h1">Quản trị <em>nội dung</em></h1>
-      </header>
-      {body}
+    <div className={root}>
+      <Dock tab={tab} onTab={goTab} counts={counts} dark={dark} onTheme={toggleDark} logo={logoImg} />
+      <main className="sx-main">
+        <header className="sx-top">
+          <div className="sx-title">
+            <span className="sx-title-ico" key={tab}><Icon name={tab} size={24} /></span>
+            <div>
+              <h1>{cur.label}</h1>
+              <p>Quản trị nội dung DalatEvent · {cur.hint}</p>
+            </div>
+          </div>
+          <div className="sx-tools">
+            <button type="button" className="sx-tool" onClick={() => setRound((n) => n + 1)} title="Tải lại dữ liệu mới nhất (bỏ thay đổi chưa lưu)" aria-label="Tải lại dữ liệu mới nhất (bỏ thay đổi chưa lưu)"><Icon name="refresh" size={20} /></button>
+            <AccountChip name={acc.name} email={acc.email} onLogout={() => { signOutAccount(); }} />
+          </div>
+        </header>
+        <div className="sx-content scroll" ref={contentRef}>
+          <div className="sx-pane" key={tab}>{body}</div>
+        </div>
+      </main>
     </div>
   );
 };

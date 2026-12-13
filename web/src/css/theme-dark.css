@@ -69,6 +69,13 @@
 :root[data-theme="dark"] .reel-dots span { background: rgba(255, 255, 255, 0.3); }
 :root[data-theme="dark"] .bn-img { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); }
 
+/* Ô ngày ở trang Show diễn: màu nền nhạt viết trong mã, đổi sang màu đậm trong suốt theo từng điểm diễn */
+:root[data-theme="dark"] .show-date { background: rgba(190, 140, 255, 0.2) !important; color: #e2ccff; }
+:root[data-theme="dark"] .show-date[data-stage="may-lang-thang"] { background: rgba(41, 188, 231, 0.2) !important; color: #8fdcf5; }
+:root[data-theme="dark"] .show-date[data-stage="lululola"] { background: rgba(79, 214, 160, 0.18) !important; color: #8ff0c6; }
+:root[data-theme="dark"] .show-date[data-stage="sense-acoustic"] { background: rgba(255, 138, 92, 0.2) !important; color: #ffb08f; }
+:root[data-theme="dark"] .show-date i { color: var(--ink2); }
+
 /* Ô nhập, chọn */
 :root[data-theme="dark"] input, :root[data-theme="dark"] select, :root[data-theme="dark"] textarea { color-scheme: dark; }
 :root[data-theme="dark"] .adm-field input, :root[data-theme="dark"] .adm-field select, :root[data-theme="dark"] .adm-field textarea { background: var(--paper); color: var(--ink); }

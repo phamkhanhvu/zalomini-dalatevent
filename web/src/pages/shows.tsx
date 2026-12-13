@@ -24,7 +24,7 @@ const Row: FC<{ it: ShowItem; stage: Stage; today: { date: string; weekday: numb
   return (
     <li>
       <button type="button" className={"show-row" + (isToday ? " is-today" : "")} onClick={() => openUrl(it.url)}>
-        <span className="show-date" style={{ background: TINTS[stage.id] || "#EFE2FA" }}>
+        <span className="show-date" data-stage={stage.id} style={{ background: TINTS[stage.id] || "#EFE2FA" }}>
           <b>{weekly ? it.weekday_label : it.date!.slice(8, 10) + "." + it.date!.slice(5, 7)}</b>
           <i>{weekly ? it.time : weekdayOf(it.date!) + " · " + it.time}</i>
         </span>

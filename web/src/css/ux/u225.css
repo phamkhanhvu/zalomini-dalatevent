@@ -38,14 +38,8 @@
 .u225-sv{display:none}
 .u225.is-x .u225-set{display:none}
 .u225.is-x .u225-sv{display:block}
-.u225-fab{position:fixed;left:14px;bottom:calc(90px + env(safe-area-inset-bottom,0px));width:44px;height:44px;border:0;padding:0;border-radius:50%;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 10px 20px -10px var(--ux-shadow-strong);display:grid;place-items:center;cursor:pointer;transform:scale(0);transition:transform .4s cubic-bezier(.3,1.7,.5,1)}
-.u225.is-fab .u225-fab{transform:none}
-.u225-fab svg{width:26px;height:26px}
 .u225 button:focus-visible{outline:2px solid var(--ux-accent);outline-offset:2px}
 @media (min-width:900px){
   .u225-bn{left:24px;right:auto;bottom:24px;width:400px;margin:0}
-  .u225-fab{left:24px;bottom:24px}
 }
-/* Đang mở bảng trượt (chi tiết chương trình…) thì ẩn nút bánh quy cho đỡ vướng */
-body:has(.nx-sheet.is-on) .u225-fab{display:none}
-@media (prefers-reduced-motion: reduce){.u225-bn,.u225.is-done .u225-bn,.u225-ex,.u225-fab,.u225-bt circle.b{transition:none}.u225.is-bite .u225-cr{animation:none}}
+@media (prefers-reduced-motion: reduce){.u225-bn,.u225.is-done .u225-bn,.u225-ex,.u225-bt circle.b{transition:none}.u225.is-bite .u225-cr{animation:none}}

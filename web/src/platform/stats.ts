@@ -54,11 +54,19 @@ export function startStats(): void {
   if (typeof window === "undefined") return;
   document.addEventListener("visibilitychange", () => document.visibilityState === "hidden" && flush());
   window.addEventListener("pagehide", flush);
-  // Tắt thống kê thì bỏ luôn các lượt đang chờ gửi
+  // Tắt thống kê thì bỏ luôn các lượt đang chờ gửi; khách vừa bật thì đếm lượt mở trang này
   onConsent(() => {
     if (!analyticsAllowed()) pending.clear();
+    else countVisit();
   });
-  if (!analyticsAllowed()) return;
+  countVisit();
+}
+
+let counted = false;
+/** Đếm thiết bị hoạt động trong ngày và lượt mở, một lần mỗi lần mở trang, chỉ khi khách đã bật Thống kê */
+function countVisit(): void {
+  if (counted || !analyticsAllowed()) return;
+  counted = true;
   const today = vnDay();
   try {
     if (!localStorage.getItem("de-stat-first")) {

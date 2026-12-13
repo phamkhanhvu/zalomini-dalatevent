@@ -3,15 +3,25 @@ import { useNavigate } from "react-router";
 import { FESTIVAL } from "../data/festival";
 import { CONTACT_EMAIL } from "../utils/contact";
 import { isEn, tr } from "../i18n";
+import { openConsent } from "../platform/consent";
+import { IS_NATIVE } from "../utils/device";
 
 const CONTACT = CONTACT_EMAIL;
-const UPDATED = "05.12.2026";
+const UPDATED = "14.12.2026";
 
 const Contact: FC<{ subject?: string }> = ({ subject }) =>
   CONTACT ? (
     <a href={"mailto:" + CONTACT + (subject ? "?subject=" + encodeURIComponent(subject) : "")}>{CONTACT}</a>
   ) : (
     <span>{tr("qua email trên website sensegroup.vn", "via the email on sensegroup.vn")}</span>
+  );
+
+/** Nút mở lại hộp cookie để đổi lựa chọn Thống kê và Tiếp thị (chỉ trên website) */
+const CookieChoice: FC = () =>
+  IS_NATIVE ? null : (
+    <p>
+      <button type="button" className="btn btn-line" onClick={openConsent}>{tr("Đổi lựa chọn cookie", "Change cookie choices")}</button>
+    </p>
   );
 
 /** Bản tiếng Anh, cùng nội dung với bản tiếng Việt bên dưới */
@@ -26,7 +36,8 @@ const PrivacyEn: FC<{ home: () => void }> = ({ home }) => (
       <p>DalatEvent (dalatevent.com) is run by Sense Group in Da Lat, Vietnam. For any request about personal data, contact <Contact />.</p>
 
       <h2 className="h2">Without signing in</h2>
-      <p>You can use the whole site without an account. The site and app use no advertising cookies or third-party trackers, with one exception: the app download page (dalatevent.com/app) carries a Meta Pixel, described under "Third-party services". DalatEvent only counts, anonymously, how many times pages are opened and buttons are used (such as directions or offers) per day and platform (web, iPhone, Android), with no user ID, device ID or location, to learn which features are useful. Your device only stores the date it was last counted so a day is not counted twice. On the website, the cookie button in the bottom left lets you turn the anonymous counting (Analytics) and the Meta Pixel on the app page (Marketing) on or off at any time; your choice is kept only on your device.</p>
+      <p>You can use the whole site without an account. The site and app use no advertising cookies or third-party trackers, with one exception: the app download page (dalatevent.com/app) carries a Meta Pixel, described under "Third-party services". DalatEvent only counts, anonymously, how many times pages are opened and buttons are used (such as directions or offers) per day and platform (web, iPhone, Android), with no user ID, device ID or location, to learn which features are useful. Your device only stores the date it was last counted so a day is not counted twice. On the website, the anonymous counting (Analytics) and the Meta Pixel on the app page (Marketing) are both off until you turn them on in the cookie box. You can change your choice at any time with the button below; your choice is kept only on your device.</p>
+      <CookieChoice />
       <ul>
         <li><b>Your plan</b> is stored in your browser on your device. Clearing browser data removes it.</li>
         <li><b>Plan share links</b> contain the list of items you saved. Anyone with the link can see that list; DalatEvent does not store these links.</li>
@@ -92,7 +103,8 @@ const PrivacyPage: FC = () => {
         <p>DalatEvent (dalatevent.com) do Sense Group (Đà Lạt) vận hành. Mọi yêu cầu về dữ liệu cá nhân xin liên hệ <Contact />.</p>
 
         <h2 className="h2">Khi bạn không đăng nhập</h2>
-        <p>Bạn dùng được toàn bộ website mà không cần tài khoản. Website và app không dùng cookie quảng cáo hay mã theo dõi của bên thứ ba, trừ một ngoại lệ: trang giới thiệu tải app (dalatevent.com/app) có gắn Meta Pixel, nêu ở mục "Dịch vụ của bên khác". DalatEvent chỉ đếm ẩn danh số lần mở trang và bấm các nút (ví dụ chỉ đường, lấy ưu đãi) theo ngày và nền tảng (web, iPhone, Android), không kèm mã người dùng, mã thiết bị hay vị trí, để biết tính năng nào hữu ích. Máy bạn chỉ ghi ngày đã được đếm để không đếm trùng trong một ngày. Trên website, nút hình bánh quy ở góc trái dưới cho phép bạn bật hoặc tắt phần đếm ẩn danh (Thống kê) và Meta Pixel ở trang tải app (Tiếp thị) bất cứ lúc nào; lựa chọn chỉ lưu trên máy bạn.</p>
+        <p>Bạn dùng được toàn bộ website mà không cần tài khoản. Website và app không dùng cookie quảng cáo hay mã theo dõi của bên thứ ba, trừ một ngoại lệ: trang giới thiệu tải app (dalatevent.com/app) có gắn Meta Pixel, nêu ở mục "Dịch vụ của bên khác". DalatEvent chỉ đếm ẩn danh số lần mở trang và bấm các nút (ví dụ chỉ đường, lấy ưu đãi) theo ngày và nền tảng (web, iPhone, Android), không kèm mã người dùng, mã thiết bị hay vị trí, để biết tính năng nào hữu ích. Máy bạn chỉ ghi ngày đã được đếm để không đếm trùng trong một ngày. Trên website, phần đếm ẩn danh (Thống kê) và Meta Pixel ở trang tải app (Tiếp thị) đều tắt cho tới khi bạn tự bật trong hộp cookie. Bạn đổi lựa chọn bất cứ lúc nào bằng nút bên dưới; lựa chọn chỉ lưu trên máy bạn.</p>
+        <CookieChoice />
         <ul>
           <li><b>Lịch trình</b> bạn lưu nằm trong bộ nhớ trình duyệt trên máy bạn. Xóa dữ liệu trình duyệt là mất.</li>
           <li><b>Link chia sẻ lịch trình</b> chứa sẵn danh sách mục bạn đã lưu. Ai có link đều xem được danh sách đó; DalatEvent không lưu link này.</li>

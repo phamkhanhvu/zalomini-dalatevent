@@ -1,7 +1,7 @@
 // Lucian UX/UI Prompt #225 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#225
 import React, { FC, useEffect, useId, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
-import { consentChoice, saveConsent, setConsentBannerUp } from "../platform/consent";
+import { CONSENT_OPEN_EVENT, consentChoice, saveConsent, setConsentBannerUp } from "../platform/consent";
 import { IS_NATIVE } from "../utils/device";
 import { tr } from "../i18n";
 import "../css/ux/tokens.css";
@@ -39,7 +39,8 @@ const Cookie: FC<{ id: string; bite: boolean; hidden?: boolean }> = ({ id, bite,
 /**
  * Hộp cookie: chỉ liệt kê những gì DalatEvent thật sự lưu và gửi.
  * Cần thiết (luôn bật), Thống kê (đếm ẩn danh, platform/stats.ts), Tiếp thị (Meta Pixel trên trang /app).
- * Chưa chọn thì mọi thứ chạy như chính sách quyền riêng tư hiện có; tắt công tắc rồi lưu là ngừng thật.
+ * Thống kê và Tiếp thị tắt sẵn: chỉ chạy khi khách tự bật hoặc bấm Đồng ý tất cả.
+ * Mở lại hộp từ trang Quyền riêng tư (sự kiện CONSENT_OPEN_EVENT), không còn nút tròn ở góc màn hình.
  * Chỉ có trên website; trong app cài trên máy không có cookie, không có Pixel nên không hiện.
  */
 export const Consent: FC = () => {
@@ -47,10 +48,9 @@ export const Consent: FC = () => {
   const navigate = useNavigate();
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const first = useRef(consentChoice());
-  const [cls, setCls] = useState<{ on: boolean; x: boolean; bite: boolean; done: boolean; fab: boolean }>({ on: false, x: false, bite: false, done: false, fab: !!first.current });
-  const [on, setOn] = useState<[boolean, boolean, boolean]>([true, first.current ? first.current.a : true, first.current ? first.current.m : true]);
+  const [cls, setCls] = useState<{ on: boolean; x: boolean; bite: boolean; done: boolean }>({ on: false, x: false, bite: false, done: false });
+  const [on, setOn] = useState<[boolean, boolean, boolean]>([true, first.current ? first.current.a : false, first.current ? first.current.m : false]);
   const sw = useRef<(HTMLButtonElement | null)[]>([]);
-  const fab = useRef<HTMLButtonElement>(null);
   const timers = useRef<number[]>([]);
   const later = (fn: () => void, ms: number) => timers.current.push(window.setTimeout(fn, ms));
   useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
@@ -61,6 +61,19 @@ export const Consent: FC = () => {
     later(() => setCls((c) => ({ ...c, on: true })), reduced() ? 0 : 600);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  // Trang Quyền riêng tư gọi mở lại hộp để đổi lựa chọn
+  useEffect(() => {
+    if (IS_NATIVE) return;
+    const open = () => {
+      const c = consentChoice();
+      setOn([true, c ? c.a : false, c ? c.m : false]);
+      setCls({ on: true, x: true, bite: false, done: false });
+      later(() => sw.current[1]?.focus({ preventScroll: true }), 300);
+    };
+    window.addEventListener(CONSENT_OPEN_EVENT, open);
+    return () => window.removeEventListener(CONSENT_OPEN_EVENT, open);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   if (IS_NATIVE || SKIP.includes(pathname)) return null;
 
   const done = (a: boolean, m: boolean) => {
@@ -68,10 +81,7 @@ export const Consent: FC = () => {
     setCls((c) => ({ ...c, bite: false }));
     requestAnimationFrame(() => setCls((c) => ({ ...c, bite: true, done: true })));
     later(() => {
-      setCls({ on: false, x: false, bite: true, done: false, fab: true });
-      requestAnimationFrame(() => {
-        fab.current?.focus({ preventScroll: true });
-      });
+      setCls({ on: false, x: false, bite: true, done: false });
     }, reduced() ? 0 : 1050);
   };
   const rows: [string, string, boolean][] = [
@@ -79,7 +89,7 @@ export const Consent: FC = () => {
     [tr("Thống kê", "Analytics"), tr("Đếm ẩn danh số lần mở trang, bấm nút; không mã người dùng, không vị trí", "Anonymous counts of page opens and taps; no user ID, no location"), false],
     [tr("Tiếp thị", "Marketing"), tr("Meta Pixel, chỉ ở trang tải app dalatevent.com/app", "Meta Pixel, only on the app page dalatevent.com/app"), false],
   ];
-  const k = ["u225", cls.on && "is-on", cls.x && "is-x", cls.bite && "is-bite", cls.done && "is-done", cls.fab && "is-fab"].filter(Boolean).join(" ");
+  const k = ["u225", cls.on && "is-on", cls.x && "is-x", cls.bite && "is-bite", cls.done && "is-done"].filter(Boolean).join(" ");
   const showBanner = cls.on || cls.done;
   return (
     <div className={k}>
@@ -129,22 +139,6 @@ export const Consent: FC = () => {
           <button type="button" className="u225-all" tabIndex={showBanner ? 0 : -1} onClick={() => { setOn([true, true, true]); done(true, true); }}>{tr("Đồng ý tất cả", "Accept all")}</button>
         </div>
       </div>
-      <button
-        type="button"
-        className="u225-fab"
-        ref={fab}
-        aria-label={tr("Mở lại lựa chọn cookie", "Reopen cookie settings")}
-        tabIndex={cls.fab ? 0 : -1}
-        aria-hidden={cls.fab ? undefined : "true"}
-        onClick={() => {
-          const c = consentChoice();
-          if (c) setOn([true, c.a, c.m]);
-          setCls({ on: true, x: true, bite: false, done: false, fab: false });
-          later(() => sw.current[1]?.focus({ preventScroll: true }), 300);
-        }}
-      >
-        <Cookie id={uid + "b"} bite={false} hidden />
-      </button>
     </div>
   );
 };

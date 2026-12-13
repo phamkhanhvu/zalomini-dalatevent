@@ -1,12 +1,17 @@
 /**
- * Lựa chọn về lưu trữ trên trình duyệt của khách (hộp cookie ở góc trái dưới).
+ * Lựa chọn về lưu trữ trên trình duyệt của khách (hộp cookie hiện lần đầu, mở lại ở trang Quyền riêng tư).
  * - Cần thiết: luôn bật (đăng nhập, ngôn ngữ, lịch trình đã lưu, ưu đãi đã xem).
- * - Thống kê: đếm số lần ẩn danh (platform/stats.ts). Mặc định bật như chính sách quyền riêng tư hiện có; tắt là ngừng gửi.
- * - Tiếp thị: Meta Pixel, chỉ có trên trang dalatevent.com/app. Tắt thì trang đó không nạp Pixel.
+ * - Thống kê: đếm số lần ẩn danh (platform/stats.ts). Mặc định tắt; chỉ gửi khi khách bật.
+ * - Tiếp thị: Meta Pixel, chỉ có trên trang dalatevent.com/app. Mặc định tắt; chỉ nạp khi khách bật.
  * Chỉ ghi trên máy khách (localStorage "de-consent"), không gửi đi đâu.
  */
 export const CONSENT_KEY = "de-consent";
 export const CONSENT_EVENT = "de-consent";
+/** Phát sự kiện này để mở lại hộp cookie (nút ở trang Quyền riêng tư) */
+export const CONSENT_OPEN_EVENT = "de-consent-open";
+export const openConsent = (): void => {
+  if (typeof window !== "undefined") window.dispatchEvent(new Event(CONSENT_OPEN_EVENT));
+};
 export interface Consent {
   /** Thống kê ẩn danh */
   a: boolean;
@@ -30,11 +35,11 @@ export function consentChoice(): Consent | null {
 /** Khách đã chọn trong hộp cookie chưa (các hộp khác chờ tới lúc này mới hiện) */
 export const hasConsentChoice = (): boolean => consentChoice() !== null;
 
-/** Có được đếm thống kê ẩn danh không: chưa chọn thì vẫn đếm như chính sách hiện có, chọn tắt thì thôi */
+/** Có được đếm thống kê ẩn danh không: chỉ khi khách đã bật Thống kê */
 export function analyticsAllowed(): boolean {
   if (typeof window === "undefined") return false;
   const c = consentChoice();
-  return c ? c.a : true;
+  return c ? c.a : false;
 }
 
 export function saveConsent(a: boolean, m: boolean): void {

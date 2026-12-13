@@ -1,5 +1,5 @@
 // Lucian UX/UI element #041 — MIT License, (c) 2026 Seokwoooo
-import React, { FC, KeyboardEvent, ReactNode, useEffect, useLayoutEffect, useRef } from "react";
+import React, { FC, KeyboardEvent, ReactNode, startTransition, useEffect, useLayoutEffect, useRef, useState } from "react";
 import "../css/ux/tokens.css";
 import "../css/ux/u041.css";
 import { reduceMotion } from "../utils/motion";
@@ -23,6 +23,12 @@ export const TabBar: FC<{ items: TabBarItem[]; active: string | null; onChange: 
   const btns = useRef<(HTMLButtonElement | null)[]>([]);
   const sim = useRef({ x: 0, v: 0, target: 0, raf: 0, ready: false, prev: -1 });
   const idx = items.findIndex((t) => t.key === active);
+  // Như mẫu gốc: bấm là chọn ngay (khía trượt, biểu tượng nhấc lên), không chờ trang mới tải xong.
+  // Khi đường dẫn đổi (bấm, nút Quay lại, liên kết khác) thì theo đường dẫn.
+  const [sel, setSel] = useState(idx);
+  const selRef = useRef(sel);
+  selRef.current = sel;
+  useLayoutEffect(() => setSel(idx), [idx]);
 
   const setX = (x: number) => root.current?.style.setProperty("--x", x.toFixed(2) + "px");
   const center = (i: number) => {
@@ -46,11 +52,12 @@ export const TabBar: FC<{ items: TabBarItem[]; active: string | null; onChange: 
   };
   const jump = () => {
     const s = sim.current;
-    if (idx < 0) return;
+    const i = selRef.current;
+    if (i < 0) return;
     cancelAnimationFrame(s.raf);
     s.raf = 0;
     s.v = 0;
-    s.x = s.target = center(idx);
+    s.x = s.target = center(i);
     setX(s.x);
   };
 
@@ -58,48 +65,49 @@ export const TabBar: FC<{ items: TabBarItem[]; active: string | null; onChange: 
   useLayoutEffect(() => {
     const s = sim.current;
     const was = s.prev;
-    s.prev = idx;
-    if (idx < 0) return;
+    s.prev = sel;
+    if (sel < 0) return;
     if (!s.ready || was < 0 || reduceMotion()) {
       s.ready = true;
       jump();
       return;
     }
-    s.target = center(idx);
+    s.target = center(sel);
     if (!s.raf) s.raf = requestAnimationFrame(step);
-    // Trình duyệt có thể dừng khung hình (tab ẩn, chế độ tiết kiệm pin): sau 1 giây vẫn chưa tới chỗ thì đặt thẳng vào
-    const t = window.setTimeout(() => {
-      if (Math.abs(sim.current.x - sim.current.target) > 0.5) jump();
-    }, 1000);
-    return () => window.clearTimeout(t);
-  }, [idx]);
+  }, [sel]);
 
+  // Đổi khổ màn hình: đặt khía thẳng vào chỗ. Chỉ dừng khung hình khi thanh bị gỡ khỏi trang.
   useEffect(() => {
     const onResize = () => jump();
     window.addEventListener("resize", onResize);
     return () => {
       window.removeEventListener("resize", onResize);
       cancelAnimationFrame(sim.current.raf);
+      sim.current.raf = 0;
     };
-  }, [idx]);
+  }, []);
 
   // Đổi ngôn ngữ làm đổi tên mục nhưng không đổi bề rộng ô; vẫn đặt lại cho chắc khi danh sách đổi
   useLayoutEffect(() => {
     if (sim.current.ready && !sim.current.raf) jump();
   }, [items.length]);
 
+  const select = (i: number, focus = false) => {
+    if (focus) btns.current[i]?.focus();
+    setSel(i);
+    // Trang mới dựng sau, nhường khung hình cho hiệu ứng lò xo
+    if (i !== idx) startTransition(() => onChange(items[i].key));
+  };
   const onKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
     const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
     if (!d) return;
     e.preventDefault();
-    const n = (i + d + items.length) % items.length;
-    btns.current[n]?.focus();
-    onChange(items[n].key);
+    select((i + d + items.length) % items.length, true);
   };
-  const focusIdx = idx >= 0 ? idx : 0;
+  const focusIdx = sel >= 0 ? sel : 0;
 
   return (
-    <nav ref={root} className={"u041" + (idx < 0 ? " is-none" : "")} aria-label={label}>
+    <nav ref={root} className={"u041" + (sel < 0 ? " is-none" : "")} aria-label={label}>
       <div className="u041-in">
         <span className="u041-shadow" aria-hidden="true" />
         <div className="u041-bar" aria-hidden="true" />
@@ -111,9 +119,9 @@ export const TabBar: FC<{ items: TabBarItem[]; active: string | null; onChange: 
                 ref={(el) => (btns.current[i] = el)}
                 className="u041-tab"
                 type="button"
-                aria-current={i === idx ? "page" : undefined}
+                aria-current={i === sel ? "page" : undefined}
                 tabIndex={i === focusIdx ? 0 : -1}
-                onClick={() => onChange(t.key)}
+                onClick={() => select(i)}
                 onKeyDown={(e) => onKey(e, i)}
               >
                 <span className="u041-ic" aria-hidden="true">{t.icon}</span>

@@ -1,4 +1,4 @@
-import React, { FC, useEffect, useMemo, useState } from "react";
+import React, { FC, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { onDataChange } from "../data/store";
 import { CATEGORIES, CatId, FESTIVAL, PROGRAMS, STATS_2024 } from "../data/festival";
@@ -13,6 +13,7 @@ import m7 from "../static/img/that-cam-trai.jpg";
 import m8 from "../static/img/that-hoang-hon-doi-co.jpg";
 import m9 from "../static/img/that-quang-truong.jpg";
 import { ProgramCard } from "../components/program-card";
+import { Pager } from "../components/pager";
 import { useProgramSheet } from "../components/use-program-sheet";
 import { tr } from "../i18n";
 
@@ -29,6 +30,9 @@ const GALLERY = [
   { src: m8, alt: "Hoàng hôn trên đồi Thiên Phúc Đức|Sunset at Thien Phuc Duc hill" },
   { src: m9, alt: "Quảng trường Lâm Viên bên hồ Xuân Hương|Lam Vien Square by Xuan Huong Lake" },
 ];
+
+/** Số chương trình mỗi trang (3 hàng trên màn hình rộng 2 cột) */
+const PER = 6;
 
 /** Chương trình do Hiệp hội Hoa Đà Lạt tổ chức (mã bắt đầu bằng "hh-" trong data/events.json) */
 const isAssoc = (id: string) => id.startsWith("hh-");
@@ -53,6 +57,15 @@ const ProgramPage: FC = () => {
       ),
     [cat, tick]
   );
+  const [page, setPage] = useState(1);
+  useEffect(() => setPage(1), [cat]);
+  const pages = Math.max(1, Math.ceil(list.length / PER));
+  const cur = Math.min(page, pages);
+  const listTop = useRef<HTMLDivElement>(null);
+  const toPage = (n: number) => {
+    setPage(n);
+    listTop.current?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
 
   return (
     <div className="page page-col">
@@ -76,11 +89,12 @@ const ProgramPage: FC = () => {
         </div>
       </header>
       <div className="scroll grow">
-        <div className="list pad">
-          {list.map((p) => (
+        <div className="list pad" ref={listTop}>
+          {list.slice((cur - 1) * PER, cur * PER).map((p) => (
             <ProgramCard key={p.id} program={p} saved={saved.has(p.id)} onOpen={openProgram} onToggleSave={toggleSave} />
           ))}
         </div>
+        <Pager page={cur} total={pages} onPage={toPage} />
         <p className="muted small pad foot">
           {tr("Theo cổng thông tin chính thức festivaldalat.lamdongtructuyen.vn và chương trình của Hiệp hội Hoa Đà Lạt. Lịch có thể thay đổi.", "Per the official portal festivaldalat.lamdongtructuyen.vn and the Dalat Flower Association's programme. Schedule may change.")}
         </p>

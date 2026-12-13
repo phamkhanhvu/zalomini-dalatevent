@@ -1,0 +1,49 @@
+/* Bảng màu cho các mẫu Lucian UX/UI (.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031): gắn vào màu DalatEvent, chỉ có hiệu lực trong từng mẫu */
+.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031 {
+  --ux-surface: var(--paper);
+  --ux-surface-2: var(--cream);
+  --ux-surface-3: #e9edf1;
+  --ux-ink: var(--ink);
+  --ux-ink-2: var(--ink2);
+  --ux-ink-3: #7b8594;
+  --ux-line: var(--line);
+  --ux-line-2: rgba(15, 30, 51, 0.17);
+  --ux-accent: var(--magenta);
+  --ux-accent-soft: rgba(232, 82, 31, 0.14);
+  --ux-mint: var(--green);
+  --ux-danger: #b42318;
+  --ux-shadow: rgba(31, 38, 80, 0.14);
+  --ux-shadow-strong: rgba(31, 38, 80, 0.3);
+  --ux-ease: cubic-bezier(.2, .8, .2, 1);
+  --ux-spring: cubic-bezier(.34, 1.45, .64, 1);
+  color: var(--ux-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+/* Bản tối của mẫu gốc, chỉ dùng nếu trang có nền tối (html[data-theme="dark"]); bật bằng nút ngày–đêm */
+:root[data-theme="dark"] :is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031) {
+  --ux-surface: #13141c;
+  --ux-surface-2: #1a1b25;
+  --ux-surface-3: #252632;
+  --ux-ink: #f4f0e8;
+  --ux-ink-2: rgba(244, 240, 232, 0.68);
+  --ux-ink-3: rgba(244, 240, 232, 0.42);
+  --ux-line: rgba(255, 255, 255, 0.08);
+  --ux-line-2: rgba(255, 255, 255, 0.16);
+  --ux-accent: #ff9a6b;
+  --ux-accent-soft: rgba(255, 154, 107, 0.15);
+  --ux-mint: #7ee8c0;
+  --ux-danger: #ff7d8c;
+  --ux-shadow: rgba(0, 0, 0, 0.45);
+  --ux-shadow-strong: rgba(0, 0, 0, 0.72);
+}
+:is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031), :is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031) *, :is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031) *::before, :is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031) *::after { box-sizing: border-box; }
+:where(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031) :is(button, input, textarea, select) { font: inherit; color: inherit; }
+:where(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031) button { cursor: pointer; }
+:is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031) :focus-visible { outline: 2px solid var(--ux-accent); outline-offset: 3px; }
+:is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031) [hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  :is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031), :is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031) *, :is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031) *::before, :is(.u445, .u428, .u449, .u225, .u211, .u447, .u027, .u039, .u043, .u062, .u066, .u311, .u274, .u207, .u016, .u298, .u031) *::after {
+    animation-duration: .001ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important; scroll-behavior: auto !important;
+  }
+}

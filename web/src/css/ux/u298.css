@@ -1,0 +1,32 @@
+/* Lucian UX/UI Prompt #298 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#298 */
+/* Vé xé dưới mỗi ưu đãi ở trang Dalat Deals. Giữ hình, chuyển động và thời lượng của mẫu gốc; màu hồng của mẫu đổi sang cam DalatEvent; khung co theo bề ngang (tối đa 360px) */
+.u298{position:relative;width:100%;max-width:360px;height:236px;margin:8px auto 0;border-radius:30px;overflow:hidden;background:radial-gradient(90% 70% at 50% 0%,color-mix(in srgb,#F15A25 12%,transparent),transparent 70%),var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 30px 60px -36px var(--ux-shadow-strong);color:var(--ux-ink)}
+.u298-tm{position:absolute;left:0;right:0;top:20px;text-align:center;font-size:11px;font-weight:750;color:var(--ux-ink-3)}
+.u298-tm b{margin-left:5px;padding:3px 7px;border-radius:7px;background:var(--ux-ink);color:var(--ux-surface);font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.u298-tk{position:absolute;left:18px;right:18px;top:50px;height:132px;display:flex;filter:drop-shadow(0 16px 22px rgba(241,90,37,.22))}
+.u298.no-tm .u298-tk{top:30px}
+.u298-mn{position:relative;flex:1;min-width:0;padding:18px 18px;border-radius:18px 0 0 18px;background:linear-gradient(135deg,#F7901E,#E8521F);color:#fff;-webkit-mask:radial-gradient(circle 10px at 100% 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 10px at 100% 100%,transparent 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 10px at 100% 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 10px at 100% 100%,transparent 98%,#000) bottom/100% 51% no-repeat}
+.u298-mn small{display:block;font-size:10px;font-weight:800;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u298-mn b{display:flex;align-items:baseline;gap:4px;margin-top:4px;font-size:44px;line-height:1;font-weight:900;letter-spacing:-.04em}
+.u298-mn b em{font-style:normal;font-size:16px;letter-spacing:0}
+.u298-mn b.is-word{font-size:30px}
+.u298-mn p{margin:10px 0 0;font-size:10px;font-weight:700;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u298-cd{position:absolute;inset:0;padding:18px;display:flex;flex-direction:column;justify-content:center;background:inherit;opacity:0;transform:scale(.96);transition:opacity .3s .25s,transform .4s cubic-bezier(.3,1.5,.5,1) .25s;pointer-events:none}
+.u298.is-got .u298-cd{opacity:1;transform:none;pointer-events:auto}
+.u298-cd small{font-size:10px;font-weight:800;opacity:.85}
+.u298-cr{display:flex;align-items:center;gap:8px;margin-top:8px;padding:6px 6px 6px 12px;border-radius:12px;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);border:1.5px dashed transparent}
+.u298-cr code{flex:1;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:17px;font-weight:800;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u298-cp{flex:none;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border:0;border-radius:9px;background:#fff;color:#E8521F;font:inherit;font-size:11px;font-weight:850;cursor:pointer}
+.u298-cp svg{width:12px;height:12px}
+.u298-cp:focus-visible,.u298-gt:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.u298-st{position:relative;flex:none;width:84px;border-left:2px dashed rgba(255,255,255,.7);border-radius:0 18px 18px 0;background:linear-gradient(135deg,#F15A25,#C2410C);transform-origin:0 100%;transition:transform .6s cubic-bezier(.5,0,.6,1),opacity .4s .3s;-webkit-mask:radial-gradient(circle 10px at 0 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 10px at 0 100%,transparent 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 10px at 0 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 10px at 0 100%,transparent 98%,#000) bottom/100% 51% no-repeat}
+.u298.is-got .u298-st{transform:translate(18px,120px) rotate(28deg);opacity:0;pointer-events:none}
+.u298-gt{position:absolute;inset:0;border:0;background:none;color:#fff;font:inherit;font-size:14px;font-weight:900;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;writing-mode:horizontal-tb;text-align:center;line-height:1.15}
+.u298-gt svg{width:20px;height:20px;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.u298-gt:hover svg{transform:translateY(3px)}
+.u298-nt{position:absolute;left:18px;right:18px;bottom:12px;display:flex;align-items:center;gap:8px;padding:11px 14px;border-radius:14px;background:var(--ux-ink);color:var(--ux-surface);font-size:11px;font-weight:750;transform:translateY(90px);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.u298-nt.is-on{transform:none}
+.u298-nt i{flex:none;width:18px;height:18px;border-radius:50%;background:#10B981;display:grid;place-items:center}
+.u298-nt i::after{content:"";width:4px;height:7px;margin-top:-2px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.u298-nt span{min-width:0}
+@media (prefers-reduced-motion: reduce){.u298-st,.u298-cd,.u298-nt{transition:opacity .2s}.u298.is-got .u298-st{transform:none}}

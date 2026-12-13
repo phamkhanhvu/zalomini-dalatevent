@@ -12,6 +12,8 @@ import { vnDayMonth, vnTime } from "../utils/agenda";
 import { Deal, dealState, remaining, visibleDeals } from "../utils/deals";
 import { openDirections, openUrl } from "../utils/device";
 import { DealsPushToggle } from "../components/deals-push";
+import { CouponCheck, couponDeal } from "../components/coupon-check";
+import { TearCoupon } from "../components/tear-coupon";
 import { tr } from "../i18n";
 import { celebrate } from "../utils/motion";
 
@@ -157,12 +159,21 @@ const DealsPage: FC = () => {
                     {d.summary && <span className="deal-sum">{d.summary}</span>}
                     <span className="deal-meta">{span(d)}{tr(" · còn ", " · ")}{remaining(d)}/{d.limit}{tr(" lượt", " left")}</span>
                   </button>
+                  {/* Vé xé chỉ cho ưu đãi đang áp dụng; ô kiểm tra mã (#445) nằm ở mục riêng bên dưới nên không trùng trên thẻ */}
+                  {s === "active" && <TearCoupon deal={d} onOpen={show} />}
                 </li>
               );
             })}
           </ul>
         )}
       </section>
+      {deals && couponDeal(list) && (
+        <section className="sec">
+          <h2 className="h2">{tr("Kiểm tra mã ưu đãi", "Check an offer code")}</h2>
+          <p className="muted small">{tr("Có mã từ đối tác hoặc từ bạn bè? Nhập vào đây để xem mã còn dùng được không.", "Got a code from a partner or a friend? Enter it to see if it still works.")}</p>
+          <CouponCheck deals={list} onOpen={show} />
+        </section>
+      )}
       <section className="sec prose">
         <h2 className="h2">{tr("Quy chế ưu đãi", "Offer rules")}</h2>
         <ul>

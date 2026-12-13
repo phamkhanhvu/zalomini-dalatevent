@@ -1,0 +1,81 @@
+/* Nền tối của trang chính (bật bằng nút ngày–đêm, lưu trên máy). Vẫn nhiều màu: nền xanh đêm với quầng cam, xanh, vàng, xanh lá của DalatEvent.
+   Chỉ có hiệu lực khi <html data-theme="dark">; utils/theme.ts không bật trên trang quản trị. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f3f1ec;
+  --ink2: rgba(243, 241, 236, 0.72);
+  --cream: #121a33;
+  --paper: #182241;
+  --magenta: #ff8a5c;
+  --accent-soft: rgba(255, 138, 92, 0.18);
+  --green: #4fd6a0;
+  --orange: #ff9a52;
+  --mint: rgba(79, 214, 160, 0.16);
+  --line: rgba(255, 255, 255, 0.12);
+  --zmp-primary-color: #f3f1ec;
+  --zmp-background-color: #0b1024;
+  --glass: rgba(24, 34, 65, 0.55);
+  --glass-strong: rgba(24, 34, 65, 0.7);
+  --glass-line: rgba(255, 255, 255, 0.14);
+  --glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+:root[data-theme="dark"], :root[data-theme="dark"] body { background: #0b1024; }
+:root[data-theme="dark"] .shell {
+  background:
+    radial-gradient(45% 32% at 5% 4%, rgba(241, 90, 37, 0.55), transparent 72%),
+    radial-gradient(42% 30% at 98% 12%, rgba(41, 188, 231, 0.5), transparent 72%),
+    radial-gradient(48% 34% at 92% 58%, rgba(252, 177, 27, 0.38), transparent 72%),
+    radial-gradient(50% 36% at 4% 66%, rgba(29, 174, 121, 0.45), transparent 72%),
+    radial-gradient(46% 30% at 55% 100%, rgba(241, 90, 37, 0.42), transparent 72%),
+    radial-gradient(36% 26% at 50% 34%, rgba(41, 188, 231, 0.28), transparent 72%),
+    linear-gradient(160deg, #1a1440, #0d1a3a 50%, #0b2430) !important;
+}
+
+/* Thanh dưới, bảng trượt, thông báo */
+:root[data-theme="dark"] #footer { background: rgba(14, 20, 42, 0.72); }
+:root[data-theme="dark"] .nx-sheet-panel { background: #141d3a; color: var(--ink); }
+:root[data-theme="dark"] .nx-sheet-handle::after { background: rgba(255, 255, 255, 0.25); }
+:root[data-theme="dark"] .nx-sheet-mask { background: rgba(0, 0, 0, 0.55); }
+:root[data-theme="dark"] .nx-snack { background: #f3f1ec; color: #0f1e33; }
+
+/* Nút góc trên, nút đen dùng --ink làm nền */
+:root[data-theme="dark"] .lang-top { background: rgba(24, 34, 65, 0.85); color: var(--ink); }
+:root[data-theme="dark"] .acc-top, :root[data-theme="dark"] .btn-ink, :root[data-theme="dark"] .offline,
+:root[data-theme="dark"] .fab-tip, :root[data-theme="dark"] .tlb-go, :root[data-theme="dark"] .ph-dl { background: #f3f1ec; color: #0f1e33; }
+:root[data-theme="dark"] .acc-top.is-in { background: var(--magenta); color: #fff; }
+:root[data-theme="dark"] .fab-tip::after { background: #f3f1ec; }
+:root[data-theme="dark"] .btn-line { border-color: var(--ink); color: var(--ink); }
+
+/* Ô màu nhạt viết cứng */
+:root[data-theme="dark"] .ag-row.is-show .ag-time, :root[data-theme="dark"] .tile-blue, :root[data-theme="dark"] .trip-stop.is-pm .trip-time { background: rgba(41, 188, 231, 0.18); color: #8fdcf5; }
+:root[data-theme="dark"] .near-msg, :root[data-theme="dark"] .plan-warn, :root[data-theme="dark"] .plan-summary, :root[data-theme="dark"] .as-note.is-unknown,
+:root[data-theme="dark"] .trip-stop.is-am .trip-time, :root[data-theme="dark"] .af-raincoat, :root[data-theme="dark"] .season-note, :root[data-theme="dark"] .pt-nums span { background: rgba(252, 177, 27, 0.16); color: #ffd27a; border-color: rgba(252, 177, 27, 0.3); }
+:root[data-theme="dark"] .acc-err, :root[data-theme="dark"] .plan-changed, :root[data-theme="dark"] .plan-alert, :root[data-theme="dark"] .af-indoor { background: rgba(255, 99, 99, 0.16); color: #ffb3b3; }
+:root[data-theme="dark"] .af-free { background: rgba(79, 214, 160, 0.16); color: #8ff0c6; }
+:root[data-theme="dark"] .stamp.on, :root[data-theme="dark"] .pass-card { background: rgba(255, 138, 92, 0.12); }
+:root[data-theme="dark"] .wx-card { background: linear-gradient(120deg, rgba(41, 188, 231, 0.22), rgba(29, 95, 168, 0.18)) !important; border-color: rgba(143, 220, 245, 0.25) !important; }
+:root[data-theme="dark"] .wx-card-ico { background: rgba(255, 255, 255, 0.12); color: #8fdcf5; }
+:root[data-theme="dark"] .wx-best { background: linear-gradient(120deg, rgba(252, 177, 27, 0.2), rgba(255, 110, 170, 0.18)); }
+:root[data-theme="dark"] .tl-card { background: linear-gradient(120deg, rgba(29, 174, 121, 0.22), rgba(150, 210, 90, 0.14)); border-color: rgba(79, 214, 160, 0.25); }
+:root[data-theme="dark"] .gmb-icon { background: rgba(255, 255, 255, 0.85) !important; }
+:root[data-theme="dark"] .push-row, :root[data-theme="dark"] .ph-album, :root[data-theme="dark"] .ph-find,
+:root[data-theme="dark"] .foot-acts button { background: rgba(24, 34, 65, 0.72); border-color: var(--glass-line); color: var(--ink); }
+:root[data-theme="dark"] .switch { background: #3a4466; }
+:root[data-theme="dark"] .deal-pop-card { background: rgba(20, 29, 58, 0.97); color: var(--ink); }
+:root[data-theme="dark"] .deal-pop-code b { background: rgba(255, 138, 92, 0.18); color: #ffb08f; }
+:root[data-theme="dark"] .search-hint { color: #ffb08f; }
+:root[data-theme="dark"] .acc-tabs button.on { background: var(--paper); color: var(--ink); }
+:root[data-theme="dark"] .ph-album img, :root[data-theme="dark"] .ph-thumb { background: #1d2648; }
+:root[data-theme="dark"] .reel-dots span { background: rgba(255, 255, 255, 0.3); }
+:root[data-theme="dark"] .bn-img { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); }
+
+/* Ô nhập, chọn */
+:root[data-theme="dark"] input, :root[data-theme="dark"] select, :root[data-theme="dark"] textarea { color-scheme: dark; }
+:root[data-theme="dark"] .adm-field input, :root[data-theme="dark"] .adm-field select, :root[data-theme="dark"] .adm-field textarea { background: var(--paper); color: var(--ink); }
+
+/* Logo giữ nền trắng để màu logo đúng */
+:root[data-theme="dark"] .brand-logo, :root[data-theme="dark"] .foot-brand img { background: #fff !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme="dark"] .shell, :root[data-theme="dark"] #footer { transition: background-color .4s; }
+}

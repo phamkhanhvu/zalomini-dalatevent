@@ -7,6 +7,7 @@ import { fetchPublicDeals } from "../platform/deals";
 import { DealDraft, dealDraftErrors, DealRequest, dealViews, Me, MySubmission, myDealRequests, mySubmissions, PartnerKind, proposeDeal, requestPartner, whoAmI } from "../platform/partners";
 import type { Deal } from "../utils/deals";
 import { tr } from "../i18n";
+import { ContactForm } from "../components/contact-form";
 
 const todayVn = () => new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
 const dayMs = (d: string, end = false) => new Date(d + (end ? "T23:59:00+07:00" : "T00:00:00+07:00")).getTime();
@@ -67,6 +68,10 @@ const PartnerPage: FC = () => {
           </div>
         )}
         {me?.kind === "partner" && <Dashboard name={me.partner.name} partner={me.partner} />}
+        <section className="pt-sec pt-contact">
+          <div className="pt-sec-head"><h2>{tr("Liên hệ DalatEvent", "Contact DalatEvent")}</h2></div>
+          <ContactForm subject={tr("Liên hệ từ trang Đối tác DalatEvent", "Contact from the DalatEvent partner page")} />
+        </section>
       </div>
     </div>
   );

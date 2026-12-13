@@ -5,6 +5,7 @@ import { FESTIVAL } from "../data/festival";
 import { getData } from "../data/store";
 import { listPlaces } from "../utils/places";
 import { isEn, tr } from "../i18n";
+import { Select } from "../components/lang-select";
 
 const KINDS = () => [
   { id: "", label: tr("Tất cả", "All") },
@@ -62,12 +63,15 @@ const EmbedInfoPage: FC = () => {
           <button type="button" role="tab" aria-selected={!en} className={"fb fb-sm" + (!en ? " on" : "")} onClick={() => setEn(false)}>Tiếng Việt</button>
           <button type="button" role="tab" aria-selected={en} className={"fb fb-sm" + (en ? " on" : "")} onClick={() => setEn(true)}>English</button>
         </div>
-        <label className="embed-pick">{tr("Chỉ hiện lịch tại một địa điểm (ví dụ quán, sân khấu của bạn)", "Only show one venue (for example your café or stage)")}
-          <select value={place} onChange={(e) => setPlace(e.target.value)}>
-            <option value="">{tr("Tất cả địa điểm", "All venues")}</option>
-            {places.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-          </select>
-        </label>
+        <div className="embed-pick">
+          <span>{tr("Chỉ hiện lịch tại một địa điểm (ví dụ quán, sân khấu của bạn)", "Only show one venue (for example your café or stage)")}</span>
+          <Select
+            value={place}
+            onChange={setPlace}
+            ariaLabel={tr("Địa điểm của khung nhúng", "Widget venue")}
+            options={[{ value: "", label: tr("Tất cả địa điểm", "All venues") }, ...places.map((p) => ({ value: p.id, label: p.name }))]}
+          />
+        </div>
         <textarea className="embed-code" readOnly rows={5} value={code} aria-label={tr("Mã nhúng", "Embed code")} onFocus={(e) => e.currentTarget.select()} />
         <button type="button" className="btn btn-ink btn-wide" onClick={copy}>{tr("Chép mã nhúng", "Copy embed code")}</button>
         <p className="eyebrow">{tr("Xem trước", "Preview")}</p>

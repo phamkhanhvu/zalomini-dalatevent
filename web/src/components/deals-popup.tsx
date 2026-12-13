@@ -7,6 +7,26 @@ import { dealsPushOn, pushAvailable, pushCanAsk, setDealsPush } from "../platfor
 import { storage } from "../utils/device";
 import { track } from "../platform/stats";
 import { tr } from "../i18n";
+import { afterConsent } from "../platform/consent";
+
+/** Hộp nào của DealsPopup đã hiện trong lần mở này, để hộp sự kiện (event-popup.tsx) không chồng lên:
+ *  "wait" còn đang kiểm tra, "shown" đã hiện hộp mời thông báo hoặc hộp ưu đãi, "none" xong mà không hiện gì. */
+export type DealsPopupPhase = "wait" | "shown" | "none";
+let phase: DealsPopupPhase = "wait";
+let openNow = false;
+const PHASE_EVENT = "de-deals-popup";
+const setPhase = (p: DealsPopupPhase, isOpen: boolean) => {
+  phase = p;
+  openNow = isOpen;
+  window.dispatchEvent(new Event(PHASE_EVENT));
+};
+export const dealsPopupPhase = (): DealsPopupPhase => phase;
+/** Có hộp của DealsPopup đang mở trên màn hình không */
+export const dealsPopupOpen = (): boolean => openNow;
+export function onDealsPopupPhase(fn: () => void): () => void {
+  window.addEventListener(PHASE_EVENT, fn);
+  return () => window.removeEventListener(PHASE_EVENT, fn);
+}
 
 /** Nhớ trên máy những ưu đãi đã báo bằng hộp này (không gửi đi đâu) */
 const KEY = "dalatevent.deals.popup.v1";
@@ -61,7 +81,10 @@ export const DealsPopup: FC = () => {
     let live = true;
     pushCanAsk().then((can) => {
       if (!live) return;
-      if (can) setAsk(true);
+      if (can) {
+        setAsk(true);
+        setPhase("shown", true);
+      }
       else {
         storage.set(ASKED, "done");
         setAskDone(true);
@@ -78,24 +101,40 @@ export const DealsPopup: FC = () => {
     else storage.set(LATER, JSON.stringify({ n: readLater().n + 1, t: Date.now() }));
     setAsk(false);
     setAskDone(true);
+    setPhase("shown", false);
   };
   useEffect(() => {
-    if (!askDone || SKIP.includes(pathname)) return;
+    if (!askDone) return;
+    const nothing = () => {
+      if (phase === "wait") setPhase("none", false);
+    };
+    if (SKIP.includes(pathname)) {
+      nothing();
+      return;
+    }
     let live = true;
-    const t = window.setTimeout(() => {
-      fetchPublicDeals()
-        .then((l) => {
-          if (!live) return;
-          const list = popupDeals(l, readShown(), Date.now());
-          if (!list.length) return;
-          storage.set(KEY, JSON.stringify([...readShown(), ...list.map((d) => d.id)].slice(-200)));
-          setDeals(list);
-          track("deal_popup", list[0].id);
-        })
-        .catch(() => undefined);
-    }, 1200);
+    let t = 0;
+    // Trên web: chờ khách chọn xong trong hộp cookie rồi mới báo ưu đãi, để hai hộp không chồng nhau
+    const cancel = afterConsent(() => {
+      t = window.setTimeout(() => {
+        fetchPublicDeals()
+          .then((l) => {
+            if (!live) return;
+            const list = popupDeals(l, readShown(), Date.now());
+            if (!list.length) return nothing();
+            storage.set(KEY, JSON.stringify([...readShown(), ...list.map((d) => d.id)].slice(-200)));
+            setDeals(list);
+            setPhase("shown", true);
+            track("deal_popup", list[0].id);
+          })
+          .catch(() => {
+            if (live) nothing();
+          });
+      }, 1200);
+    });
     return () => {
       live = false;
+      cancel();
       window.clearTimeout(t);
     };
     // Chỉ kiểm tra một lần khi mở
@@ -116,7 +155,10 @@ export const DealsPopup: FC = () => {
     );
   if (!deals.length) return null;
   const d = deals[0];
-  const close = () => setDeals([]);
+  const close = () => {
+    setDeals([]);
+    setPhase("shown", false);
+  };
   const open = () => {
     close();
     navigate("/uu-dai?d=" + d.id);

@@ -11,6 +11,8 @@ import { isEn, tr } from "../i18n";
 import { shareCard, shareCardMessage } from "../utils/share-card";
 import { ratingOf } from "../platform/ratings";
 import { useSnackbar } from "../ui";
+import { PillTabs, SlideList } from "../components/pill-tabs";
+import { TilePager } from "../components/tile-pager";
 
 // Vị trí chỉ giữ trong bộ nhớ của trang, không lưu và không gửi đi
 let myPos: LatLng | null = null;
@@ -208,6 +210,15 @@ export const ToplistPage: FC = () => {
   }, [doc, q, loc.pos, listName]);
 
   const lists = (doc?.lists || []).filter((l) => group === "all" || l.group === group);
+  const tabs = useMemo(() => [{ id: "all", label: tr("Tất cả", "All") }, ...(doc?.groups || []).map((g) => ({ id: g.id, label: en ? g.name_en : g.name }))], [doc, en]);
+  // Ảnh thật của các địa điểm trong nhóm đang chọn, 6 ảnh mỗi trang
+  const tiles = useMemo(() => {
+    if (!doc) return [];
+    const inGroup = new Set(lists.map((l) => l.id));
+    return doc.places
+      .filter((p) => inGroup.has(p.list) && topImage(p))
+      .map((p) => ({ key: p.id, title: p.name, sub: listName[p.list] || "", img: topImage(p), onOpen: () => navigate("/top-list/" + p.list + "?p=" + encodeURIComponent(p.id)) }));
+  }, [doc, group, listName]);
 
   return (
     <div className="scroll page">
@@ -219,14 +230,7 @@ export const ToplistPage: FC = () => {
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr("Tìm quán, món, địa điểm…", "Search places, dishes…")} />
         </label>
         {doc && (
-          <div className="filters" role="tablist" aria-label={tr("Lọc theo nhóm", "Filter by group")}>
-            <button type="button" role="tab" aria-selected={group === "all"} className={"fb" + (group === "all" ? " on" : "")} onClick={() => setGroup("all")}>{tr("Tất cả", "All")}</button>
-            {doc.groups.map((g) => (
-              <button key={g.id} type="button" role="tab" aria-selected={group === g.id} className={"fb" + (group === g.id ? " on" : "")} onClick={() => setGroup(g.id)}>
-                {en ? g.name_en : g.name}
-              </button>
-            ))}
-          </div>
+          <PillTabs tabs={tabs} value={group} onChange={setGroup} label={tr("Lọc theo nhóm", "Filter by group")} panelId={found ? undefined : "tl-panel"} idPrefix="tl" />
         )}
       </header>
       <section className="sec">
@@ -241,16 +245,29 @@ export const ToplistPage: FC = () => {
         )}
         {doc && !found && <TopRated doc={doc} listName={listName} />}
         {doc && !found && (
-          <ul className="tl-lists">
-            {lists.map((l) => (
-              <li key={l.id}>
+          <SlideList
+            index={Math.max(0, tabs.findIndex((t) => t.id === group))}
+            className="tl-lists"
+            id="tl-panel"
+            labelledBy={"tl-tab-" + group}
+            rows={lists.map((l) => ({
+              key: l.id,
+              node: (
                 <button type="button" className="tl-list" onClick={() => navigate("/top-list/" + l.id)}>
                   <b>{en ? l.name_en : l.name}</b>
                   <i>{l.count}{tr(" địa điểm", l.count === 1 ? " place" : " places")}</i>
                 </button>
-              </li>
-            ))}
-          </ul>
+              ),
+            }))}
+          />
+        )}
+        {doc && !found && (
+          <TilePager
+            tiles={tiles}
+            kicker={tr("Xem nhanh bằng ảnh", "Browse by photo")}
+            title={group === "all" ? tr("Tất cả địa điểm", "All places") : tabs.find((t) => t.id === group)?.label || ""}
+            label={tr("Ảnh các địa điểm trong Top list", "Photos of Top list places")}
+          />
         )}
       </section>
     </div>

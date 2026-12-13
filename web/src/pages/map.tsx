@@ -12,6 +12,7 @@ import { IconArrow, IconPin, IconRoute } from "../components/icons";
 import { isEn, loc, tr } from "../i18n";
 import { loadSeason, SeasonDoc, SeasonKind } from "../data/season";
 import { distanceKm } from "../utils/geo";
+import { Select } from "../components/lang-select";
 const ME = () => tr("vị trí của bạn", "your location");
 
 type Kind = "festival" | "show";
@@ -240,15 +241,16 @@ const MapPage: FC = () => {
             <button type="button" className="btn btn-ink" onClick={locate} disabled={locating}>
               <IconPin size={20} />{locating ? tr("Đang tìm vị trí…", "Locating…") : tr("Dùng vị trí của tôi", "Use my location")}
             </button>
-            <label className="near-pick">
+            <div className="near-pick">
               <span>{tr("hoặc tính từ", "or measure from")}</span>
-              <select value={origin && originLabel !== ME() ? withCoords.find((x) => x.name === originLabel)?.id || "" : ""} onChange={(e) => pickOrigin(e.target.value)} aria-label={tr("Chọn điểm xuất phát", "Pick a starting point")}>
-                <option value="">{tr("Chọn một địa điểm", "Choose a place")}</option>
-                {withCoords.map((p) => (
-                  <option key={p.id} value={p.id}>{p.name}</option>
-                ))}
-              </select>
-            </label>
+              <Select
+                compact
+                value={origin && originLabel !== ME() ? withCoords.find((x) => x.name === originLabel)?.id || "" : ""}
+                onChange={(v) => pickOrigin(v)}
+                ariaLabel={tr("Chọn điểm xuất phát", "Pick a starting point")}
+                options={[{ value: "", label: tr("Chọn một địa điểm", "Choose a place") }, ...withCoords.map((p) => ({ value: p.id, label: p.name }))]}
+              />
+            </div>
           </div>
           {geoMsg && <p className="near-msg" role="status">{geoMsg}</p>}
           {origin && (

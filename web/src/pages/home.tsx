@@ -5,7 +5,7 @@ import { useSnackbar } from "../ui";
 import { FESTIVAL, PROGRAMS } from "../data/festival";
 import { onDataChange } from "../data/store";
 import { countdown, statusOf } from "../utils/time";
-import { shareText } from "../utils/device";
+import { IS_NATIVE, shareText } from "../utils/device";
 import { shareFail } from "../utils/platform";
 import { Agenda } from "../components/agenda";
 import { SearchBox } from "../components/search-box";
@@ -28,6 +28,7 @@ import { UpdateBanner } from "../components/update-banner";
 import { tr } from "../i18n";
 import { heroIntro } from "../utils/motion";
 import { CountNum, CountText } from "../components/count-num";
+import { ClosingCta } from "../components/closing-cta";
 
 
 const HomePage: FC = () => {
@@ -173,6 +174,12 @@ const HomePage: FC = () => {
           </button>
         </div>
       </section>
+
+      {!IS_NATIVE && (
+        <div className="sec">
+          <ClosingCta />
+        </div>
+      )}
 
       <section className="sec about">
         <footer className="foot">

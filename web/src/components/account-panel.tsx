@@ -1,7 +1,8 @@
 import React, { FC, useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { Sheet, useSnackbar } from "../ui";
-import { CAN_APPLE, CAN_GOOGLE, deleteAccount, deleteNeeds, getAccount, loadAccount, onAccount, registerEmail, resetPassword, signInEmail, signInApple, signInGoogle, signOutAccount, wasLinked, wipeCloud } from "../platform/account";
+import { deleteAccount, deleteNeeds, getAccount, loadAccount, onAccount, signOutAccount, wasLinked, wipeCloud } from "../platform/account";
+import { SignInCard } from "./sign-in-card";
 import { tr } from "../i18n";
 
 /** Trạng thái mở bảng tài khoản, dùng chung cho nút trên thanh đầu trang và dải ở trang Lịch trình */
@@ -73,13 +74,14 @@ export const AccountSheet: FC = () => {
   const { openSnackbar } = useSnackbar();
   const open = useSheetOpen();
   const setOpen = setSheet;
-  const [mode, setMode] = useState<"in" | "new">("in");
-  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [confirmWipe, setConfirmWipe] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [agree, setAgree] = useState(false);
+  // Vừa đăng nhập trong lần mở này: giữ khung đăng nhập để hiện màn chào; mỗi lần mở bảng thì khung được dựng lại từ đầu
+  const [justIn, setJustIn] = useState(false);
+  const [round, setRound] = useState(0);
 
   // Máy đã từng đăng nhập thì tải phần tài khoản ngay để đồng bộ; chưa thì chờ người dùng bấm
   useEffect(() => {
@@ -92,6 +94,8 @@ export const AccountSheet: FC = () => {
     setAgree(false);
     setConfirmWipe(false);
     setPassword("");
+    setJustIn(false);
+    setRound((n) => n + 1);
   }, [open]);
   const act = async (fn: () => Promise<boolean>) => {
     setBusy(true);
@@ -143,7 +147,7 @@ export const AccountSheet: FC = () => {
                 <button type="submit" className="btn btn-danger" disabled={busy || !agree}>{busy ? tr("Đang xóa…", "Deleting…") : tr("Xóa hẳn tài khoản", "Delete account permanently")}</button>
               </div>
             </form>
-          ) : signedIn ? (
+          ) : signedIn && !justIn ? (
             <React.Fragment>
               <h2 className="ps-title">{tr("Tài khoản", "Account")}</h2>
               <p className="ps-desc">{tr("Đang đăng nhập bằng ", "Signed in as ")}<b>{who}</b>{tr(". Lịch trình của bạn được lưu trên tài khoản này và tự cập nhật giữa các máy.", ". Your plan is saved to this account and syncs across devices.")}</p>
@@ -161,54 +165,14 @@ export const AccountSheet: FC = () => {
               <button type="button" className="acc-switch acc-del" onClick={() => { setDeleting(true); setAgree(false); setPassword(""); }}>{tr("Xóa tài khoản", "Delete account")}</button>
             </React.Fragment>
           ) : (
-            <React.Fragment>
-              <div className="acc-tabs" role="tablist" aria-label={tr("Đăng nhập hoặc đăng ký", "Sign in or sign up")}>
-                <button type="button" role="tab" aria-selected={mode === "in"} className={mode === "in" ? "on" : ""} onClick={() => setMode("in")}>{tr("Đăng nhập", "Sign in")}</button>
-                <button type="button" role="tab" aria-selected={mode === "new"} className={mode === "new" ? "on" : ""} onClick={() => setMode("new")}>{tr("Đăng ký", "Sign up")}</button>
-              </div>
-              <h2 className="ps-title">{mode === "in" ? tr("Đăng nhập", "Sign in") : tr("Đăng ký tài khoản mới", "Create an account")}</h2>
-              <p className="ps-desc">{tr("Dùng chung tài khoản với trò chơi DalatEvent. Chúng tôi chỉ lưu danh sách mục bạn đã thêm vào lịch trình.", "Shared with the DalatEvent game. We only store the items you add to your plan.")}</p>
-              {CAN_APPLE && (
-                <button type="button" className="btn btn-apple btn-wide" disabled={busy} onClick={() => act(signInApple)}>
-                  <svg viewBox="0 0 17 20" width="15" height="18" aria-hidden="true"><path fill="currentColor" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
-                  {mode === "in" ? tr("Đăng nhập bằng Apple", "Sign in with Apple") : tr("Đăng ký bằng Apple", "Sign up with Apple")}
-                </button>
-              )}
-              {CAN_GOOGLE && (
-                <button type="button" className={"btn btn-wide " + (CAN_APPLE ? "btn-line" : "btn-ink")} disabled={busy} onClick={() => act(signInGoogle)}>{mode === "in" ? tr("Đăng nhập bằng Google", "Sign in with Google") : tr("Đăng ký bằng Google", "Sign up with Google")}</button>
-              )}
-              <form
-                className="acc-form"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  act(() => (mode === "in" ? signInEmail(email, password) : registerEmail(email, password)));
-                }}
-              >
-                <label>Email<input type="email" required autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
-                <label>{mode === "in" ? tr("Mật khẩu", "Password") : tr("Đặt mật khẩu (ít nhất 6 ký tự)", "Choose a password (at least 6 characters)")}<input type="password" required minLength={6} autoComplete={mode === "in" ? "current-password" : "new-password"} value={password} onChange={(e) => setPassword(e.target.value)} /></label>
-                {acc.error && <p className="acc-err" role="alert">{acc.error}</p>}
-                <button type="submit" className={"btn btn-wide " + (CAN_GOOGLE ? "btn-line" : "btn-ink")} disabled={busy}>{busy ? tr("Đang xử lý…", "Working…") : mode === "in" ? tr("Đăng nhập bằng email", "Sign in with email") : tr("Đăng ký bằng email", "Sign up with email")}</button>
-              </form>
-              {mode === "in" && (
-                <button
-                  type="button"
-                  className="acc-switch"
-                  disabled={busy}
-                  onClick={async () => {
-                    setBusy(true);
-                    const ok = await resetPassword(email);
-                    setBusy(false);
-                    if (ok) openSnackbar({ text: tr("Đã gửi email đặt lại mật khẩu. Hãy kiểm tra hộp thư", "Password reset email sent. Check your inbox"), type: "success", duration: 3200 });
-                  }}
-                >
-                  {tr("Quên mật khẩu? Gửi email đặt lại", "Forgot password? Send reset email")}
-                </button>
-              )}
-<button type="button" className="acc-switch" onClick={() => setMode(mode === "in" ? "new" : "in")}>
-                {mode === "in" ? tr("Chưa có tài khoản? Đăng ký", "No account yet? Sign up") : tr("Đã có tài khoản? Đăng nhập", "Have an account? Sign in")}
-              </button>
-              <p className="acc-note">{tr("Khi đăng nhập hoặc đăng ký, bạn đồng ý với ", "By signing in or signing up you agree to the ")}<button type="button" className="acc-link" onClick={() => { setOpen(false); navigate("/quyen-rieng-tu"); }}>{tr("chính sách quyền riêng tư", "privacy policy")}</button>{tr(" và ", " and ")}<button type="button" className="acc-link" onClick={() => { setOpen(false); navigate("/dieu-khoan"); }}>{tr("điều khoản sử dụng", "terms of use")}</button>.</p>
-            </React.Fragment>
+            <SignInCard
+              key={round}
+              acc={acc}
+              onStart={() => setJustIn(true)}
+              onFail={() => setJustIn(false)}
+              onDone={() => setOpen(false)}
+              onPage={(path) => { setOpen(false); navigate(path); }}
+            />
           )}
         </div>
       </Sheet>

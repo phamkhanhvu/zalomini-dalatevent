@@ -1,0 +1,32 @@
+/* Lucian UX/UI Prompt #043 · MIT License (c) 2026 Seokwoooo · lưới ảnh có thanh chuyển trang kéo giãn */
+.u043{--ux-page:var(--ux-surface);margin:22px 0 4px;padding:16px;border-radius:22px;background:var(--ux-surface);box-shadow:inset 0 0 0 1px var(--ux-line)}
+.u043 .u043-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.u043 .u043-head small{display:block;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--ux-ink-3)}
+.u043 .u043-head b{display:block;font-size:18px;font-weight:750;color:var(--ux-ink);line-height:1.25}
+.u043 .u043-count{display:flex;align-items:baseline;gap:4px;flex:none;color:var(--ux-ink)}
+.u043 .u043-num{position:relative;display:inline-block;min-width:64px;height:42px;overflow:hidden;font-size:34px;font-weight:800;line-height:42px;text-align:right;font-variant-numeric:tabular-nums}
+.u043 .u043-num span{display:block;transition:transform .5s var(--ux-spring),opacity .3s}
+.u043 .u043-num .u043-old{position:absolute;inset:0}
+.u043 .u043-num .u043-old.roll{transform:translateY(calc(var(--dir) * -100%));opacity:0}
+.u043 .u043-num .u043-new.from{transform:translateY(calc(var(--dir) * 100%));opacity:0;transition:none}
+.u043 .u043-total{font-size:14px;font-weight:700;color:var(--ux-ink-3);font-variant-numeric:tabular-nums}
+.u043 .u043-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.u043 .u043-tile{aspect-ratio:1/1.12;border-radius:16px;overflow:hidden;background:var(--ux-surface-3)}
+.u043 .u043-tile.empty{visibility:hidden}
+.u043 .u043-tile button{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;text-align:left;color:#fff}
+.u043 .u043-tile button:focus-visible{outline:3px solid var(--ux-accent);outline-offset:-3px;border-radius:16px}
+.u043 .u043-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.u043 .u043-cap{position:absolute;inset:auto 0 0 0;display:flex;flex-direction:column;gap:1px;padding:26px 9px 8px;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0))}
+.u043 .u043-cap b{font-size:12.5px;font-weight:700;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.u043 .u043-cap i{font-style:normal;font-size:11px;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u043 .u043-pager{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px}
+.u043 .u043-track{position:relative;display:flex;gap:2px;padding:0;border-radius:999px}
+.u043 .u043-ind{position:absolute;top:0;bottom:0;left:var(--l,0);right:var(--r,0);border-radius:999px;background:var(--ux-ink);pointer-events:none}
+.u043 .u043-ind.go-r{transition:right .32s ease,left .55s var(--ux-spring) .08s}
+.u043 .u043-ind.go-l{transition:left .32s ease,right .55s var(--ux-spring) .08s}
+.u043 .u043-pg{position:relative;z-index:1;min-width:40px;height:40px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--ux-ink-2);font:inherit;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;transition:color .3s}
+.u043 .u043-pg[aria-current="page"]{color:var(--ux-page)}
+.u043 .u043-pg:focus-visible,.u043 .u043-ar:focus-visible{outline:2px solid var(--ux-accent);outline-offset:2px}
+.u043 .u043-ar{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:999px;background:var(--ux-surface-2);box-shadow:inset 0 0 0 1px var(--ux-line);color:var(--ux-ink);cursor:pointer;transition:opacity .2s}
+.u043 .u043-ar[aria-disabled="true"]{opacity:.35;cursor:default}
+@media (max-width:420px){.u043{padding:12px}.u043 .u043-pg{min-width:34px;padding:0 6px}}

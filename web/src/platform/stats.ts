@@ -2,9 +2,11 @@
  * Thống kê ẩn danh của DalatEvent: chỉ đếm số lần (mở trang, bấm chỉ đường, lấy ưu đãi...) theo ngày và nền tảng.
  * Không cookie, không mã định danh người dùng hay thiết bị, không gửi vị trí. Ghi vào Realtime Database
  * (stats/<ngày>/<web|ios|android>/<sự kiện>/<mục>), gộp nhiều lượt trong một lần gửi để đỡ tốn.
+ * Khách tắt "Thống kê" trong hộp cookie (platform/consent.ts) thì không đếm, không gửi gì nữa.
  */
 import { FB_CONFIG } from "./firebase-config";
 import { IS_ANDROID, IS_IOS } from "../utils/device";
+import { analyticsAllowed, onConsent } from "./consent";
 
 const DB = FB_CONFIG.databaseURL;
 const PLATFORM = IS_IOS ? "ios" : IS_ANDROID ? "android" : "web";
@@ -18,7 +20,7 @@ const off = () => typeof location !== "undefined" && /^(localhost|127\.)/.test(l
 
 /** Đếm một lần sự kiện `ev` (chữ thường, gạch dưới), có thể kèm mục cụ thể như mã địa điểm */
 export function track(ev: string, item = "all"): void {
-  if (!/^[a-z_]{1,24}$/.test(ev) || off()) return;
+  if (!/^[a-z_]{1,24}$/.test(ev) || off() || !analyticsAllowed()) return;
   const key = ev + "/" + clean(item);
   pending.set(key, (pending.get(key) || 0) + 1);
   if (!timer) timer = window.setTimeout(flush, 8000);
@@ -30,6 +32,10 @@ export function flush(): void {
     timer = 0;
   }
   if (!pending.size || !DB) return;
+  if (!analyticsAllowed()) {
+    pending.clear();
+    return;
+  }
   const body: Record<string, { ".sv": { increment: number } }> = {};
   // Lượt xem/lấy mã của từng ưu đãi còn ghi riêng (pviews/<ưu đãi>/<ngày>/<sự kiện>) để đối tác tự xem trên trang đối tác
   const deal: Record<string, { ".sv": { increment: number } }> = {};
@@ -46,6 +52,13 @@ export function flush(): void {
 /** Gọi một lần khi mở app/trang: đếm thiết bị hoạt động trong ngày (chỉ đánh dấu trên máy, không gửi mã máy) */
 export function startStats(): void {
   if (typeof window === "undefined") return;
+  document.addEventListener("visibilitychange", () => document.visibilityState === "hidden" && flush());
+  window.addEventListener("pagehide", flush);
+  // Tắt thống kê thì bỏ luôn các lượt đang chờ gửi
+  onConsent(() => {
+    if (!analyticsAllowed()) pending.clear();
+  });
+  if (!analyticsAllowed()) return;
   const today = vnDay();
   try {
     if (!localStorage.getItem("de-stat-first")) {
@@ -60,8 +73,6 @@ export function startStats(): void {
     /* không có bộ nhớ: bỏ qua phần đếm người */
   }
   track("opens");
-  document.addEventListener("visibilitychange", () => document.visibilityState === "hidden" && flush());
-  window.addEventListener("pagehide", flush);
 }
 
 /** Đọc thống kê cho trang quản trị (cần mã đăng nhập của quản trị viên) */

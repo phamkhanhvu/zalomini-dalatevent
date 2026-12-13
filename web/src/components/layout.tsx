@@ -29,6 +29,10 @@ import { getData } from "../data/store";
 import { AccountButton, AccountSheet } from "./account-panel";
 import { AssistantFab } from "./assistant-fab";
 import { DealsPopup } from "./deals-popup";
+import { ThemeToggle } from "./theme-toggle";
+import { TopSearch } from "./top-search";
+import { Consent } from "./consent";
+import { EventPopup } from "./event-popup";
 import { isEn, setLang, tr } from "../i18n";
 
 /** Nút đổi ngôn ngữ cạnh nút tài khoản: đang tiếng Việt thì ghi EN, đang tiếng Anh thì ghi VI */
@@ -117,11 +121,15 @@ export const Layout: FC = () => {
     {/* Trang chủ: logo ở giữa nên nút ngôn ngữ nằm góc trái; các trang khác nằm cạnh nút tài khoản */}
     {pathname === "/" && <div className="top-left"><LangButton /></div>}
     <div className="top-actions">
+      <TopSearch />
+      <ThemeToggle />
       {pathname !== "/" && <LangButton />}
       <AccountButton />
     </div>
     <AccountSheet />
     <DealsPopup />
+    <Consent />
+    <EventPopup />
   </div>
   );
 };

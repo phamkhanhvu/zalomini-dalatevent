@@ -1,0 +1,29 @@
+/* Lucian UX/UI Prompt #016 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#016 */
+/* Hàng chấm sao trong thẻ địa điểm ở trang Top List. Giữ chuyển động và thời lượng của mẫu gốc; bỏ khung 330×220 để nằm gọn trong thẻ, sao thu từ 52px xuống 40px */
+.u016{position:relative;display:flex;flex-direction:column;gap:4px;margin:8px 0 4px;color:var(--ux-ink)}
+.u016-top{display:flex;align-items:baseline;gap:8px;min-height:24px}
+.u016-q{font-size:12px;font-weight:700;color:var(--ux-ink-2)}
+.u016-score{font-size:20px;font-weight:850;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--c,var(--ux-ink-3));transition:color .4s}
+.u016-word{position:relative;display:inline-grid;overflow:hidden;height:18px;font-size:13px;font-weight:700;color:var(--c,var(--ux-ink-3));transition:color .4s}
+.u016-word span{grid-area:1/1;white-space:nowrap;line-height:18px}
+.u016-word .is-new{animation:u016-in .5s var(--ux-spring) both}
+.u016-word .is-old{animation:u016-out .5s var(--ux-spring) both}
+@keyframes u016-in{from{transform:translateY(100%)}to{transform:none}}
+@keyframes u016-out{from{transform:none}to{transform:translateY(-100%)}}
+.u016-stars{display:flex;align-items:center;gap:2px;width:max-content;border-radius:14px;outline:0}
+.u016-stars:focus-visible{outline:2px solid var(--ux-accent);outline-offset:6px}
+.u016-stars.is-busy{cursor:progress}
+.u016-s{position:relative;width:40px;height:40px;padding:0;border:0;background:none;display:grid;place-items:center;transition:transform .35s var(--ux-spring);-webkit-tap-highlight-color:transparent}
+.u016-s[disabled]{cursor:progress}
+.u016-s svg{grid-area:1/1;width:100%;height:100%;overflow:visible}
+.u016-s .bg{fill:var(--ux-surface-3);stroke:var(--ux-line-2);stroke-width:1.5;stroke-linejoin:round}
+.u016-s .fg{transform-origin:26px 26px;transform:scale(0);opacity:1;stroke:none;transition:transform .4s var(--ux-spring),opacity .4s var(--ux-ease)}
+.u016-s.is-pre .fg{transform:scale(.72);opacity:.55}
+.u016-s.is-on .fg{transform:scale(1);opacity:1}
+@media (hover:hover){.u016-s:not([disabled]):hover{transform:scale(1.12) rotate(-6deg)}}
+.u016-s.is-pop{animation:u016-pop .55s var(--ux-spring)}
+@keyframes u016-pop{0%{transform:scale(1)}35%{transform:scale(1.32) rotate(-8deg)}70%{transform:scale(.94)}100%{transform:scale(1)}}
+.u016-sp{position:absolute;inset:0;pointer-events:none}
+.u016-sp i{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:#FFAA2C;opacity:0;transform:rotate(var(--a)) translateY(0)}
+.u016-s.is-pop .u016-sp i{animation:u016-spark .6s var(--ux-ease)}
+@keyframes u016-spark{0%{opacity:1;transform:rotate(var(--a)) translateY(-10px) scale(1)}100%{opacity:0;transform:rotate(var(--a)) translateY(-28px) scale(.3)}}

@@ -1,0 +1,51 @@
+/* Lucian UX/UI Prompt #225 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#225 */
+/* Hộp cookie thật của DalatEvent: hộp nổi từ đáy màn hình (trên thanh điều hướng ở điện thoại), nút bánh quy ở góc trái dưới */
+.u225{position:fixed;left:0;right:0;bottom:0;height:0;z-index:70;color:var(--ux-ink);font-family:var(--sans,inherit)}
+.u225-bn{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:440px;margin:0 auto;padding:14px;border-radius:20px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 20px 40px -14px var(--ux-shadow-strong);transform:translateY(calc(130% + 100px));transition:transform .5s cubic-bezier(.3,1.25,.5,1)}
+.u225.is-on .u225-bn{transform:none}
+.u225.is-done .u225-bn{transform:translateY(calc(130% + 100px));transition:transform .45s cubic-bezier(.5,0,.75,0) .55s}
+.u225-tp{display:flex;gap:11px;align-items:center}
+.u225-ck{position:relative;flex:none;width:44px;height:44px}
+.u225-ck svg{width:44px;height:44px;overflow:visible}
+.u225-bt circle.b{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.u225.is-bite .u225-bt circle.b{transform:none}
+.u225-cr{position:absolute;right:2px;top:4px;width:4px;height:4px;border-radius:1px;background:#B45309;opacity:0}
+.u225.is-bite .u225-cr{animation:u225-cr .7s ease-in forwards}
+.u225-cr:nth-of-type(2){right:8px;width:3px;height:3px;animation-delay:.05s!important}
+.u225-cr:nth-of-type(3){right:-2px;top:9px;width:3px;height:3px;animation-delay:.1s!important}
+@keyframes u225-cr{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(6px,34px) rotate(160deg)}}
+.u225-tx b{display:block;font-size:14px;font-weight:800}
+.u225-tx span{display:block;margin-top:2px;font-size:12px;line-height:1.45;font-weight:500;color:var(--ux-ink-3)}
+.u225-tx a{color:inherit;text-decoration:underline}
+.u225-ex{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.3,1,.4,1)}
+.u225-ex>div{min-height:0;overflow:hidden}
+.u225.is-x .u225-ex{grid-template-rows:1fr}
+.u225-rw{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--ux-line)}
+.u225-rw:first-child{margin-top:10px}
+.u225-rw div{flex:1;min-width:0}
+.u225-rw b{display:block;font-size:13px;font-weight:700}
+.u225-rw small{display:block;font-size:11.5px;line-height:1.4;font-weight:500;color:var(--ux-ink-3)}
+.u225-rw em{font-style:normal;font-size:11px;font-weight:700;color:var(--ux-ink-3);white-space:nowrap}
+.u225-sw{position:relative;flex:none;width:36px;height:22px;border:0;padding:0;border-radius:11px;background:var(--ux-surface-3);cursor:pointer;transition:background .2s}
+.u225-sw::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.u225-sw[aria-checked="true"]{background:#10B981}
+.u225-sw[aria-checked="true"]::after{transform:translateX(14px)}
+.u225-sw:disabled{opacity:.55;cursor:not-allowed}
+.u225-bs{display:flex;gap:6px;margin-top:12px}
+.u225-bs button{flex:1;height:40px;border:0;border-radius:11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.u225-set,.u225-sv{background:var(--ux-surface-2);color:var(--ux-ink);box-shadow:inset 0 0 0 1px var(--ux-line)}
+.u225-all{background:var(--ux-ink);color:var(--ux-surface)}
+.u225-sv{display:none}
+.u225.is-x .u225-set{display:none}
+.u225.is-x .u225-sv{display:block}
+.u225-fab{position:fixed;left:14px;bottom:calc(90px + env(safe-area-inset-bottom,0px));width:44px;height:44px;border:0;padding:0;border-radius:50%;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 10px 20px -10px var(--ux-shadow-strong);display:grid;place-items:center;cursor:pointer;transform:scale(0);transition:transform .4s cubic-bezier(.3,1.7,.5,1)}
+.u225.is-fab .u225-fab{transform:none}
+.u225-fab svg{width:26px;height:26px}
+.u225 button:focus-visible{outline:2px solid var(--ux-accent);outline-offset:2px}
+@media (min-width:900px){
+  .u225-bn{left:24px;right:auto;bottom:24px;width:400px;margin:0}
+  .u225-fab{left:24px;bottom:24px}
+}
+/* Đang mở bảng trượt (chi tiết chương trình…) thì ẩn nút bánh quy cho đỡ vướng */
+body:has(.nx-sheet.is-on) .u225-fab{display:none}
+@media (prefers-reduced-motion: reduce){.u225-bn,.u225.is-done .u225-bn,.u225-ex,.u225-fab,.u225-bt circle.b{transition:none}.u225.is-bite .u225-cr{animation:none}}

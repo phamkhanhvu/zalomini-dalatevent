@@ -1,36 +1,13 @@
 import React, { FC, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router";
 import { Program } from "../data/festival";
-import { getData, onDataChange } from "../data/store";
-import { search, SearchPlace } from "../utils/search";
-import { listPlaces } from "../utils/places";
+import { onDataChange } from "../data/store";
+import { search } from "../utils/search";
+import { HINTS, openingDay, places, topPlaces } from "../utils/site-sources";
 import { loadToplist, TopDoc } from "../data/toplist";
-import { isEn } from "../i18n";
 import { AgendaRow, agendaFor } from "./agenda";
 import { IconPin, IconSearch } from "./icons";
 import { tr } from "../i18n";
-
-/** Ngày khai mạc lấy từ dữ liệu (series.start_at), để đổi ngày không cần làm bản app mới */
-function openingDay(): string {
-  const at = getData().events.series?.[0]?.start_at || "";
-  const m = /^\d{4}-(\d{2})-(\d{2})/.exec(at);
-  return m ? `${m[2]}.${m[1]}` : "20.12";
-}
-const HINTS = () => [tr("Hôm nay", "Today"), tr("Cuối tuần", "Weekend"), openingDay(), "Jazz", "Lâm Viên"];
-
-/** Địa điểm Top list: chỉ tải khi người dùng bắt đầu gõ */
-function topPlaces(doc: TopDoc | null): SearchPlace[] {
-  if (!doc) return [];
-  const en = isEn();
-  const name: Record<string, string> = {};
-  doc.lists.forEach((l) => (name[l.id] = en ? l.name_en : l.name));
-  return doc.places.map((p) => ({ id: p.id, name: p.name, hint: "Top list · " + (name[p.list] || "") + (p.address ? " · " + p.address.split(" · ")[0] : ""), to: "/top-list/" + p.list + "?p=" + encodeURIComponent(p.id) }));
-}
-
-function places(): SearchPlace[] {
-  const d = getData();
-  return listPlaces(d.events.venues, d.shows.stages).map((p) => ({ id: p.id, name: p.name, hint: p.kind === "festival" ? tr("Địa điểm Festival", "Festival venue") : tr("Điểm diễn show", "Show venue") + (p.stageName && p.stageName !== p.name ? " · " + p.stageName : "") }));
-}
 
 /** Ô tìm kiếm: sự kiện, địa điểm, nghệ sĩ, hoạt động; hiểu cả ngày tháng trong câu tìm */
 export const SearchBox: FC<{ onOpenProgram: (p: Program) => void }> = ({ onOpenProgram }) => {

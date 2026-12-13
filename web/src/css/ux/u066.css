@@ -1,0 +1,34 @@
+/* Lucian UX/UI Prompt #066 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#066 */
+/* Nút đăng nhập Apple/Google thật của DalatEvent: các nút khác gập lại, nút đã chọn xoay rồi hiện dấu kiểm và tên thật. Giữ chuyển động và thời lượng của mẫu gốc */
+.u066{--ux-page:var(--ux-surface);--ux-accent-ink:#fff;display:flex;flex-direction:column;color:var(--ux-ink)}
+:root[data-theme="dark"] .u066{--ux-page:#0B0C12}
+.u066-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
+.u066-it{display:grid;grid-template-rows:1fr;margin-bottom:10px;opacity:1;transition:grid-template-rows .45s var(--ux-ease) calc(var(--i,0)*40ms),opacity .45s var(--ux-ease) calc(var(--i,0)*40ms),margin .45s var(--ux-ease) calc(var(--i,0)*40ms)}
+.u066-it.gone{grid-template-rows:0fr;opacity:0;margin-bottom:0;pointer-events:none}
+.u066-in{min-height:0;overflow:hidden;padding:2px}
+.u066-b{position:relative;width:100%;height:54px;display:flex;align-items:center;gap:12px;padding:0 18px;border:0;border-radius:16px;background:var(--bg);color:var(--fg);box-shadow:var(--bd);font-size:15px;font-weight:700;text-align:left;transition:transform .2s var(--ux-ease),height .45s var(--ux-spring),border-radius .45s var(--ux-spring),box-shadow .25s}
+.u066-b:not([disabled]):hover{transform:translateY(-1px)}
+.u066-b:not([disabled]):active{transform:scale(.98)}
+.u066-b[disabled]:not(.busy):not(.ok){opacity:.6}
+.u066-google{--bg:var(--ux-surface);--fg:var(--ux-ink);--bd:inset 0 0 0 1.5px var(--ux-line-2)}
+.u066-apple{--bg:var(--ux-ink);--fg:var(--ux-page);--bd:none}
+.u066-ic{flex:none;width:22px;display:grid;place-items:center}
+.u066-tx{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.u066-tx small{font-size:12.5px;font-weight:550;opacity:.7;overflow:hidden;text-overflow:ellipsis}
+.u066-st{flex:none;width:0;height:22px;display:grid;place-items:center;overflow:hidden;transition:width .35s var(--ux-ease)}
+.u066-b.busy .u066-st,.u066-b.ok .u066-st{width:22px}
+.u066-st i{grid-area:1/1;width:20px;height:20px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;opacity:0;animation:u066-spin .7s linear infinite;transition:opacity .2s}
+.u066-b.busy .u066-st i{opacity:1}
+.u066-st svg{grid-area:1/1;width:22px;height:22px;fill:none;stroke:var(--ux-mint);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:26;stroke-dashoffset:26}
+.u066-b.ok .u066-st svg{stroke-dashoffset:0;transition:stroke-dashoffset .4s var(--ux-ease) .1s}
+.u066-b.ok{height:72px;border-radius:20px}
+@keyframes u066-spin{to{transform:rotate(360deg)}}
+.u066-msg{min-height:0;margin:0;font-size:13px;font-weight:650;color:var(--ux-ink-2);text-align:center}
+.u066-msg:empty{display:none}
+.u066-msg:not(:empty){margin:0 0 10px}
+.u066-msg.is-err{padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--ux-danger) 10%,transparent);color:var(--ux-danger)}
+.u066-or{display:flex;align-items:center;gap:12px;margin:2px 0 12px;font-size:12px;font-weight:650;color:var(--ux-ink-3);transition:opacity .35s var(--ux-ease)}
+.u066-or::before,.u066-or::after{content:"";flex:1;height:1px;background:var(--ux-line)}
+.u066-mail{transition:opacity .35s var(--ux-ease),filter .35s var(--ux-ease)}
+.u066.is-pick .u066-or,.u066.is-pick .u066-mail{opacity:.35;filter:saturate(.4);pointer-events:none}
+.u066.is-mail .u066-or{opacity:0}

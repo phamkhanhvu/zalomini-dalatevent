@@ -14,6 +14,8 @@ import "@fontsource/be-vietnam-pro/latin-700.css";
 import "./css/base.css";
 import "./css/app.css";
 import "./css/site.css";
+import "./css/theme-dark.css";
+import { initTheme } from "./utils/theme";
 
 import App from "./components/app";
 import { initData } from "./data/store";
@@ -33,6 +35,7 @@ function savedIds(): string[] {
 }
 
 async function start() {
+  initTheme();
   if (IS_NATIVE) document.documentElement.classList.add("is-native");
   await initData();
   // Nhắc lịch chỉ có trong app cài trên máy. Mở app: hẹn lại (không hỏi quyền). Lưu chương trình: hỏi quyền nếu cần.

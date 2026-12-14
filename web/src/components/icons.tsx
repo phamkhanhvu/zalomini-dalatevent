@@ -65,3 +65,21 @@ export const IconGamepad = ({ size = 24 }: P) => (
 export const IconMegaphone = ({ size = 24 }: P) => (
   <svg {...base(size)}><path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1Z" /><path d="M17 8.5a5 5 0 0 1 0 7M7 15l1.5 5h3" /></svg>
 );
+export const IconCloud = ({ size = 24 }: P) => (
+  <svg {...base(size)}><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9.5a4.3 4.3 0 0 1-.5 8.5Z" /></svg>
+);
+export const IconCoffee = ({ size = 24 }: P) => (
+  <svg {...base(size)}><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" /><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3" /></svg>
+);
+export const IconBowl = ({ size = 24 }: P) => (
+  <svg {...base(size)}><path d="M3 11h18a9 9 0 0 1-18 0Z" /><path d="M9 3c-1 1.5 1 2.5 0 4M14 3c-1 1.5 1 2.5 0 4" /></svg>
+);
+export const IconUtensils = ({ size = 24 }: P) => (
+  <svg {...base(size)}><path d="M6 3v8M4 3v5a2 2 0 0 0 4 0V3M6 11v10M17 21V3c-2 1.5-3 4-3 7v3h3" /></svg>
+);
+export const IconDroplet = ({ size = 24 }: P) => (
+  <svg {...base(size)}><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z" /></svg>
+);
+export const IconBerry = ({ size = 24 }: P) => (
+  <svg {...base(size)}><path d="M12 7c4 0 7 2 7 5.5S15.5 21 12 21s-7-5-7-8.5S8 7 12 7Z" /><path d="M9 4l3 3 3-3M12 7V3" /><path d="M10 12h.01M14 12h.01M12 15.5h.01" /></svg>
+);

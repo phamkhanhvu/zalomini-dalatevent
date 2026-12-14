@@ -835,3 +835,13 @@ html, body { background: #fff6ef; }
 .reel-dots span.on { width: 18px; background: var(--orange, #f15a25); }
 .deal-banner { display: block; width: calc(100% + 32px); height: auto; max-width: none; margin: -14px -16px 6px; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 16px 16px 0 0; }
 .ps-banner { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 18px; margin-bottom: 12px; }
+
+/* Icon nét trong chip Top list (thay emoji) */
+.tlb-chip-ico { display: inline-grid; place-items: center; color: var(--green-ink); }
+:root[data-theme="dark"] .tlb-chip-ico { color: #8ff0c6; }
+
+/* Nút và nhãn cam có chữ trắng: cùng sắc cam nhận diện nhưng đậm hơn để chữ trắng đạt 4.5:1 */
+.fb.on, .quick-main { background: linear-gradient(135deg, #c8461a, #b85a0f) !important; }
+.fab { background: linear-gradient(135deg, #c8461a, #b85a0f); }
+.sub-day.on { background: #c8461a; border-color: #c8461a; }
+.acc-top.is-in, :root[data-theme="dark"] .acc-top.is-in, .tl-hot-rank, .bn-slide figcaption i { background: #c8461a; }

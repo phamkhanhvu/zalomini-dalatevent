@@ -845,3 +845,4 @@ html, body { background: #fff6ef; }
 .fab { background: linear-gradient(135deg, #c8461a, #b85a0f); }
 .sub-day.on { background: #c8461a; border-color: #c8461a; }
 .acc-top.is-in, :root[data-theme="dark"] .acc-top.is-in, .tl-hot-rank, .bn-slide figcaption i { background: #c8461a; }
+:root[data-theme="dark"] .tlb-chip { color: #e8f6ef; }

@@ -34,6 +34,7 @@ import { TopSearch } from "./top-search";
 import { NotifBell } from "./notif-bell";
 import { Consent } from "./consent";
 import { EventPopup } from "./event-popup";
+import { AppBar } from "./app-bar";
 import { isEn, setLang, tr } from "../i18n";
 
 /** Nút đổi ngôn ngữ nhanh: đang tiếng Việt thì ghi EN, đang tiếng Anh thì ghi VI.
@@ -124,6 +125,7 @@ export const Layout: FC = () => {
       </Routes>
       <AssistantFab />
     </div>
+    {webBar && <AppBar />}
     <Navigation web={webBar} />
     {pathname === "/" && <div className="top-left"><LangButton /></div>}
     <div className="top-actions">

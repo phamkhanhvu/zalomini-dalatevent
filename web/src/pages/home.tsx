@@ -11,7 +11,7 @@ import { Agenda } from "../components/agenda";
 import { SearchBox } from "../components/search-box";
 import { Banners } from "../components/banners";
 import { useProgramSheet } from "../components/use-program-sheet";
-import { IconArrow, IconBookmark, IconCompass, IconGlobe, IconPin, IconShare } from "../components/icons";
+import { IconArrow, IconBookmark, IconCalendar, IconCamera, IconCompass, IconGlobe, IconImage, IconPin, IconShare } from "../components/icons";
 
 import f1 from "../static/img/that-vuon-hoa-thai-phien.jpg";
 import f2 from "../static/img/that-show-may-lang-thang.jpg";
@@ -90,7 +90,7 @@ const HomePage: FC = () => {
         <h1 className="sr-only">{tr("Đà Lạt có gì vui?", "What's on in Da Lat?")}</h1>
         <Banners />
         <button type="button" className="fest-strip" onClick={() => navigate("/chuong-trinh")}>
-          <span className="fest-flower" aria-hidden="true">🌸</span>
+          <span className="fest-flower" aria-hidden="true"><IconCalendar size={24} /></span>
           <span className="fest-text">
             <i>{FESTIVAL.name} {FESTIVAL.start.slice(0, 4)}</i>
             <b>{cd.big === "Đang diễn ra" ? tr("Đang diễn ra", "Happening now") : cd.big === "Đã bế mạc" ? tr("Đã bế mạc", "Closed") : tr(cd.big, cd.big.replace("Còn ", "").replace(" ngày", " days to go").replace("Ngày mai", "Tomorrow"))}</b>
@@ -132,12 +132,12 @@ const HomePage: FC = () => {
           <IconArrow size={20} />
         </button>
         <button type="button" className="pass-card ph-card" onClick={() => navigate("/tim-anh")}>
-          <span className="ph-card-ico" aria-hidden="true">📸</span>
+          <span className="ph-card-ico" aria-hidden="true"><IconCamera size={26} /></span>
           <span className="pass-card-text"><b>{tr("Tìm ảnh có bạn", "Find photos of you")}</b><i>{tr("Sau sự kiện, chụp một tấm selfie để tìm và tải những ảnh có mặt bạn.", "After an event, take a selfie to find and download the photos you're in.")}</i></span>
           <IconArrow size={20} />
         </button>
         <button type="button" className="pass-card ph-card bn-card" onClick={() => navigate("/banner")}>
-          <span className="ph-card-ico" aria-hidden="true">🖼️</span>
+          <span className="ph-card-ico" aria-hidden="true"><IconImage size={26} /></span>
           <span className="pass-card-text"><b>{tr("Banner Festival & ưu đãi", "Festival & deal banners")}</b><i>{tr("Tải banner từng chương trình và ưu đãi, tự cập nhật theo lịch, dùng để đăng bài hay chạy quảng cáo.", "Download a banner for each programme and deal, kept up to date, ready to post or advertise.")}</i></span>
           <IconArrow size={20} />
         </button>

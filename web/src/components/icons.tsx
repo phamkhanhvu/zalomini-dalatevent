@@ -53,3 +53,15 @@ export const IconSearch = ({ size = 24 }: P) => (
 export const IconCompass = ({ size = 24 }: P) => (
   <svg {...base(size)}><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5Z" /></svg>
 );
+export const IconCamera = ({ size = 24 }: P) => (
+  <svg {...base(size)}><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" /><circle cx="12" cy="13.5" r="3.5" /></svg>
+);
+export const IconImage = ({ size = 24 }: P) => (
+  <svg {...base(size)}><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="1.6" /><path d="m21 16-5-5-9 9" /></svg>
+);
+export const IconGamepad = ({ size = 24 }: P) => (
+  <svg {...base(size)}><path d="M7 7h10a5 5 0 0 1 4.6 7l-1.1 2.6a2.5 2.5 0 0 1-4.1.7L14 15h-4l-2.4 2.3a2.5 2.5 0 0 1-4.1-.7L2.4 14A5 5 0 0 1 7 7Z" /><path d="M8 10v3M6.5 11.5h3M15.5 11h.01M17.5 12.5h.01" /></svg>
+);
+export const IconMegaphone = ({ size = 24 }: P) => (
+  <svg {...base(size)}><path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1Z" /><path d="M17 8.5a5 5 0 0 1 0 7M7 15l1.5 5h3" /></svg>
+);

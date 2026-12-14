@@ -12,6 +12,9 @@
   --pink: #ff9ec4;
   --mint: #dcf3ea;
   --line: rgba(15, 30, 51, 0.10);
+  /* Màu chữ nhỏ: cùng sắc cam/xanh lá nhận diện nhưng đậm hơn để đủ độ tương phản 4.5:1 (WCAG AA) trên nền trắng và nền cam nhạt */
+  --accent-ink: #bd3f16;
+  --green-ink: #127a4e;
   /* Màu nhận diện lấy từ logo DalatEvent */
   --brand-orange: #f15a25;
   --brand-green: #1dae79;
@@ -36,6 +39,9 @@ body {
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+/* Bấm nhanh trên điện thoại (bỏ trễ chạm) và viền rõ khi đi bằng phím Tab */
+a, button, [role="button"], label, summary { touch-action: manipulation; }
+:where(a, button, [role="button"], [tabindex], input, select, textarea, summary):focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
 h1, h2, h3, p, figure, ul { margin: 0; padding: 0; }
 ul { list-style: none; }
 img { display: block; max-width: 100%; }
@@ -53,7 +59,7 @@ em { font-style: normal; color: var(--magenta); }
 /* Bottom navigation theo màu thương hiệu */
 #footer { position: static; flex: none; background: var(--paper); border-top: 1px solid var(--line); }
 #footer .zaui-bottom-navigation-item { color: var(--ink2); font-family: var(--sans); }
-#footer .zaui-bottom-navigation-item-active { color: var(--magenta); }
+#footer .zaui-bottom-navigation-item-active { color: var(--accent-ink); }
 
 .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink2); }
 .display { font-family: var(--serif); font-weight: 600; font-size: 40px; line-height: 1.08; letter-spacing: -0.025em; }
@@ -62,14 +68,14 @@ em { font-style: normal; color: var(--magenta); }
 .lead { font-size: 16px; color: var(--ink2); }
 .muted { color: var(--ink2); }
 .small { font-size: 13px; }
-.link { font-weight: 600; color: var(--magenta); padding: 10px 0 10px 12px; }
+.link { font-weight: 600; color: var(--accent-ink); padding: 10px 0 10px 12px; }
 
 /* Trang chủ */
 .hero { padding: calc(var(--top) + 14px) 16px 0; display: flex; flex-direction: column; gap: 10px; }
 .brand { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-right: 96px; min-height: 72px; }
 .brand-name { font-family: var(--serif); font-weight: 700; font-size: 20px; display: inline-flex; align-items: center; gap: 8px; }
 .brand-logo { width: 90px; height: 72px; display: block; object-fit: contain; background: #fff; border-radius: 12px; padding: 3px; }
-.brand-name b { color: var(--magenta); font-weight: 700; }
+.brand-name b { color: var(--accent-ink); font-weight: 700; }
 .brand-tag { font-size: 12px; font-weight: 600; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; }
 .hero-photo { position: relative; margin-top: 10px; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--mint); }
 .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
@@ -94,7 +100,7 @@ em { font-style: normal; color: var(--magenta); }
 .btn-apple { background: #000; color: #fff; gap: 8px; }
 .btn-apple + .btn { margin-top: 10px; }
 .btn-line { border: 1.5px solid var(--ink); color: var(--ink); }
-.btn-soft { background: var(--accent-soft); color: var(--magenta); }
+.btn-soft { background: var(--accent-soft); color: var(--accent-ink); }
 .btn-wide { flex: 1; width: 100%; }
 
 .band { padding: 28px 16px; display: flex; flex-direction: column; gap: 8px; }
@@ -131,7 +137,7 @@ em { font-style: normal; color: var(--magenta); }
 .top .eyebrow { padding-right: 96px; }
 .filters { display: flex; gap: 8px; overflow-x: auto; margin: 6px -16px 0; padding: 0 16px 2px; scrollbar-width: none; }
 .filters::-webkit-scrollbar { display: none; }
-.fb { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--ink); font-weight: 600; font-size: 14px; white-space: nowrap; }
+.fb { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--ink); font-weight: 600; font-size: 14px; white-space: nowrap; }
 .fb i { width: 8px; height: 8px; border-radius: 50%; }
 .fb.on { background: var(--ink); color: var(--cream); }
 .top + .scroll > .list { padding-top: 14px; }
@@ -147,12 +153,12 @@ em { font-style: normal; color: var(--magenta); }
 .pc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
 .chip-muted { color: var(--ink2); font-weight: 600; padding-left: 6px; border-left: 1px solid var(--line); }
-.chip-live { color: #fff; background: var(--green); padding: 2px 8px; border-radius: 999px; letter-spacing: 0.02em; }
+.chip-live { color: #fff; background: var(--green-ink); padding: 2px 8px; border-radius: 999px; letter-spacing: 0.02em; }
 .pc-title { font-weight: 600; font-size: 15px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .pc-venue { display: flex; align-items: flex-start; gap: 5px; font-size: 13px; color: var(--ink2); }
 .pc-venue svg { flex: none; margin-top: 2px; }
 .pc-save { flex: 0 0 48px; display: flex; align-items: center; justify-content: center; color: var(--ink2); }
-.pc-save.on { color: var(--magenta); }
+.pc-save.on { color: var(--accent-ink); }
 
 /* Chi tiết chương trình */
 .ps { padding: 4px 16px calc(20px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 10px; }
@@ -176,13 +182,13 @@ em { font-style: normal; color: var(--magenta); }
 .venue h2 { font-family: var(--serif); font-size: 20px; line-height: 1.2; }
 .venue li + li { border-top: 1px solid var(--line); }
 .venue li button { width: 100%; display: grid; grid-template-columns: 1fr auto; column-gap: 10px; align-items: center; padding: 10px 0; min-height: 48px; }
-.venue-day { grid-column: 1; font-size: 12px; font-weight: 700; color: var(--magenta); }
+.venue-day { grid-column: 1; font-size: 12px; font-weight: 700; color: var(--accent-ink); }
 .venue-title { grid-column: 1; font-size: 14px; line-height: 1.35; }
 .venue li svg { grid-column: 2; grid-row: 1 / span 2; color: var(--ink2); }
 
 /* Đã lưu: trạng thái trống */
 .empty { padding: 56px 28px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
-.empty-ico { width: 72px; height: 72px; border-radius: 50%; background: var(--accent-soft); color: var(--magenta); display: flex; align-items: center; justify-content: center; }
+.empty-ico { width: 72px; height: 72px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-ink); display: flex; align-items: center; justify-content: center; }
 .empty h2 { font-family: var(--serif); font-size: 22px; }
 .empty p { color: var(--ink2); margin-bottom: 6px; }
 

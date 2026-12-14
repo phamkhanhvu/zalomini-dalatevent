@@ -3,6 +3,7 @@ import { track } from "../platform/stats";
 import { AppLauncher } from "@capacitor/app-launcher";
 import { IS_NATIVE } from "../utils/device";
 import { tr } from "../i18n";
+import { IconGamepad, IconMegaphone } from "./icons";
 
 /** Game 3D chạy ở dalatevent.com/game (repo riêng), sửa game không cần làm bản app mới */
 export const GAME_URL = "https://dalatevent.com/game/";
@@ -24,7 +25,7 @@ async function openGame() {
 /** Thẻ trang chủ dẫn vào game "Khám phá sự kiện Đà Lạt" */
 export const GameBanner: FC = () => (
   <button type="button" className="gmb" onClick={openGame} aria-label={tr("Chơi game Khám phá sự kiện Đà Lạt", "Play the Explore Da Lat events game")}>
-    <span className="gmb-icon" aria-hidden="true">🎮</span>
+    <span className="gmb-icon" aria-hidden="true"><IconGamepad size={28} /></span>
     <span className="gmb-text">
       <span className="gmb-kicker">{tr("Game 3D · Thử nghiệm", "3D game · Beta")}</span>
       <b>{tr("Khám phá sự kiện Đà Lạt", "Explore Da Lat events")}</b>
@@ -37,7 +38,7 @@ export const GameBanner: FC = () => (
 /** Lời mời gửi sự kiện cho ban tổ chức, quán, điểm diễn */
 export const SubmitEventCard: FC<{ onOpen: () => void }> = ({ onOpen }) => (
   <button type="button" className="sbe" onClick={onOpen}>
-    <span aria-hidden="true">📣</span>
+    <span className="sbe-ico" aria-hidden="true"><IconMegaphone size={22} /></span>
     <span className="sbe-text">
       <b>{tr("Bạn tổ chức sự kiện ở Đà Lạt?", "Hosting an event in Da Lat?")}</b>
       <i>{tr("Gửi cho DalatEvent, duyệt miễn phí", "Send it to DalatEvent, free review")}</i>

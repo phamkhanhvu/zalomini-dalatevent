@@ -19,6 +19,7 @@ import f3 from "../static/img/that-cho-dem.jpg";
 import logoImg from "../static/img/dalatevent-logo.png";
 import { DealsBanner } from "../components/deals-banner";
 import { BannerReel } from "../components/banner-reel";
+import { PosterStrip } from "../components/poster-strip";
 import { fetchPublicDeals, newDealIds, onDealsSeen } from "../platform/deals";
 import { WeatherCard } from "../components/weather-card";
 import { ToplistBanner } from "../components/toplist-banner";
@@ -115,6 +116,12 @@ const HomePage: FC = () => {
           </button>
         </div>
         <BannerReel onOpenProgram={openProgram} />
+        {(() => {
+          const km = PROGRAMS.find((x) => x.posters && x.id === "khai-mac");
+          return km && km.posters && Date.parse(km.end) > Date.now() ? (
+            <PosterStrip posters={km.posters} title={tr("Nghệ sĩ đêm Khai mạc · 20.12", "Opening night line-up · 20.12")} onMore={() => openProgram(km)} moreLabel={tr("Chi tiết", "Details")} />
+          ) : null;
+        })()}
         <AdBanner />
         <DealsBanner />
         <ToplistBanner />

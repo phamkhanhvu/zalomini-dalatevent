@@ -182,7 +182,87 @@
       "description_en": "Opening night combining music, light and stage technology at Lam Vien Square, broadcast live on VTV1 and Lam Dong TV. Performers: My Tam, Huong Tram, Hoang Bach, Quoc Thien, Nguyen Ha, OPlus, Thu Thuy, rapper RamC, Thuy Vi, Dagout Doat, K'Druynhs Kran Jan. Hosts: Hanh Phuc and Uyen Thao. Produced by Sun Bright.",
       "venue_name_en": "Lam Vien Square",
       "note": "Khu vực mở quanh quảng trường và hồ Xuân Hương vào tự do; khán đài theo giấy mời. Có pháo hoa tầm thấp.",
-      "note_en": "The open area around the square and Xuan Huong Lake is free; grandstand seats are by invitation. Low-altitude fireworks."
+      "note_en": "The open area around the square and Xuan Huong Lake is free; grandstand seats are by invitation. Low-altitude fireworks.",
+      "posters": [
+        {
+          "src": "posters/khai-mac/01-my-tam.jpg",
+          "name": "Mỹ Tâm",
+          "role": "Ca sĩ",
+          "role_en": "Singer"
+        },
+        {
+          "src": "posters/khai-mac/02-huong-tram.jpg",
+          "name": "Hương Tràm",
+          "role": "Ca sĩ",
+          "role_en": "Singer"
+        },
+        {
+          "src": "posters/khai-mac/03-hoang-bach.jpg",
+          "name": "Hoàng Bách",
+          "role": "Ca sĩ",
+          "role_en": "Singer"
+        },
+        {
+          "src": "posters/khai-mac/04-quoc-thien.jpg",
+          "name": "Quốc Thiên",
+          "role": "Ca sĩ",
+          "role_en": "Singer"
+        },
+        {
+          "src": "posters/khai-mac/05-nguyen-ha.jpg",
+          "name": "Nguyên Hà",
+          "role": "Ca sĩ",
+          "role_en": "Singer"
+        },
+        {
+          "src": "posters/khai-mac/06-oplus.jpg",
+          "name": "OPlus",
+          "role": "Nhóm nhạc",
+          "role_en": "Band"
+        },
+        {
+          "src": "posters/khai-mac/07-thu-thuy.jpg",
+          "name": "Thu Thủy",
+          "role": "Ca sĩ",
+          "role_en": "Singer"
+        },
+        {
+          "src": "posters/khai-mac/08-ramc.jpg",
+          "name": "RamC",
+          "role": "Rapper",
+          "role_en": "Rapper"
+        },
+        {
+          "src": "posters/khai-mac/09-thuy-vi.jpg",
+          "name": "Thùy Vi",
+          "role": "Ca sĩ",
+          "role_en": "Singer"
+        },
+        {
+          "src": "posters/khai-mac/10-dagout-doat.jpg",
+          "name": "Dagout Đoát",
+          "role": "Ca sĩ",
+          "role_en": "Singer"
+        },
+        {
+          "src": "posters/khai-mac/11-kdruynhs-kran-jan.jpg",
+          "name": "K'Druynhs Kran Jan",
+          "role": "Ca sĩ",
+          "role_en": "Singer"
+        },
+        {
+          "src": "posters/khai-mac/12-mc-hanh-phuc.jpg",
+          "name": "Hạnh Phúc",
+          "role": "MC",
+          "role_en": "Host"
+        },
+        {
+          "src": "posters/khai-mac/13-mc-uyen-thao.jpg",
+          "name": "Uyên Thao",
+          "role": "MC",
+          "role_en": "Host"
+        }
+      ]
     },
     {
       "id": "khong-gian-hoa",

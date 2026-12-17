@@ -66,6 +66,20 @@ export interface Program {
   /** Nút đăng ký hoặc xem chi tiết ở trang của đơn vị tổ chức */
   ctaUrl?: string;
   ctaLabel?: string;
+  /** Poster nghệ sĩ, ảnh trong web/public (đường dẫn tương đối) */
+  posters?: Poster[];
+}
+
+export interface Poster {
+  src: string;
+  name: string;
+  role?: string;
+}
+
+const SAFE_POSTER = /^posters\/[a-z0-9-]+\/[a-z0-9-]+\.jpg$/;
+export function postersOf(e: EventRecord): Poster[] | undefined {
+  const l = (e.posters || []).filter((x) => x && typeof x.src === "string" && SAFE_POSTER.test(x.src) && typeof x.name === "string");
+  return l.length ? l.map((x) => ({ src: x.src, name: x.name.slice(0, 60), role: (tr(x.role || "", x.role_en || x.role || "") || undefined) })) : undefined;
 }
 
 export interface Venue {
@@ -118,6 +132,7 @@ function toProgram(e: EventRecord, mapQuery: string | undefined, now: number): P
     organizer: loc(e, "organizer") || undefined,
     ctaUrl: e.cta_url && /^https:\/\//.test(e.cta_url) ? e.cta_url : undefined,
     ctaLabel: loc(e, "cta_label") || undefined,
+    posters: postersOf(e),
   };
 }
 

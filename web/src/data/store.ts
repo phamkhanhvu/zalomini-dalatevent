@@ -19,6 +19,7 @@ export interface EventRecord {
   note?: string; organizer?: string; organizer_en?: string;
   /** Nút mở trang đăng ký hoặc chi tiết của đơn vị tổ chức (tùy chọn) */
   cta_url?: string; cta_label?: string; cta_label_en?: string;
+  posters?: { src: string; name: string; role?: string; role_en?: string }[];
   /** Bản tiếng Anh (tùy chọn) */
   title_en?: string; description_en?: string; venue_name_en?: string; note_en?: string;
 }

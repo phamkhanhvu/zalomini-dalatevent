@@ -9,6 +9,7 @@ import { FESTIVAL, Program } from "../data/festival";
 import { openDirections, openUrl, shareText } from "../utils/device";
 import { statusOf } from "../utils/time";
 import { catOf } from "./program-card";
+import { PosterStrip } from "./poster-strip";
 import { bannerUrl, fetchBanners, findBanner } from "../utils/banners";
 import { IconPin, IconRoute, IconShare } from "./icons";
 import { SaveRibbon } from "./save-ribbon";
@@ -91,6 +92,7 @@ export const ProgramSheet: FC<Props> = ({ program, saved, onClose, onToggleSave,
             <p className="ps-venue"><IconPin size={18} />{p.venue}</p>
           )}
           {p.organizer && <p className="ps-org">{tr("Đơn vị tổ chức: ", "Organised by: ")}<b>{p.organizer}</b></p>}
+          {p.posters && <PosterStrip posters={p.posters} title={tr("Nghệ sĩ biểu diễn", "Performers")} />}
           {p.note && <p className="ps-note">{p.note}</p>}
           {p.tentative && !p.note && (
             <p className="ps-note">{tr("Lịch dự kiến, có thể thay đổi. Vui lòng kiểm tra lại trước khi đến.", "Tentative schedule, subject to change. Please check before you go.")}</p>

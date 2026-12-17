@@ -846,3 +846,21 @@ html, body { background: #fff6ef; }
 .sub-day.on { background: #c8461a; border-color: #c8461a; }
 .acc-top.is-in, :root[data-theme="dark"] .acc-top.is-in, .tl-hot-rank, .bn-slide figcaption i { background: #c8461a; }
 :root[data-theme="dark"] .tlb-chip { color: #e8f6ef; }
+
+/* Poster nghệ sĩ (Khai mạc) */
+.pst { margin-top: 14px; }
+.pst-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.pst-title { font-size: 17px; }
+.pst-more { flex: 0 0 auto; border: 0; background: none; color: var(--orange, #f15a25); font-weight: 700; font-size: 14px; padding: 4px 0; }
+.pst-track { list-style: none; margin: 0; padding: 2px 2px 8px; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+.pst-track::-webkit-scrollbar { display: none; }
+.pst-track li { flex: 0 0 auto; scroll-snap-align: start; }
+.pst-item { position: relative; display: block; width: 150px; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 8px 20px rgba(27, 20, 64, 0.2); }
+.pst-item img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.pst-cap { display: flex; flex-direction: column; padding: 7px 10px 9px; text-align: left; color: #1b1440; }
+.pst-cap i { font-style: normal; font-size: 11px; opacity: 0.7; }
+.pst-cap b { font-size: 14px; line-height: 1.2; }
+.pst-lb { position: fixed; inset: 0; z-index: 1000; background: rgba(10, 8, 30, 0.92); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.pst-lb img { max-width: 100%; max-height: 100%; border-radius: 12px; }
+.pst-x { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; width: 40px; height: 40px; border-radius: 999px; border: 0; background: rgba(255, 255, 255, 0.18); color: #fff; font-size: 26px; line-height: 1; }
+.pst-n { position: absolute; bottom: max(14px, env(safe-area-inset-bottom)); left: 0; right: 0; text-align: center; color: rgba(255, 255, 255, 0.8); font-size: 13px; }

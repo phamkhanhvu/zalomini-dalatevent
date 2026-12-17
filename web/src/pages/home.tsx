@@ -125,9 +125,11 @@ const HomePage: FC = () => {
         <AdBanner />
         <DealsBanner />
         <ToplistBanner />
-        <GameBanner />
-        <SubmitEventCard onOpen={() => navigate("/gui-su-kien")} />
-        <WeatherCard />
+        <div className="trio">
+          <GameBanner />
+          <SubmitEventCard onOpen={() => navigate("/gui-su-kien")} />
+          <WeatherCard />
+        </div>
       </header>
 
       <Agenda onOpenProgram={openProgram} />

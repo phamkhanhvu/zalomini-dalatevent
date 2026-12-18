@@ -2,7 +2,7 @@
   "schema": 1,
   "about": "Lịch show của các điểm diễn tại Đà Lạt. Lịch và giá vé do từng điểm diễn công bố; mỗi mục có link về trang gốc.",
   "timezone": "Asia/Ho_Chi_Minh",
-  "updated_at": "2026-12-16T05:50:00+07:00",
+  "updated_at": "2026-12-19T05:50:00+07:00",
   "stages": [
     {
       "id": "may-lang-thang",
@@ -14,13 +14,6 @@
       "address": "Mây Lang Thang: 519 thôn Măng Lin, phường Lang Biang – Đà Lạt. Mây Heritage: khu Ga Đà Lạt, số 01 Quang Trung, phường Xuân Hương – Đà Lạt.",
       "cta_label": "Xem vé",
       "items": [
-        {
-          "date": "2026-12-18",
-          "time": "17:00",
-          "title": "Trung Quân",
-          "url": "https://maylangthang.com.vn/shows/tq-1812",
-          "place": "Mây Lang Thang · Lang Biang"
-        },
         {
           "date": "2026-12-19",
           "time": "17:00",

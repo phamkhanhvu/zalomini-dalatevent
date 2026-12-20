@@ -12,7 +12,7 @@ import "./css/theme-dark.css";
 import { initTheme } from "./utils/theme";
 
 import App from "./components/app";
-import { initData } from "./data/store";
+import { initData, onDataChange } from "./data/store";
 import { IS_NATIVE } from "./utils/device";
 import { SAVED_EVENT, SAVED_KEY } from "./utils/saved";
 import { syncReminders } from "./platform/reminders";
@@ -35,6 +35,8 @@ async function start() {
   // Nhắc lịch chỉ có trong app cài trên máy. Mở app: hẹn lại (không hỏi quyền). Lưu chương trình: hỏi quyền nếu cần.
   if (IS_NATIVE) {
     syncReminders(savedIds(), false, readPlan());
+    // Dữ liệu mới tải về (lịch đổi, show mới): hẹn lại bản tin sáng
+    onDataChange(() => syncReminders(savedIds(), false, readPlan()));
     window.addEventListener(SAVED_EVENT, () => {
       syncReminders(savedIds(), true, readPlan());
       markGoodMoment();

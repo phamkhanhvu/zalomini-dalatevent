@@ -2,41 +2,9 @@
   "schema": 1,
   "about": "Các sự kiện khác đang và sắp diễn ra tại Đà Lạt (ngoài chương trình Festival Hoa trong events.json). Mỗi mục có ngày bắt đầu và kết thúc để lọc theo ngày.",
   "timezone": "Asia/Ho_Chi_Minh",
-  "updated_at": "2026-12-12T05:50:00+07:00",
-  "updated_label": "12.12.2026",
+  "updated_at": "2026-12-20T05:50:00+07:00",
+  "updated_label": "20.12.2026",
   "items": [
-    {
-      "title": "Mùa hội cỏ hồng Lang Biang năm 2026",
-      "start_date": "2026-11-21",
-      "end_date": "2026-12-12",
-      "venue": "Đồi cỏ hồng Đạ Nghịt, phường Lang Biang – Đà Lạt",
-      "when": "21.11 — 12.12.2026",
-      "desc": "Khai mạc sáng 21.11, hưởng ứng Festival Hoa Đà Lạt lần thứ XI: hội thi trình diễn trang phục truyền thống các dân tộc, giải đua ngựa không yên cùng nhiều hoạt động văn hóa, thể thao, du lịch.",
-      "title_en": "Lang Biang pink grass season festival 2026",
-      "venue_en": "Da Nghit pink grass hill, Lang Biang ward – Da Lat",
-      "desc_en": "Opened on the morning of 21.11 in support of the 11th Da Lat Flower Festival: traditional ethnic costume shows, bareback horse racing and other cultural, sports and tourism activities."
-    },
-    {
-      "title": "Chợ Trời Trẻ Em",
-      "start_date": "2026-12-06",
-      "end_date": "2026-12-06",
-      "venue": "Cafe Lặng Art - 19 Nguyễn Khuyến, P. Cam Ly - Đà Lạt",
-      "when": "06.12.2026 · Từ 08:30",
-      "desc": "TỔNG HỢP THÔNG TIN\n\nCHỢ TRỜI TRẺ EM ĐÀ LẠT\n\nMột phiên chợ nhỏ, nơi các bạn nhỏ được tự do trải nghiệm, mua bán, giao lưu và học hỏi qua những điều giản dị nhất.\n\nHẹn cả nhà Chủ Nhật này (06/12) cùng đến chơi với Alo Weekend tại sân chơi Chợ Trời Trẻ Em Dalat Kids’ Flea Market and More – ở Cafe Lặng Art nhé! 🧸✨ \n—————-\n🌿 TIMELINE PHIÊN CHỢ TRỜI TRẺ EM ĐÀ LẠT 🌿\n\n📍 Địa điểm: Cafe Lặng Art – 19 Nguyễn Khuyến, P. Cam Ly - Đà Lạt\n📅 Chủ nhật, ngày 06/12/2026\n\n⏰ 8:30 – Bắt đầu\nLắng nghe văn hóa phiên chợ & tìm hiểu cách đổi tiền CHIDO\n\n⏰ 8:45 – 9:00 – Chuẩn bị\nTrang trí và bày gian hàng\n\n⏰ 9:00 – 11:00 – BUÔN BÁN\n💰 Thương lượng giá cả\n🤝 Giao tiếp với khách hàng\n🛍️ Tự mình trải nghiệm việc mua bán\n\n⏰ 11:00 – 11:15 – Dọn dẹp & chốt phiên chợ\n📒 Kiểm tra doanh thu\n💱 Đổi tiền\n🧾 Đóng thuế",
-      "manual": true,
-      "time": "08:30"
-    },
-    {
-      "title": "Giải chạy địa hình Prenn Trail Summit 2026",
-      "start_date": "2026-12-09",
-      "end_date": "2026-12-13",
-      "venue": "Thác Prenn (Tea Resort Prenn), chân đèo Prenn – Đà Lạt",
-      "when": "09 — 13.12.2026",
-      "desc": "Mùa thứ 4 của giải chạy địa hình do Unique Events & Media tổ chức. Đường chạy đi từ cao nguyên Di Linh lên cao nguyên Lâm Viên và về đích tại thác Prenn.",
-      "title_en": "Prenn Trail Summit 2026 trail race",
-      "venue_en": "Prenn Waterfall (Tea Resort Prenn), foot of Prenn Pass – Da Lat",
-      "desc_en": "Season 4 of the trail running race organised by Unique Events & Media. The course runs from the Di Linh plateau up to the Lam Vien plateau and finishes at Prenn Waterfall."
-    },
     {
       "title": "Giải chạy Cầu Đất Hybrid Run 2026",
       "start_date": "2026-12-26",

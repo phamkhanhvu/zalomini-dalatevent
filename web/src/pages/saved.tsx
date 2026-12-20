@@ -13,7 +13,7 @@ import { vnDate, vnDayMonth, vnTime, vnWeekday } from "../utils/agenda";
 import { arrangePlan, conflicts, decodeShare, encodeShare, PlanItem, toIcs, toPlanItem } from "../utils/itinerary";
 import { usePlan } from "../utils/plan";
 import { IS_NATIVE, openUrl, shareText } from "../utils/device";
-import { LEAD_CHOICES, remindLead, setRemindLead } from "../platform/reminders";
+import { LEAD_CHOICES, digestOn, remindLead, setDigestOn, setRemindLead } from "../platform/reminders";
 import { SAVED_EVENT } from "../utils/saved";
 import { shareFail } from "../utils/platform";
 import { DealsPushToggle } from "../components/deals-push";
@@ -52,6 +52,23 @@ const RemindPicker: FC = () => {
       {LEAD_CHOICES.map((m) => (
         <button key={m} type="button" role="radio" aria-checked={lead === m} className={"fb" + (lead === m ? " on" : "")} onClick={() => pick(m)}>{label(m)}</button>
       ))}
+    </div>
+  );
+};
+
+/** Bật/tắt bản tin "Hôm nay ở Đà Lạt" mỗi sáng 7:30 (chỉ trong app cài trên máy) */
+const DigestToggle: FC = () => {
+  const [on, setOn] = useState(digestOn());
+  const pick = (v: boolean) => {
+    setDigestOn(v);
+    setOn(v);
+    window.dispatchEvent(new Event(SAVED_EVENT));
+  };
+  return (
+    <div className="remind-row" role="radiogroup" aria-label={tr("Bản tin sự kiện mỗi sáng", "Daily events digest")}>
+      <span>📅 {tr("Bản tin 7:30 sáng", "7:30 am digest")}</span>
+      <button type="button" role="radio" aria-checked={on} className={"fb" + (on ? " on" : "")} onClick={() => pick(true)}>{tr("Bật", "On")}</button>
+      <button type="button" role="radio" aria-checked={!on} className={"fb" + (!on ? " on" : "")} onClick={() => pick(false)}>{tr("Tắt", "Off")}</button>
     </div>
   );
 };
@@ -193,6 +210,7 @@ const SavedPage: FC = () => {
           </div>
         )}
         {!isShared && IS_NATIVE && <RemindPicker />}
+        {!isShared && IS_NATIVE && <DigestToggle />}
         {!isShared && <DealsPushToggle />}
       </header>
       <div className="scroll grow">

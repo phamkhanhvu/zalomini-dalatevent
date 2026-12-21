@@ -2,7 +2,6 @@ import React, { FC, useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { BottomNavigation } from "../ui";
 import { tr } from "../i18n";
-import { IS_NATIVE } from "../utils/device";
 import { useNotifications } from "../utils/notifications";
 import { IconBookmark, IconCalendar, IconHome, IconMusic, IconPin } from "./icons";
 import { TabBar } from "./tab-bar";
@@ -25,7 +24,7 @@ const isWide = () => typeof window !== "undefined" && !!window.matchMedia && win
 export function useWebTabBar(): boolean {
   const [wide, setWide] = useState(isWide);
   useEffect(() => {
-    if (IS_NATIVE || !window.matchMedia) return;
+    if (!window.matchMedia) return;
     const mq = window.matchMedia(WIDE);
     const on = () => setWide(mq.matches);
     on();
@@ -36,7 +35,7 @@ export function useWebTabBar(): boolean {
       else mq.removeListener(on);
     };
   }, []);
-  return !IS_NATIVE && !wide;
+  return !wide;
 }
 
 /** Thanh mới chỉ trên website (điện thoại): số chưa đọc của chuông thông báo hiện ở mục Trang chủ */

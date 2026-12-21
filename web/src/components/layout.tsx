@@ -82,7 +82,7 @@ export const Layout: FC = () => {
   // Bấm vào thông báo ưu đãi thì mở đúng trang; chỉ có tác dụng trong app cài trên máy
   useEffect(() => initPush(), []);
   const { pathname } = useLocation();
-  // Website trên điện thoại dùng thanh dưới có khía (#041); app iOS và màn hình rộng giữ thanh cũ
+  // Điện thoại (website và app) dùng thanh dưới có khía (#041); màn hình rộng giữ thanh menu trên đầu
   const webBar = useWebTabBar();
   // Khung nhúng trên website của đối tác: chỉ có danh sách, không có thanh điều hướng
   if (pathname === "/nhung") return <EmbedPage />;

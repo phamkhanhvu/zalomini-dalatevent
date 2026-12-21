@@ -170,10 +170,10 @@ export const EventPopup: FC = () => {
     };
   }, [home, active]);
 
-  // Tìm cột nút nổi bên phải (nút trợ lý) để đặt nút quà vào đó
+  // Tìm nút nổi bên phải (nút trợ lý) để đặt nút quà ngay trên nó, không chồng lên nhau
   useEffect(() => {
     if (!active || !home) return;
-    setDock(document.querySelector(".fab-wrap"));
+    setDock(document.querySelector(".fab-wrap") || document.querySelector(".u215-dock"));
   }, [active, home, pathname]);
 
   // Tự chuyển băng rôn sau 2,8 giây (không chạy khi giảm chuyển động hoặc đã thu hộp)

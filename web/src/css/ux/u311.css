@@ -27,6 +27,9 @@
 /* Nút quà: nằm trong cột nút nổi bên phải (trên nút trợ lý); không có cột đó thì tự đứng ở góc phải dưới, trên thanh điều hướng */
 .u311-gw{position:relative;order:-1;width:52px;height:52px}
 .u311-gw.is-alone{position:fixed;right:14px;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:26}
+/* Gắn vào nút Trợ lý (u215): đứng ngay phía trên, cách 10px; ẩn khi khung Trợ lý đang mở */
+.u215-dock>.u311-gw{position:absolute;right:1px;bottom:64px}
+.u215-dock.is-open>.u311-gw{display:none}
 @media (min-width:900px){.u311-gw.is-alone{right:24px;bottom:24px}}
 .u311-gf{position:absolute;inset:0;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:linear-gradient(135deg,#F43F5E,#F97316);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 24px -10px #F43F5E;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
 .u311-gw.is-off .u311-gf{transform:none;transition-delay:.45s}
@@ -38,3 +41,4 @@
 .u311 :is(button,a):focus-visible{outline:2px solid var(--ux-accent);outline-offset:-2px}
 body:has(.nx-sheet.is-on) .u311-gw.is-alone{display:none}
 @media (prefers-reduced-motion: reduce){.u311-md{animation:none;transition:opacity .2s}.u311.is-off .u311-md{transform:none}.u311-gf,.u311-tt{transition:none}.u311-gf.is-bump{animation:none}.u311-dt i{transition:none}}
+.u215-dock:has(.fab-tip)>.u311-gw{visibility:hidden}

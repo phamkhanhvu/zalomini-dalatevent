@@ -1,0 +1,36 @@
+name: Số phiên bản trên App Store
+
+# Đọc phiên bản đang bán trên App Store và ghi vào data/app-version.json,
+# để app bản cũ tự hiện lời mời "Đã có bản mới" ngay khi Apple duyệt xong.
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: app-version
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lấy phiên bản iOS
+        run: |
+          v=$(curl -fsS "https://itunes.apple.com/lookup?bundleId=vn.sensegroup.dalatevent&country=vn&t=$(date +%s)" | jq -r '.results[0].version // empty')
+          echo "App Store: ${v:-không đọc được}"
+          echo "$v" | grep -Eq '^[0-9]+(\.[0-9]+){1,2}$' || { echo "Bỏ qua: không có số phiên bản hợp lệ"; exit 0; }
+          cur=$(jq -r '.ios.latest' data/app-version.json)
+          [ "$v" = "$cur" ] && { echo "Không đổi ($cur)"; exit 0; }
+          # Chỉ tăng, không hạ số (App Store đôi khi trả bản cũ do bộ đệm)
+          [ "$(printf '%s\n%s\n' "$v" "$cur" | sort -V | tail -1)" = "$v" ] || { echo "Bỏ qua: $v cũ hơn $cur"; exit 0; }
+          jq --arg v "$v" '.ios.latest=$v' data/app-version.json > /tmp/av.json && mv /tmp/av.json data/app-version.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/app-version.json
+          git commit -m "App Store: phiên bản iOS $v"
+          git pull --rebase -q origin main && git push -q origin HEAD:main

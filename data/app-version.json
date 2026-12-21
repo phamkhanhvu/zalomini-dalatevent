@@ -1,6 +1,12 @@
 {
   "schema": 1,
-  "note": "Phiên bản mới nhất đang có trên store. Khi Apple/Google duyệt bản mới thì sửa số ở đây; app bản cũ (từ 1.0.2 trở đi) sẽ hiện lời mời cập nhật.",
-  "ios": { "latest": "1.0.3", "url": "https://apps.apple.com/app/id6838873847" },
-  "android": { "latest": "0.0.0", "url": "https://play.google.com/store/apps/details?id=vn.sensegroup.dalatevent" }
+  "note": "Phiên bản mới nhất đang có trên store. Số iOS được workflow app-version.yml tự cập nhật từ App Store mỗi 3 giờ; app bản cũ (từ 1.0.2 trở đi) sẽ hiện lời mời cập nhật.",
+  "ios": {
+    "latest": "1.0.6",
+    "url": "https://apps.apple.com/app/id6838873847"
+  },
+  "android": {
+    "latest": "0.0.0",
+    "url": "https://play.google.com/store/apps/details?id=vn.sensegroup.dalatevent"
+  }
 }

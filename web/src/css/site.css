@@ -884,3 +884,17 @@ html, body { background: #fff6ef; }
 .trio { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
 .trio .gmb-go { padding: 5px 10px !important; width: auto !important; height: auto !important; min-width: 0; display: inline-flex; align-items: center; border-radius: 999px !important; font-size: 12px !important; }
 .trio .gmb-go::before, .trio .gmb-go::after { display: none !important; }
+
+/* Ba lối tắt trên trang chủ: 3 cột gọn */
+.tools3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.t3 { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 14px 6px 12px; border: 1px solid rgba(255, 255, 255, .7); border-radius: 18px; background: rgba(255, 255, 255, .78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 8px 20px -14px rgba(30, 30, 60, .35); color: var(--ink, #1d1b2e); font: inherit; cursor: pointer; min-width: 0; }
+.t3:active { transform: scale(.97); }
+.t3-ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 4px; }
+.t3-pass .t3-ico { background: #e9f3ff; }
+.t3-photo .t3-ico { background: #fde8de; color: #c4421a; }
+.t3-banner .t3-ico { background: #dff5ef; color: #0f8a72; }
+.t3 b { font-size: 13.5px; line-height: 1.2; font-weight: 800; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.t3 small { font-size: 11.5px; line-height: 1.2; color: var(--muted, #6b6880); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+:root[data-theme="dark"] .t3 { background: rgba(30, 31, 42, .78); border-color: rgba(255, 255, 255, .08); color: #f2f0f7; }
+:root[data-theme="dark"] .t3 small { color: #a9a6b8; }
+.home-more { display: grid; gap: 12px; }

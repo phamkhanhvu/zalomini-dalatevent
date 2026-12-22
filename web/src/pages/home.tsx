@@ -98,23 +98,7 @@ const HomePage: FC = () => {
           </span>
           <span className="fest-go">{tr("Xem lịch", "Schedule")}</span>
         </button>
-        <p className="lead">{tr("Lễ hội, sự kiện và show diễn đang và sắp diễn ra tại Đà Lạt, cập nhật mỗi ngày.", "Festivals, events and live shows happening now and coming up in Da Lat, updated daily.")}</p>
         <SearchBox onOpenProgram={openProgram} />
-        <button type="button" className="as-entry" onClick={() => navigate("/tro-ly")}>
-          <span><b>{tr("Hôm nay đi đâu?", "Where to go today?")}</b><i>{tr("Nhắn kiểu \"tối nay hai người, thích nghe nhạc\" để có ngay một lịch trình", "Type something like \"tonight, two people, live music\" to get a plan instantly")}</i></span>
-          <IconArrow size={20} />
-        </button>
-        <div className="quick">
-          <button type="button" className="quick-btn quick-main" onClick={toAgenda}>
-            <IconCompass size={22} /><span>{tr("Khám phá sự kiện", "Explore events")}</span>
-          </button>
-          <button type="button" className="quick-btn" onClick={() => navigate("/da-luu")}>
-            <IconBookmark size={22} /><span>{tr("Xem lịch trình", "My plan")}</span>
-          </button>
-          <button type="button" className="quick-btn" onClick={() => navigate("/ban-do")}>
-            <IconPin size={22} /><span>{tr("Mở bản đồ", "Open map")}</span>
-          </button>
-        </div>
         <BannerReel onOpenProgram={openProgram} />
         {(() => {
           const km = PROGRAMS.find((x) => x.posters && x.id === "khai-mac");
@@ -122,35 +106,34 @@ const HomePage: FC = () => {
             <PosterStrip posters={km.posters} title={tr("Nghệ sĩ đêm Khai mạc · 20.12", "Opening night line-up · 20.12")} onMore={() => openProgram(km)} moreLabel={tr("Chi tiết", "Details")} />
           ) : null;
         })()}
-        <AdBanner />
         <DealsBanner />
-        <ToplistBanner />
         <div className="trio">
           <GameBanner />
           <SubmitEventCard onOpen={() => navigate("/gui-su-kien")} />
           <WeatherCard />
         </div>
+        {/* Ba lối tắt gọn: icon + tên ngắn, xếp 3 cột */}
+        <section className="sec tools3" aria-label={tr("Tiện ích", "Tools")}>
+          <button type="button" className="t3 t3-pass" onClick={() => navigate("/ho-chieu")}>
+            <span className="t3-ico" aria-hidden="true"><img src={passportArt} alt="" width={30} height={38} /></span>
+            <b>{tr("Hộ chiếu Đà Lạt", "Da Lat Passport")}</b>
+            <small>{tr("Sưu tập dấu", "Collect stamps")}</small>
+          </button>
+          <button type="button" className="t3 t3-photo" onClick={() => navigate("/tim-anh")}>
+            <span className="t3-ico" aria-hidden="true"><IconCamera size={24} /></span>
+            <b>{tr("Tìm ảnh có bạn", "Find your photos")}</b>
+            <small>{tr("Bằng selfie", "With a selfie")}</small>
+          </button>
+          <button type="button" className="t3 t3-banner" onClick={() => navigate("/banner")}>
+            <span className="t3-ico" aria-hidden="true"><IconImage size={24} /></span>
+            <b>{tr("Banner & ưu đãi", "Banners & deals")}</b>
+            <small>{tr("Tải về đăng bài", "Download to post")}</small>
+          </button>
+        </section>
       </header>
 
       <Agenda onOpenProgram={openProgram} />
 
-      <section className="sec">
-        <button type="button" className="pass-card" onClick={() => navigate("/ho-chieu")}>
-          <img className="pass-card-art" src={passportArt} alt="" width={56} height={71} />
-          <span className="pass-card-text"><b>{tr("Hộ chiếu Đà Lạt", "Da Lat Passport")}</b><i>{tr("Đến nơi, đóng dấu, sưu tập đủ bộ dấu mộc của các địa điểm và chương trình.", "Visit, get stamped and collect the full set of stamps from venues and programmes.")}</i></span>
-          <IconArrow size={20} />
-        </button>
-        <button type="button" className="pass-card ph-card" onClick={() => navigate("/tim-anh")}>
-          <span className="ph-card-ico" aria-hidden="true"><IconCamera size={26} /></span>
-          <span className="pass-card-text"><b>{tr("Tìm ảnh có bạn", "Find photos of you")}</b><i>{tr("Sau sự kiện, chụp một tấm selfie để tìm và tải những ảnh có mặt bạn.", "After an event, take a selfie to find and download the photos you're in.")}</i></span>
-          <IconArrow size={20} />
-        </button>
-        <button type="button" className="pass-card ph-card bn-card" onClick={() => navigate("/banner")}>
-          <span className="ph-card-ico" aria-hidden="true"><IconImage size={26} /></span>
-          <span className="pass-card-text"><b>{tr("Banner Festival & ưu đãi", "Festival & deal banners")}</b><i>{tr("Tải banner từng chương trình và ưu đãi, tự cập nhật theo lịch, dùng để đăng bài hay chạy quảng cáo.", "Download a banner for each programme and deal, kept up to date, ready to post or advertise.")}</i></span>
-          <IconArrow size={20} />
-        </button>
-      </section>
 
       <section className="sec feat" aria-labelledby="feat-h">
         <p className="eyebrow">{tr("Sự kiện nổi bật", "Featured")}{FESTIVAL.editionShort ? " · " + FESTIVAL.editionShort : ""}</p>
@@ -197,6 +180,11 @@ const HomePage: FC = () => {
         </div>
       </section>
 
+      <div className="sec home-more">
+        <ToplistBanner />
+        <AdBanner />
+      </div>
+
       {!IS_NATIVE && (
         <div className="sec">
           <ClosingCta />
@@ -221,12 +209,6 @@ const HomePage: FC = () => {
               }}
             >
               <IconShare /><span>{tr("Chia sẻ", "Share")}</span>
-            </button>
-            <button type="button" onClick={() => navigate("/uu-dai")}>
-              <IconBookmark /><span>{tr("Ưu đãi", "Offers")}{newDeals > 0 && <i className="new-dot" role="img" aria-label={tr(newDeals + " ưu đãi mới", newDeals + " new offers")} />}</span>
-            </button>
-            <button type="button" onClick={() => navigate("/gui-su-kien")}>
-              <IconCompass size={22} /><span>{tr("Gửi sự kiện", "Submit event")}</span>
             </button>
             <button type="button" onClick={() => navigate("/nhung-lich")}>
               <IconGlobe /><span>{tr("Nhúng lịch", "Embed")}</span>

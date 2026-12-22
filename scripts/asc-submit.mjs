@@ -74,12 +74,7 @@ const TEXT = {
 Không cần tài khoản để xem lịch. Đăng nhập (tùy chọn) bằng Apple, Google hoặc email để đồng bộ lịch trình giữa các máy.
 
 Lịch có thể thay đổi; hãy xem lại trước khi đến.`,
-    whatsNew: `• Nền tối: nút chuyển ngày – đêm ở góc màn hình
-• Giao diện mới: font chữ gọn hơn, thanh menu dưới mượt hơn, tìm kiếm, ưu đãi và Top list dễ dùng hơn
-• Tìm ảnh có bạn: sau sự kiện, chụp một tấm selfie để tìm ảnh có mặt bạn (ảnh chỉ xử lý trên máy)
-• Lưu và tham gia sự kiện, xem ảnh phóng to, lưới hoặc danh sách
-• Banner và ảnh thật Đà Lạt thay cho ảnh minh hoạ
-• Lịch Festival Hoa cập nhật theo Ban tổ chức, sửa lỗi nhỏ`,
+    whatsNew: `Cập nhật các chức năng mới của ứng dụng.`,
   },
   "en-US": {
     name: "DalatEvent",
@@ -103,12 +98,7 @@ Lịch có thể thay đổi; hãy xem lại trước khi đến.`,
 No account needed to browse. Optionally sign in with Apple, Google or email to sync your plan across devices.
 
 Schedules can change; please check before you go.`,
-    whatsNew: `• Dark mode: day–night switch at the top of the screen
-• Refreshed design: cleaner font, smoother bottom bar, easier search, offers and Top lists
-• Find photos of you: after an event, take a selfie to find the photos you're in (processed on your device only)
-• Save and join events, full-screen photos, grid or list view
-• Real Da Lat photos and banners in place of illustrations
-• Flower Festival schedule updated from the organisers, small fixes`,
+    whatsNew: `Updates with new features for the app.`,
   },
 };
 const SUPPORT_URL = "https://dalatevent.com/";

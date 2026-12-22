@@ -255,6 +255,11 @@ export const AssistantLauncher: FC<{ tip?: boolean; onTip?: (forever: boolean) =
             </button>
           </form>
         </div>
+        {!open && !tip && (
+          <button type="button" className="u215-lb" onClick={toggle} tabIndex={-1} aria-hidden="true">
+            {tr("Trợ lý AI giúp bạn", "AI assistant")}
+          </button>
+        )}
         <button
           ref={ln}
           type="button"

@@ -288,6 +288,11 @@ export const EventPopup: FC = () => {
       >
         <GiftIcon />
       </button>
+      {off && !tip && (
+        <button type="button" className="u311-lb" onClick={() => navigate("/uu-dai")}>
+          {tr("Ở đâu đang giảm giá?", "Where are the deals?")}
+        </button>
+      )}
       <div className={"u311-tt" + (tip ? " is-on" : "")} role="status">
         {tip ? tr("Hẹn gặp lại ngày mai", "See you tomorrow") : ""}
       </div>

@@ -70,6 +70,12 @@ jobs:
           fi
           echo "Commit nhánh site hiện tại: $(git rev-parse HEAD)"
           grep -o 'assets/index-[^"]*' index.html
+      - name: Báo dalatevent.com tải bản mới ngay (không chờ chu kỳ 10 phút)
+        continue-on-error: true
+        run: |
+          curl -fsS -m 20 -X POST https://dalatevent.com/hooks/github \
+            -H "Content-Type: application/json" -H "X-GitHub-Event: push" \
+            -d '{"ref":"refs/heads/site","repository":{"full_name":"${{ github.repository }}"}}' && echo || echo "Không gọi được, máy chủ sẽ tự cập nhật trong 10 phút"
 
   ios:
     needs: web

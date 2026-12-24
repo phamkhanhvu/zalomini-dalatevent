@@ -9,7 +9,7 @@
       "name": "Mây Lang Thang",
       "kind": "dated",
       "source_url": "https://maylangthang.com.vn/",
-      "verified_at": "2026-12-16",
+      "verified_at": "2026-12-25",
       "intro": "Đêm nhạc tại Đà Lạt. Lịch và vé do Mây Lang Thang công bố, có thể thay đổi.",
       "address": "Mây Lang Thang: 519 thôn Măng Lin, phường Lang Biang – Đà Lạt. Mây Heritage: khu Ga Đà Lạt, số 01 Quang Trung, phường Xuân Hương – Đà Lạt.",
       "cta_label": "Xem vé",
@@ -62,6 +62,27 @@
           "title": "Phan Mạnh Quỳnh",
           "url": "https://maylangthang.com.vn/shows/pmq-0901-dl",
           "place": "Mây Lang Thang · Lang Biang"
+        },
+        {
+          "date": "2027-01-15",
+          "time": "17:00",
+          "title": "Uyên Linh",
+          "url": "https://maylangthang.com.vn/shows/ul-1501",
+          "place": "Mây Lang Thang · Lang Biang"
+        },
+        {
+          "date": "2027-01-16",
+          "time": "17:00",
+          "title": "Lân Nhã & khách mời Trần Minh Dũng, Trần Tuấn Kha",
+          "url": "https://maylangthang.com.vn/shows/ln-1601",
+          "place": "Mây Lang Thang · Lang Biang"
+        },
+        {
+          "date": "2027-01-16",
+          "time": "19:00",
+          "title": "Ưng Hoàng Phúc & khách mời Thu Thủy",
+          "url": "https://maylangthang.com.vn/shows/uhp-1601-dl",
+          "place": "Mây Heritage · Ga Đà Lạt"
         }
       ],
       "places": [

@@ -2,7 +2,7 @@
   "schema": 1,
   "about": "Lịch show của các điểm diễn tại Đà Lạt. Lịch và giá vé do từng điểm diễn công bố; mỗi mục có link về trang gốc.",
   "timezone": "Asia/Ho_Chi_Minh",
-  "updated_at": "2026-12-25T05:50:00+07:00",
+  "updated_at": "2026-12-26T05:50:00+07:00",
   "stages": [
     {
       "id": "may-lang-thang",
@@ -14,13 +14,6 @@
       "address": "Mây Lang Thang: 519 thôn Măng Lin, phường Lang Biang – Đà Lạt. Mây Heritage: khu Ga Đà Lạt, số 01 Quang Trung, phường Xuân Hương – Đà Lạt.",
       "cta_label": "Xem vé",
       "items": [
-        {
-          "date": "2026-12-25",
-          "time": "17:00",
-          "title": "Bạch Công Khanh – Nguyễn Kiều Oanh",
-          "url": "https://maylangthang.com.vn/shows/bck-2512-dl",
-          "place": "Mây Lang Thang · Lang Biang"
-        },
         {
           "date": "2026-12-26",
           "time": "17:00",
@@ -113,24 +106,24 @@
       "name": "Lululola Show",
       "kind": "dated",
       "source_url": "https://lululolashow.com/",
-      "verified_at": "2026-12-16",
+      "verified_at": "2026-12-26",
       "intro": "Đêm diễn ca sĩ khách mời. Lịch và giá vé do Lululola Show công bố, có thể thay đổi.",
       "address": "Lululola Show: số 32/2 đường 3/4, phường Xuân Hương – Đà Lạt. Ngoài các đêm ca sĩ khách mời, Lululola có đêm acoustic lúc 19:30 vào nhiều tối trong tuần, vé từ 150.000đ.",
       "cta_label": "Xem vé",
       "items": [
-        {
-          "date": "2026-12-25",
-          "time": "17:00",
-          "title": "Tăng Phúc cùng khách mời Trương Thảo Nhi ft Khánh An Band và Bè Cadillac",
-          "url": "https://lululolashow.com/show/2026-12-25-ns",
-          "price": "500.000₫"
-        },
         {
           "date": "2026-12-26",
           "time": "17:00",
           "title": "Hiền Hồ và Vương Anh Tú ft On Air Band và Bè Cadillac",
           "url": "https://lululolashow.com/show/2026-12-26-ns",
           "price": "590.000₫"
+        },
+        {
+          "date": "2026-12-31",
+          "time": "21:00",
+          "title": "New Year Countdown Party",
+          "url": "https://lululolashow.com/show/2026-12-31-ff1c",
+          "price": "350.000₫"
         },
         {
           "date": "2027-01-02",
@@ -161,6 +154,13 @@
           "price": "300.000₫"
         },
         {
+          "date": "2027-02-09",
+          "time": "17:00",
+          "title": "Hoàng Hải – Tìm Lại",
+          "url": "https://lululolashow.com/show/2027-02-09-90db",
+          "price": "500.000₫"
+        },
+        {
           "date": "2027-02-10",
           "time": "17:00",
           "title": "Vicky Nhung và Chu Thuý Quỳnh",
@@ -168,18 +168,18 @@
           "price": "390.000₫"
         },
         {
+          "date": "2027-02-11",
+          "time": "17:00",
+          "title": "Phan Mạnh Quỳnh – Xuân Thì",
+          "url": "https://lululolashow.com/show/2027-02-11-e265",
+          "price": "520.000₫"
+        },
+        {
           "date": "2027-02-12",
           "time": "17:00",
           "title": "Bạch Công Khanh - Nguyễn Kiều Oanh",
           "url": "https://lululolashow.com/show/2027-02-12-55bc",
           "price": "300.000₫"
-        },
-        {
-          "date": "2027-02-13",
-          "time": "17:00",
-          "title": "Lân Nhã – Uyên Linh – Mong manh tình về",
-          "url": "https://lululolashow.com/show/2027-02-13-85bb",
-          "price": "580.000₫"
         }
       ],
       "places": [

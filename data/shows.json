@@ -2,14 +2,14 @@
   "schema": 1,
   "about": "Lịch show của các điểm diễn tại Đà Lạt. Lịch và giá vé do từng điểm diễn công bố; mỗi mục có link về trang gốc.",
   "timezone": "Asia/Ho_Chi_Minh",
-  "updated_at": "2026-12-31T05:50:00+07:00",
+  "updated_at": "2027-01-01T05:50:00+07:00",
   "stages": [
     {
       "id": "may-lang-thang",
       "name": "Mây Lang Thang",
       "kind": "dated",
       "source_url": "https://maylangthang.com.vn/",
-      "verified_at": "2026-12-25",
+      "verified_at": "2027-01-01",
       "intro": "Đêm nhạc tại Đà Lạt. Lịch và vé do Mây Lang Thang công bố, có thể thay đổi.",
       "address": "Mây Lang Thang: 519 thôn Măng Lin, phường Lang Biang – Đà Lạt. Mây Heritage: khu Ga Đà Lạt, số 01 Quang Trung, phường Xuân Hương – Đà Lạt.",
       "cta_label": "Xem vé",
@@ -33,6 +33,13 @@
           "time": "19:00",
           "title": "Lê Hiếu",
           "url": "https://maylangthang.com.vn/shows/0201-lh",
+          "place": "Mây Heritage · Ga Đà Lạt"
+        },
+        {
+          "date": "2027-01-08",
+          "time": "19:00",
+          "title": "Mai Tiến Dũng – Lương Bích Hữu",
+          "url": "https://maylangthang.com.vn/shows/mtd-lbh-0801-dl",
           "place": "Mây Heritage · Ga Đà Lạt"
         },
         {
@@ -62,6 +69,20 @@
           "title": "Ưng Hoàng Phúc & khách mời Thu Thủy",
           "url": "https://maylangthang.com.vn/shows/uhp-1601-dl",
           "place": "Mây Heritage · Ga Đà Lạt"
+        },
+        {
+          "date": "2027-01-22",
+          "time": "17:00",
+          "title": "Hoàng Hải",
+          "url": "https://maylangthang.com.vn/shows/2201-hh",
+          "place": "Mây Lang Thang · Lang Biang"
+        },
+        {
+          "date": "2027-01-23",
+          "time": "17:00",
+          "title": "Trung Quân",
+          "url": "https://maylangthang.com.vn/shows/tq-2301-dl",
+          "place": "Mây Lang Thang · Lang Biang"
         }
       ],
       "places": [
@@ -97,13 +118,6 @@
       "address": "Lululola Show: số 32/2 đường 3/4, phường Xuân Hương – Đà Lạt. Ngoài các đêm ca sĩ khách mời, Lululola có đêm acoustic lúc 19:30 vào nhiều tối trong tuần, vé từ 150.000đ.",
       "cta_label": "Xem vé",
       "items": [
-        {
-          "date": "2026-12-31",
-          "time": "21:00",
-          "title": "New Year Countdown Party",
-          "url": "https://lululolashow.com/show/2026-12-31-ff1c",
-          "price": "350.000₫"
-        },
         {
           "date": "2027-01-02",
           "time": "17:00",

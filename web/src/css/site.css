@@ -942,3 +942,16 @@ html, body { background: #fff6ef; }
   .trio .gmb-text b, .trio .sbe-text b { font-size: 12.5px !important; }
   .trio .gmb-text i, .trio .sbe-text i { font-size: 10.5px !important; }
 }
+
+/* Dải "Bản đồ mai anh đào" thay dải Festival trên trang chủ */
+.cm-strip { background: linear-gradient(120deg, #e0497e 0%, #f27aa6 55%, #ffb3cc 100%) !important; }
+.cm-strip .fest-flower { color: #d6336c; }
+.cm-strip .fest-go { color: #c2255c; }
+/* Trang bản đồ mai anh đào (nhúng dalatmap.com) */
+.cm-page { display: flex; flex-direction: column; min-height: 100%; padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+.cm-head .cm-open { align-self: flex-start; }
+.cm-frame { position: relative; margin: 0 12px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #fff5f8; height: calc(100dvh - 300px - env(safe-area-inset-bottom, 0px)); min-height: 380px; }
+.cm-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.cm-load { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; }
+.cm-note { margin-top: 8px; }
+@media (min-width: 900px) { .cm-frame { margin: 0 24px; height: calc(100vh - 220px); } }

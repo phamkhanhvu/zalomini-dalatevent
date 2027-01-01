@@ -83,3 +83,6 @@ export const IconDroplet = ({ size = 24 }: P) => (
 export const IconBerry = ({ size = 24 }: P) => (
   <svg {...base(size)}><path d="M12 7c4 0 7 2 7 5.5S15.5 21 12 21s-7-5-7-8.5S8 7 12 7Z" /><path d="M9 4l3 3 3-3M12 7V3" /><path d="M10 12h.01M14 12h.01M12 15.5h.01" /></svg>
 );
+export const IconBlossom = ({ size = 24 }: P) => (
+  <svg {...base(size)}><path d="M12 9.5c-1.2-2.6-.9-5 0-6.5.9 1.5 1.2 3.9 0 6.5Z" /><path d="M14.4 11.2c2.6-1.2 5-.9 6.5 0-1.5.9-3.9 1.2-6.5 0Z" transform="rotate(-18 12 12)" /><path d="M13.5 14.2c1.6 2.3 1.9 4.7 1.2 6.4-1.2-1.3-1.9-3.6-1.2-6.4Z" /><path d="M10.5 14.2c-1.6 2.3-1.9 4.7-1.2 6.4 1.2-1.3 1.9-3.6 1.2-6.4Z" /><path d="M9.6 11.2c-2.6-1.2-5-.9-6.5 0 1.5.9 3.9 1.2 6.5 0Z" transform="rotate(18 12 12)" /><circle cx="12" cy="12" r="1.6" /></svg>
+);

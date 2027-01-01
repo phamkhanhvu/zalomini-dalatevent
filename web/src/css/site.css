@@ -899,3 +899,22 @@ html, body { background: #fff6ef; }
 :root[data-theme="dark"] .t3 small { color: #a9a6b8; }
 .home-more { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .home-more > * { min-width: 0; max-width: 100%; }
+
+/* Lịch "Đang diễn ra" trên trang chủ: lưới 3 cột, thẻ nhỏ gọn (giờ · tên · nơi) */
+.agenda .ag-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.agenda .ag-item { position: relative; flex-direction: column; border-radius: 14px; min-width: 0; }
+.agenda .ag-item > .ag-row { display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 8px; text-align: left; }
+.agenda .ag-time { flex: none; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: baseline; gap: 0 4px; padding: 4px 7px; border-radius: 9px; margin-right: 30px; }
+.agenda .ag-time b { font-size: 15px; }
+.agenda .ag-time i { font-size: 10px; white-space: nowrap; }
+.agenda .ag-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.agenda .ag-body .pc-tags { display: flex; flex-wrap: wrap; gap: 3px; }
+.agenda .ag-body .pc-tags .chip { font-size: 9.5px; padding: 1px 6px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agenda .ag-body .pc-tags .chip:not(:first-child):not(.chip-live) { display: none; }
+.agenda .pc-title { font-size: 13px; line-height: 1.25; font-weight: 800; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.agenda .pc-venue { font-size: 11px; line-height: 1.25; color: var(--ink2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.agenda .pc-venue svg { width: 11px; height: 11px; vertical-align: -1px; margin-right: 2px; }
+.agenda .ag-desc, .agenda .ag-src { display: none; }
+.agenda .ag-item > .pc-save { position: absolute; top: 4px; right: 2px; flex: none; width: 30px; height: 30px; min-height: 0; }
+.agenda .ag-item > .pc-save svg { width: 17px; height: 17px; }
+@media (min-width: 900px) { .agenda .ag-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }

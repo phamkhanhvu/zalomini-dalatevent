@@ -3,6 +3,7 @@ import passportArt from "../static/img/passport-160.webp";
 import { useNavigate } from "react-router";
 import { useSnackbar } from "../ui";
 import { FESTIVAL, PROGRAMS } from "../data/festival";
+import { CherryMapEmbed } from "./cherry-map";
 import { onDataChange } from "../data/store";
 import { countdown, statusOf } from "../utils/time";
 import { IS_NATIVE, shareText } from "../utils/device";
@@ -11,7 +12,7 @@ import { Agenda } from "../components/agenda";
 import { SearchBox } from "../components/search-box";
 import { Banners } from "../components/banners";
 import { useProgramSheet } from "../components/use-program-sheet";
-import { IconArrow, IconBlossom, IconBookmark, IconCalendar, IconCamera, IconCompass, IconGlobe, IconImage, IconPin, IconShare } from "../components/icons";
+import { IconArrow, IconBookmark, IconCalendar, IconCamera, IconCompass, IconGlobe, IconImage, IconPin, IconShare } from "../components/icons";
 
 import f1 from "../static/img/that-vuon-hoa-thai-phien.jpg";
 import f2 from "../static/img/that-show-may-lang-thang.jpg";
@@ -90,15 +91,7 @@ const HomePage: FC = () => {
         </div>
         <h1 className="sr-only">{tr("Đà Lạt có gì vui?", "What's on in Da Lat?")}</h1>
         <Banners />
-        {/* Sau Festival: dải nổi bật chuyển sang bản đồ mai anh đào (Dalat Map) */}
-        <button type="button" className="fest-strip cm-strip" onClick={() => navigate("/mai-anh-dao")}>
-          <span className="fest-flower" aria-hidden="true"><IconBlossom size={26} /></span>
-          <span className="fest-text">
-            <i>{tr("Mùa mai anh đào", "Cherry blossom season")}</i>
-            <b>{tr("Bản đồ mai anh đào", "Blossom map")}</b>
-          </span>
-          <span className="fest-go">{tr("Xem bản đồ", "Open map")}</span>
-        </button>
+        <CherryMapEmbed onExpand={() => navigate("/mai-anh-dao")} />
         <SearchBox onOpenProgram={openProgram} />
         <BannerReel onOpenProgram={openProgram} />
         {(() => {

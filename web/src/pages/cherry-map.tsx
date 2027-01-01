@@ -2,7 +2,7 @@ import React, { FC, useState } from "react";
 import { tr } from "../i18n";
 
 /** Bản đồ Festival hoa mai anh đào, nhúng nguyên trang: điểm đang nở, check-in, báo hoa */
-export const CHERRY_MAP_URL = "https://dalatmap.com/festivalhoamaianhdao/";
+export const CHERRY_MAP_URL = "https://dalatmap.com/festivalhoamaianhdao/?embed=1";
 
 /** Bản đồ nhúng thẳng trên trang chủ. Lớp phủ "chạm để dùng" tránh bản đồ giữ mất thao tác cuộn trang */
 export const CherryMapEmbed: FC<{ onExpand: () => void }> = ({ onExpand }) => {
@@ -29,10 +29,7 @@ const CherryMapPage: FC = () => {
   const [ready, setReady] = useState(false);
   return (
     <div className="scroll page cm-page">
-      <header className="top cm-head">
-        <p className="eyebrow">{tr("Mùa mai anh đào Đà Lạt", "Da Lat cherry blossom season")}</p>
-          <h1 className="h1">{tr("Bản đồ mai anh đào", "Cherry blossom map")}</h1>
-      </header>
+      <h1 className="sr-only">{tr("Bản đồ mai anh đào", "Cherry blossom map")}</h1>
       <div className="cm-frame">
         {!ready && <p className="cm-load muted small">{tr("Đang tải bản đồ…", "Loading the map…")}</p>}
         <iframe

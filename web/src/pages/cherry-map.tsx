@@ -1,9 +1,8 @@
 import React, { FC, useState } from "react";
-import { openUrl } from "../utils/device";
 import { tr } from "../i18n";
 
-/** Bản đồ mai anh đào của Dalat Map (dalatmap.com), nhúng nguyên trang: điểm đang nở, check-in, báo hoa */
-export const CHERRY_MAP_URL = "https://dalatmap.com/ban-do-mai-anh-dao/";
+/** Bản đồ Festival hoa mai anh đào, nhúng nguyên trang: điểm đang nở, check-in, báo hoa */
+export const CHERRY_MAP_URL = "https://dalatmap.com/festivalhoamaianhdao/";
 
 /** Bản đồ nhúng thẳng trên trang chủ. Lớp phủ "chạm để dùng" tránh bản đồ giữ mất thao tác cuộn trang */
 export const CherryMapEmbed: FC<{ onExpand: () => void }> = ({ onExpand }) => {
@@ -31,9 +30,8 @@ const CherryMapPage: FC = () => {
   return (
     <div className="scroll page cm-page">
       <header className="top cm-head">
-        <p className="eyebrow">{tr("Mùa mai anh đào · Dalat Map", "Cherry blossom season · Dalat Map")}</p>
+        <p className="eyebrow">{tr("Mùa mai anh đào Đà Lạt", "Da Lat cherry blossom season")}</p>
           <h1 className="h1">{tr("Bản đồ mai anh đào", "Cherry blossom map")}</h1>
-        <button type="button" className="fb fb-sm cm-open" onClick={() => openUrl(CHERRY_MAP_URL)}>{tr("Mở toàn trang", "Open full page")}</button>
       </header>
       <div className="cm-frame">
         {!ready && <p className="cm-load muted small">{tr("Đang tải bản đồ…", "Loading the map…")}</p>}
@@ -46,7 +44,6 @@ const CherryMapPage: FC = () => {
           onLoad={() => setReady(true)}
         />
       </div>
-      <p className="muted small pad cm-note">{tr("Dữ liệu điểm hoa do Dalat Map và người xem check-in cập nhật.", "Blossom spots are kept up to date by Dalat Map and visitor check-ins.")}</p>
     </div>
   );
 };

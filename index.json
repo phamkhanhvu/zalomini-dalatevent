@@ -1,0 +1,71 @@
+{
+  "generated_at": "2027-01-02T20:48:14.018Z",
+  "items": [
+    {
+      "id": "trong-hoa",
+      "type": "event",
+      "title": "Chiến dịch “Người người trồng hoa, nhà nhà trồng hoa, cây xanh”",
+      "when": "01.06.2026 – 03.01.2027",
+      "files": {
+        "vuong": "trong-hoa-vuong.jpg",
+        "doc": "trong-hoa-doc.jpg",
+        "ngang": "trong-hoa-ngang.jpg"
+      }
+    },
+    {
+      "id": "cay-canh",
+      "type": "event",
+      "title": "Trưng bày, triển lãm hoa, cây cảnh quốc tế",
+      "when": "18.12.2026 – 03.01.2027",
+      "files": {
+        "vuong": "cay-canh-vuong.jpg",
+        "doc": "cay-canh-doc.jpg",
+        "ngang": "cay-canh-ngang.jpg"
+      }
+    },
+    {
+      "id": "khong-gian-hoa",
+      "type": "event",
+      "title": "Không gian hoa quanh hồ Xuân Hương",
+      "when": "18.12.2026 – 03.01.2027",
+      "files": {
+        "vuong": "khong-gian-hoa-vuong.jpg",
+        "doc": "khong-gian-hoa-doc.jpg",
+        "ngang": "khong-gian-hoa-ngang.jpg"
+      }
+    },
+    {
+      "id": "pho-tra",
+      "type": "event",
+      "title": "Phố trà, cà phê, rượu vang, OCOP và Phiên chợ rau – hoa",
+      "when": "24.12.2026 – 03.01.2027",
+      "files": {
+        "vuong": "pho-tra-vuong.jpg",
+        "doc": "pho-tra-doc.jpg",
+        "ngang": "pho-tra-ngang.jpg"
+      }
+    },
+    {
+      "id": "men-vang",
+      "type": "event",
+      "title": "Không gian đặc sản Đà Lạt “Sắc hoa – Men vang – Giai điệu Đà Lạt”",
+      "when": "20.12.2026 – 14.02.2027",
+      "files": {
+        "vuong": "men-vang-vuong.jpg",
+        "doc": "men-vang-doc.jpg",
+        "ngang": "men-vang-ngang.jpg"
+      }
+    },
+    {
+      "id": "hh-khong-gian-hoa-khu-c",
+      "type": "event",
+      "title": "Không gian hoa đối diện chùa Quan Thế Âm",
+      "when": "12.12.2026 – 03.01.2027",
+      "files": {
+        "vuong": "hh-khong-gian-hoa-khu-c-vuong.jpg",
+        "doc": "hh-khong-gian-hoa-khu-c-doc.jpg",
+        "ngang": "hh-khong-gian-hoa-khu-c-ngang.jpg"
+      }
+    }
+  ]
+}
